@@ -1,0 +1,19 @@
+{
+  "experiment": "exp_03_restricciones",
+  "quick": false,
+  "N_display": 128,
+  "N_explore_refine": 64,
+  "bc": "fixed",
+  "start": "q=5",
+  "production": "spg_H1+lbfgsb, budget 800, rtol 1e-6",
+  "refinement": "SPG-H1 N=64 budget 300, nc=100,200,400 (nz=4nc)",
+  "exploration": "N=64 SPG budget 250",
+  "wall_s": 19.660010628000236,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

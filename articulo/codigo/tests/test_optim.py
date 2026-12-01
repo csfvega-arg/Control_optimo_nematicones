@@ -69,3 +69,26 @@ def test_phi_is_descent_direction(make_problem, bc):
         J, grad, _ = P.value_and_grad(q)
         d, res, _ = _phi_direction(P, q, grad)
         assert float(grad @ d) <= -2 * P.cfg.kappa * res**2 * (1 - 1e-9) - 0.0 or res < 1e-12
+
+
+def test_rho_and_relative_stopping_rule(make_problem):
+    """rho = 2 kappa ||Phi(q)-q||_K is recorded and the common rule rho <= rtol rho0 stops the solvers."""
+    from nematicon_oc.optim import production_solve
+
+    P = make_problem(N=32, nz=100, nc=25, bc="fixed", kappa=1e-1)
+    out = production_solve(P, budget=300, rtol=1e-4)
+    for name, r in out["results"].items():
+        h = r.history
+        assert np.allclose(h["rho"], 2 * P.cfg.kappa * h["residual"])
+        assert r.rho <= 1e-4 * h["rho"][0] * (1 + 1e-9), (name, r.rho / h["rho"][0])
+        assert r.counters["adjoint"] < 300  # stopped by the rule, not by the budget
+    assert out["diff_inf"] < 1e-2 and out["best"] in out["results"]
+
+
+def test_armijo_warm_start_is_default_and_cheaper(make_problem):
+    P = make_problem(N=32, nz=100, nc=25, bc="fixed", kappa=1e-3)
+    warm = fbsm_armijo(P, max_iter=8, rtol=0.0)
+    plain = fbsm_armijo(P, max_iter=8, rtol=0.0, warm_start=False)
+    assert warm.params["warm_start"] is True
+    assert warm.counters["state"] < plain.counters["state"]
+    assert not warm.history["increase"].any()

@@ -1,0 +1,37 @@
+=== E5 part=i item=None quick=False ===
+E5(i) vortex (nu=200): rel L2 diff of u(zeta) vs N=256: N=32: 5.401e-04, N=64: 3.945e-09, N=128: 1.577e-14
+E5(i) gaussian (nu=20): rel L2 diff of u(zeta) vs N=256: N=32: 1.276e-03, N=64: 1.746e-08, N=128: 8.778e-16
+=== E5 part=ii item=None quick=False ===
+E5(ii) nz=100: adjoint +40.251834927800, FD-Richardson +40.251844771063: relative error 2.445e-07 (plain FD eps=1e-3 differs from Richardson by 1.3e-06)
+E5(ii) nz=200: adjoint +40.252129918786, FD-Richardson +40.252125248110: relative error 1.160e-07 (plain FD eps=1e-3 differs from Richardson by 1.3e-06)
+E5(ii) nz=400: adjoint +40.252143370024, FD-Richardson +40.252142914633: relative error 1.131e-08 (plain FD eps=1e-3 differs from Richardson by 1.3e-06)
+E5(ii) nz=800: adjoint +40.252144056243, FD-Richardson +40.252144022780: relative error 8.313e-10 (plain FD eps=1e-3 differs from Richardson by 1.3e-06)
+E5(ii) observed orders: 1.08, 3.36, 3.77
+=== E5 part=iv item=None quick=False ===
+E5(iv) R=20 (N=64): |u(zeta)-u_R40(zeta)|/|u_R40| on [-20,20)^2 = 2.464e-02; T(q=5)=4.219842 (relative change vs R=40: 1.21e-01)
+E5(iv) R=30 (N=96): |u(zeta)-u_R40(zeta)|/|u_R40| on [-20,20)^2 = 7.901e-04; T(q=5)=3.789680 (relative change vs R=40: 6.63e-03)
+E5(iv) R=40 (N=128): |u(zeta)-u_R40(zeta)|/|u_R40| on [-20,20)^2 = 0.000e+00; T(q=5)=3.764724 (relative change vs R=40: 0.00e+00)
+=== E5 part=iii item=3 quick=False ===
+iv_R20: J=9.514160e-04 T=1.086e-04 rho=9.908e-09 (rho/rho0=7.83e-07) solves=265/175 increases=43 time=99s stop=tol
+iv_R30: J=9.150839e-04 T=8.895e-05 rho=3.184e-09 (rho/rho0=2.52e-07) solves=172/119 increases=28 time=138s stop=tol
+iii_3: J=9.514258e-04 T=1.087e-04 rho=7.281e-09 (rho/rho0=4.07e-07) solves=311/206 increases=50 time=241s stop=tol
+=== E5 part=iii item=1 quick=False ===
+iv_R40: J=9.120020e-04 T=8.743e-05 rho=1.224e-08 (rho/rho0=9.68e-07) solves=147/103 increases=23 time=241s stop=tol
+=== E5 part=iii item=2 quick=False ===
+iii_2: J=9.514160e-04 T=1.086e-04 rho=1.240e-08 (rho/rho0=9.80e-07) solves=217/150 increases=35 time=166s stop=tol
+=== E5 part=v item=3 quick=False ===
+iii_1: J=9.514160e-04 T=1.086e-04 rho=1.132e-08 (rho/rho0=8.95e-07) solves=259/168 increases=40 time=410s stop=tol
+=== E5 part=v item=2 quick=False ===
+=== E5 part=iii item=0 quick=False ===
+v_fbsm_armijo_nc200: J=1.250924e+01 T=1.236e+01 rho=4.698e-02 (rho/rho0=4.41e-01) solves=605/300 increases=0 time=417s stop=max_iter
+v_fbsm_armijo_nc100: J=1.250837e+01 T=1.236e+01 rho=4.722e-02 (rho/rho0=4.57e-01) solves=605/300 increases=0 time=424s stop=max_iter
+iii_0: J=9.514160e-04 T=1.086e-04 rho=9.908e-09 (rho/rho0=7.83e-07) solves=265/175 increases=43 time=97s stop=tol
+=== E5 part=iii item=4 quick=False ===
+iii_4: J=9.513830e-04 T=1.082e-04 rho=4.841e-09 (rho/rho0=5.41e-07) solves=162/117 increases=26 time=62s stop=tol
+=== E5 part=iii item=5 quick=False ===
+iii_5: J=9.513831e-04 T=1.082e-04 rho=5.315e-09 (rho/rho0=5.94e-07) solves=182/134 increases=34 time=34s stop=tol
+=== E5 part=iii item=6 quick=False ===
+iii_6: J=9.513537e-04 T=1.066e-04 rho=1.228e-09 (rho/rho0=1.94e-07) solves=240/159 increases=35 time=21s stop=tol
+=== E5 part=v item=1 quick=False ===
+v_spg_H1_nc200: J=1.158744e+01 T=1.114e+01 rho=7.755e-05 (rho/rho0=7.29e-04) solves=368/288 increases=32 time=282s stop=tol
+v_lbfgsb_nc200: J=1.158744e+01 T=1.114e+01 rho=9.227e-05 (rho/rho0=8.67e-04) solves=88/89 increases=0 time=79s stop=`callback` raised `StopIteration`.

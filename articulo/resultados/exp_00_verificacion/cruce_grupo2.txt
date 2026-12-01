@@ -1,0 +1,12 @@
+Cross-check with Group 2 (revision/herramientas, read-only). Same u0, u1, q, dq, nu=0.8, zeta=2, N=32, L=14 (R=7).
+kappa  nc   nz   dJ[dq] adjoint (nematicon_oc)   FD (Richardson) of J_h   rel.diff to Group 2 (-1.776337930 / -1.754059631)
+0      100  400   -1.7761142973   -1.7761142975   1.26e-04
+0      200  800   -1.7762820243   -1.7762820243   3.15e-05
+0      400  1600  -1.7763239545   -1.7763239545   7.87e-06
+0      800  3200  -1.7763344370   -1.7763344370   1.97e-06
+0.05   100  400   -1.7538418021   -1.7538418024   1.24e-04
+0.05   200  800   -1.7540051759   -1.7540051759   3.10e-05
+0.05   400  1600  -1.7540460178   -1.7540460178   7.76e-06
+0.05   800  3200  -1.7540562281   -1.7540562281   1.94e-06
+kappa=0.0: Richardson extrapolation (nc=400,800): -1.7763379311; relative difference to Group 2: 6.37e-10
+kappa=0.05: Richardson extrapolation (nc=400,800): -1.7540596316; relative difference to Group 2: 3.46e-10

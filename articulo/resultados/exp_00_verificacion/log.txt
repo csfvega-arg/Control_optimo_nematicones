@@ -1,7 +1,9 @@
 E0 verification (quick=False); config: {'N': 128, 'R': 20.0, 'zeta': 5.0, 'nu': 200.0, 'nz': 400, 'nc': 100, 'q0': 5.0, 'qzeta': 5.0, 'm': 4.0, 'M': 8.0, 'kappa': 0.0, 'bc': 'free', 'workers': 1}
-direction $\sin(\pi z/\zeta)$: FD(1e-4)=+26.4376659585  FD(1e-3)=+26.4376519568  corrected=+26.4376663661 (rel.err 1.54e-08)  AMOP44=+64.91024004 (rel.err 1.46e+00)  AMOP38=+1.13536579 (rel.err 9.57e-01)
-direction $(z/\zeta)^2$: FD(1e-4)=+15.0635929463  FD(1e-3)=+15.0635892261  corrected=+15.0635932431 (rel.err 1.97e-08)  AMOP44=+19.99912932 (rel.err 3.28e-01)  AMOP38=+1.54254592 (rel.err 8.98e-01)
-direction random smooth: FD(1e-4)=+5.5182902214  FD(1e-3)=+5.5182898387  corrected=+5.5182903217 (rel.err 1.82e-08)  AMOP44=+9.05029236 (rel.err 6.40e-01)  AMOP38=+0.38991944 (rel.err 9.29e-01)
+[pair1] direction $\sin(\pi z/\zeta)$: FD(1e-4)=+26.4376659585  FD(1e-3)=+26.4376519568  corrected=+26.4376663661 (rel.err 1.54e-08)  AMOP44=+64.91024004 (rel.err 1.46e+00)  AMOP38=+1.13536579 (rel.err 9.57e-01)
+[pair1] direction $(z/\zeta)^2$: FD(1e-4)=+15.0635929463  FD(1e-3)=+15.0635892261  corrected=+15.0635932431 (rel.err 1.97e-08)  AMOP44=+19.99912932 (rel.err 3.28e-01)  AMOP38=+1.54254592 (rel.err 8.98e-01)
+[pair1] direction random smooth: FD(1e-4)=+5.5182902214  FD(1e-3)=+5.5182898387  corrected=+5.5182903217 (rel.err 1.82e-08)  AMOP44=+9.05029236 (rel.err 6.40e-01)  AMOP38=+0.38991944 (rel.err 9.29e-01)
+[pair2] direction $\sin(\pi z/\zeta)$: FD(1e-4)=+7.1386666515  FD(1e-3)=+7.1386522734  corrected=+7.1386666971 (rel.err 6.40e-09)  AMOP44=+39.76257342 (rel.err 4.57e+00)  AMOP38=+0.45115548 (rel.err 9.37e-01)
+[pair2] direction $z(1-z/\zeta)\cos(2\pi z/\zeta)$: FD(1e-4)=-0.5562413562  FD(1e-3)=-0.5562413204  corrected=-0.5562413459 (rel.err 1.85e-08)  AMOP44=-3.08124457 (rel.err 4.54e+00)  AMOP38=-0.12560696 (rel.err 7.74e-01)
 Taylor slope: corrected 2.000 (eps in [1.0e-06, 1.0e-02]), AMOP(44d,f) 0.999
    eps=1.00e-01  R_corrected=1.460e+00  R_amop44=3.846e+00
    eps=3.16e-02  R_corrected=1.495e-01  R_amop44=1.529e+00
@@ -20,6 +22,34 @@ Taylor slope: corrected 2.000 (eps in [1.0e-06, 1.0e-02]), AMOP(44d,f) 0.999
    eps=1.00e-08  R_corrected=9.883e-14  R_amop44=5.307e-07
    eps=3.16e-09  R_corrected=2.683e-13  R_amop44=1.678e-07
    eps=1.00e-09  R_corrected=8.707e-14  R_amop44=5.307e-08
+Taylor_pair2 slope: corrected 2.000 (eps in [1.0e-06, 1.0e-02]), AMOP(44d,f) 0.999
+   eps=1.00e-01  R_corrected=1.405e+00  R_amop44=3.116e+00
+   eps=3.16e-02  R_corrected=1.435e-01  R_amop44=1.286e+00
+   eps=1.00e-02  R_corrected=1.445e-02  R_amop44=4.376e-01
+   eps=3.16e-03  R_corrected=1.448e-03  R_amop44=1.415e-01
+   eps=1.00e-03  R_corrected=1.449e-04  R_amop44=4.506e-02
+   eps=3.16e-04  R_corrected=1.449e-05  R_amop44=1.428e-02
+   eps=1.00e-04  R_corrected=1.449e-06  R_amop44=4.520e-03
+   eps=3.16e-05  R_corrected=1.449e-07  R_amop44=1.430e-03
+   eps=1.00e-05  R_corrected=1.449e-08  R_amop44=4.521e-04
+   eps=3.16e-06  R_corrected=1.450e-09  R_amop44=1.430e-04
+   eps=1.00e-06  R_corrected=1.451e-10  R_amop44=4.521e-05
+   eps=3.16e-07  R_corrected=1.451e-11  R_amop44=1.430e-05
+   eps=1.00e-07  R_corrected=1.436e-12  R_amop44=4.521e-06
+   eps=3.16e-08  R_corrected=7.542e-14  R_amop44=1.430e-06
+   eps=1.00e-08  R_corrected=6.525e-14  R_amop44=4.521e-07
+   eps=3.16e-09  R_corrected=1.429e-14  R_amop44=1.430e-07
+   eps=1.00e-09  R_corrected=2.136e-14  R_amop44=4.521e-08
+cross G2 kappa=0.0: nc= 100 nz=  400: adjoint dJ=-1.7761142973  FD(Richardson) of J_h=-1.7761142975 (own consistency 1.3e-10);  Group-2 value -1.776337930: relative difference 1.26e-04
+cross G2 kappa=0.0: nc= 200 nz=  800: adjoint dJ=-1.7762820243  FD(Richardson) of J_h=-1.7762820243 (own consistency 6.8e-12);  Group-2 value -1.776337930: relative difference 3.15e-05
+cross G2 kappa=0.0: nc= 400 nz= 1600: adjoint dJ=-1.7763239545  FD(Richardson) of J_h=-1.7763239545 (own consistency 3.0e-13);  Group-2 value -1.776337930: relative difference 7.87e-06
+cross G2 kappa=0.0: nc= 800 nz= 3200: adjoint dJ=-1.7763344370  FD(Richardson) of J_h=-1.7763344370 (own consistency 5.4e-12);  Group-2 value -1.776337930: relative difference 1.97e-06
+cross G2 kappa=0.0: Delta^2-Richardson (nc=400,800) = -1.7763379311, relative difference to Group 2: 6.37e-10
+cross G2 kappa=0.05: nc= 100 nz=  400: adjoint dJ=-1.7538418021  FD(Richardson) of J_h=-1.7538418024 (own consistency 1.4e-10);  Group-2 value -1.754059631: relative difference 1.24e-04
+cross G2 kappa=0.05: nc= 200 nz=  800: adjoint dJ=-1.7540051759  FD(Richardson) of J_h=-1.7540051759 (own consistency 7.0e-12);  Group-2 value -1.754059631: relative difference 3.10e-05
+cross G2 kappa=0.05: nc= 400 nz= 1600: adjoint dJ=-1.7540460178  FD(Richardson) of J_h=-1.7540460178 (own consistency 5.3e-13);  Group-2 value -1.754059631: relative difference 7.76e-06
+cross G2 kappa=0.05: nc= 800 nz= 3200: adjoint dJ=-1.7540562281  FD(Richardson) of J_h=-1.7540562281 (own consistency 5.4e-12);  Group-2 value -1.754059631: relative difference 1.94e-06
+cross G2 kappa=0.05: Delta^2-Richardson (nc=400,800) = -1.7540596316, relative difference to Group 2: 3.46e-10
 reference solution nz=3200: mass drift 3.464e-14
 nz=  100 h=0.05000: mass drift(zeta)=6.866e-08 max_n=9.697e-08 elliptic residual=2.653e-13  rel L2 err u(zeta) vs nz=3200: 4.896e-06
 nz=  200 h=0.02500: mass drift(zeta)=4.045e-09 max_n=5.936e-09 elliptic residual=2.543e-13  rel L2 err u(zeta) vs nz=3200: 3.072e-07
@@ -58,4 +88,4 @@ LT contact beta=5000 dt=0.004: its=1536 conv=True err vs closed form=2.672e-03 e
 LT contact beta=5000 dt=0.002: its=3046 conv=True err vs closed form=1.135e-03 err vs PDAS=1.097e-03 bound violation=1.816e-07
 LT contact beta=5000 dt=0.001: its=6117 conv=True err vs closed form=5.943e-04 err vs PDAS=5.563e-04 bound violation=1.357e-05
 LT contact beta=5000 dt=0.0005: its=12192 conv=True err vs closed form=2.888e-04 err vs PDAS=2.509e-04 bound violation=8.943e-05
-timings (s): {'directional': 19.7, 'taylor': 19.1, 'state': 17.3, 'arrow4': 0.3, 'lie_trotter': 4.4, 'total': 60.8}
+timings (s): {'directional': 37.3, 'taylor': 58.4, 'state': 17.1, 'arrow4': 0.3, 'lie_trotter': 4.7, 'total': 117.8}

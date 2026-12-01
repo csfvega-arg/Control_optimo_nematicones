@@ -30,7 +30,7 @@ completos; no deben commitearse). Todas las rutas se resuelven con `pathlib` rel
 articulo/codigo/
   ESPECIFICACION.md        especificación técnica (matemático del Grupo 1)
   NOTAS_PROGRAMADOR.md     desvíos, dudas y hallazgos del programador
-  run_all.py               tests + experimentos
+  run_all.py               tests + experimentos (--quick, --only, --jobs N, --pilot)
   nematicon_oc/
     config.py              Config (dataclass serializable a JSON)
     grid.py                malla transversal, símbolo sigma, productos internos, ControlMesh (mallas en z, rigidez K)
@@ -38,17 +38,16 @@ articulo/codigo/
     adjoint.py             flecha 2: adjunto corregido (RK4 hacia atrás con paso 2h) + variantes INCORRECTAS de AMOP 2024
     gradient.py            flecha 3: ControlProblem (J_h, gradiente, Simpson por celda, gradiente de Sobolev, contadores)
     obstacle.py            flecha 4: PDAS, DST discreta/espectral, SOR proyectado, L-BFGS-B, Lie-Trotter del borrador, soluciones cerradas
-    optim.py               fbsm_relajado, fbsm_armijo, spg_H1, lbfgsb, pg_L2_armijo
-    problems.py            datos iniciales (vórtice, gaussiana), q_ref, construcción de objetivos
+    optim.py               fbsm_relajado, fbsm_armijo (arranque en caliente por defecto), spg_H1, lbfgsb, pg_L2_armijo, production_solve
+    problems.py            datos iniciales (vórtice, gaussiana), q_ref, objetivos (u[q](zeta), dilatación espectral)
     diagnostics.py         masa, ancho RMS, intensidad pico, diferencias L2 entre mallas
     io_utils.py            params.json, logs, csv, tablas LaTeX
     plotting.py            estilo de figuras (PDF vectorial, paleta Okabe-Ito + estilos de línea)
-  tests/                   pytest (38+ tests, ~30 s)
-  experiments/
-    exp_00_verificacion.py E0
-    piloto.py              piloto para fijar parámetros (no es un resultado del artículo)
-articulo/resultados/<experimento>/   params.json, log.txt, csv/npz
-articulo/resultados/tablas/*.tex     tablas (solo el entorno tabular; el epígrafe va en el artículo)
+  tests/                   pytest (~46 tests, ~30 s)
+  experiments/             exp_00 ... exp_08 y piloto.py (ver tabla)
+articulo/resultados/<experimento>/   params.json, log.txt, csv/json/npz (las corridas costosas se cachean en solve_*.{json,npz})
+articulo/resultados/tablas/*.tex     tablas (solo el entorno tabular, con booktabs; el epígrafe va en el artículo)
+articulo/resultados/RESUMEN_RESULTADOS.md   números clave por experimento (con ruta de origen)
 articulo/figuras/*.pdf               figuras
 ```
 
@@ -56,14 +55,43 @@ Convenciones: producto interno real `<f,g> = Re ∫ conj(f) g` con regla del rec
 valores nodales `q_0..q_nc`; `nz` múltiplo de `4·nc`. El adjunto se integra con paso `H = 2h` sobre el estado
 almacenado y `G = <y,θ>` se integra con Simpson por celda de control. Detalles en `ESPECIFICACION.md`.
 
+Protocolo de optimización de los experimentos: se resuelve siempre con **dos métodos independientes** desde `q ≡ 5`
+(`spg_H1` y `lbfgsb`), criterio de parada común `ρ(q) = 2κ‖Φ(q)−q‖_K ≤ rtol·ρ(q_ini)` (rtol = 1e-6 salvo E5(v):
+1e-3) o presupuesto de gradientes (se declara en cada `params.json`); el "óptimo calculado" es el de menor `J` y se
+reporta la discrepancia entre ambos controles.
+
+## Tiempos de referencia (1 hilo; N=64 / 128 / 256)
+Un gradiente completo (estado + adjunto, nz=400): 0.41 s / 1.3 s / 7.4 s; un estado solo: 0.24 / 0.97 / 3.9 s.
+La memoria del estado almacenado a N=256 es ~0.7 GB por proceso. Los tiempos reales de cada experimento están en
+`resultados/RESUMEN_RESULTADOS.md` y en los `params.json` (`wall_s`).
+
+## Ejecución en paralelo
+`python run_all.py --jobs 4` lanza los experimentos como procesos independientes (E5 espera a E4; E6 y E8 a E1 y E2).
+Los experimentos costosos aceptan además subconjuntos de casos para repartir en varios procesos y un ensamblado final:
+
+```bash
+python experiments/exp_01_gemelo.py --cases N64_1e-03,N64_1e-04     # resolver solo esos casos (cache en resultados/exp_01_gemelo/)
+python experiments/exp_01_gemelo.py --assemble-only                 # tablas y figuras con lo cacheado
+# análogos: exp_02_kappa.py --cases a_1e-02,...; exp_03_restricciones.py --stage {explore,solve_a,solve_b,refine,assemble};
+#           exp_04_fisico.py --stage {explore,solve,assemble} --cases w3_1e-03,...; exp_05_convergencia.py --part {i,ii,iii,iv,v,assemble} --item k;
+#           exp_06_metodos.py --problem A|B; exp_08_libre.py --cases e1_1e-03,... | refine
+```
+
 ## Correspondencia artículo <-> script <-> resultados
 
-| Elemento del artículo | Script | Carpeta de resultados |
+| Elemento del artículo | Script | Carpeta / archivos |
 |---|---|---|
-| Tabla derivada direccional (FD vs adjunto corregido vs AMOP (44d,f) vs AMOP (38a,c)) | `experiments/exp_00_verificacion.py` | `resultados/exp_00_verificacion/directional_derivative.csv`, `resultados/tablas/e0_directional_derivative.tex` |
-| Figura test de Taylor | idem | `figuras/e0_taylor.pdf`, `exp_00_verificacion/taylor.csv` |
-| Tabla masa / residuo elíptico / orden vs `nz` | idem | `resultados/tablas/e0_mass_residual.tex`, `figuras/e0_state_order.pdf`, `state_vs_nz.csv` |
-| Tabla flecha 4 vs soluciones cerradas | idem | `resultados/tablas/e0_arrow4_closed_form.tex`, `figuras/e0_arrow4_order.pdf`, `dst_vs_tridiagonal.csv` |
-| Tablas/figuras Lie-Trotter vs PDAS y criterio de parada | idem | `resultados/tablas/e0_lie_trotter_{stop,error}.tex`, `figuras/e0_lie_trotter_{stop,error}.pdf`, `lie_trotter_*.csv` |
-| Piloto (tiempos, escala del seguimiento, resolución, E1 corto, haz gaussiano) | `experiments/piloto.py` | `resultados/piloto/`, `figuras/piloto_*.pdf` |
-| E1–E7 | (Fase 2, pendiente) | `resultados/exp_0X_*/` |
+| E0: derivada direccional (FD vs adjunto corregido vs AMOP (44d,f), (38a,c); dos pares (q,u1)) | `exp_00_verificacion.py` | `resultados/tablas/e0_directional_derivative.tex`, `exp_00_verificacion/directional_derivative.csv` |
+| E0: test de Taylor (κ=0 libre; κ=1e-2 fijo) | idem | `figuras/e0_taylor.pdf`, `figuras/e0_taylor_kappa.pdf`, `taylor*.csv` |
+| E0: cruce con el Grupo 2 | idem | `exp_00_verificacion/cruce_grupo2.{json,txt}` |
+| E0: masa / residuo elíptico / orden vs `nz` | idem | `tablas/e0_mass_residual.tex`, `figuras/e0_state_order.pdf` |
+| E0: flecha 4 vs soluciones cerradas; Lie-Trotter vs PDAS | idem | `tablas/e0_arrow4_closed_form.tex`, `tablas/e0_lie_trotter_{stop,error}.tex`, `figuras/e0_arrow4_order.pdf`, `figuras/e0_lie_trotter_{stop,error}.pdf` |
+| E1: experimento gemelo | `exp_01_gemelo.py` | `tablas/e1_{recovery,solvers}.tex`, `figuras/e1_{controls,history}.pdf`, `exp_01_gemelo/gn_spectrum.*` |
+| E2: objetivo no alcanzable, curva L | `exp_02_kappa.py` | `tablas/e2_{a,b}.tex`, `figuras/e2_{lcurve,controls_a,controls_b}.pdf` |
+| E3: restricciones activas | `exp_03_restricciones.py` | `tablas/e3_{contact,interior_integral,refinement}.tex`, `figuras/e3_case_{a,b}.pdf` |
+| E4: haz gaussiano | `exp_04_fisico.py` | `tablas/e4_targets.tex`, `figuras/e4_{controls,width,profiles}.pdf`, `exp_04_fisico/exploracion*.{json,csv}` |
+| E5: convergencia (i)-(v) | `exp_05_convergencia.py` | `tablas/e5_*.tex`, `figuras/e5_*.pdf` |
+| E6: comparación de métodos | `exp_06_metodos.py` | `tablas/e6_methods.tex`, `figuras/e6_{J,rho}.pdf` |
+| E7s: barrido puro vs κ | `exp_07_barrido.py` | `tablas/e7_sweep.tex`, `figuras/e7_rho.pdf` |
+| E8: extremo libre | `exp_08_libre.py` | `tablas/e8_{free_end,end_slope}.tex`, `figuras/e8_controls.pdf` |
+| Piloto (tiempos, escala del seguimiento, resolución, E1 corto, haz gaussiano) | `piloto.py` | `resultados/piloto/`, `figuras/piloto_*.pdf` |

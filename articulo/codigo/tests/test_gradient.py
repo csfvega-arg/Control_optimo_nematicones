@@ -129,3 +129,29 @@ def test_sobolev_gradient(make_problem):
     Ks = P.mesh.stiffness_matvec(s)
     assert s[0] == 0 and s[-1] == 0
     assert np.max(np.abs(Ks[1:-1] - g[1:-1])) < 1e-10
+
+
+def test_cell_integrals_match_simpson_total():
+    from nematicon_oc.gradient import cell_integrals
+
+    nc, r, zeta = 6, 2, 3.0
+    H = zeta / (nc * 2 * r)
+    z = np.linspace(0, zeta, nc * 2 * r + 1)
+    G = 1.0 + z - 0.5 * z**2
+    c = cell_integrals(G, nc, r, H)
+    assert c.shape == (nc,)
+    assert abs(c.sum() - (zeta + zeta**2 / 2 - zeta**3 / 6)) < 1e-13
+
+
+def test_dilate_preserves_mass_and_is_exact_for_gaussian():
+    from nematicon_oc.grid import make_grid
+    from nematicon_oc.problems import dilate, gaussian_beam
+
+    g = make_grid(64, 20.0)
+    u = gaussian_beam(g, 3.0, 3.0)
+    assert np.max(np.abs(dilate(g, u, 1.0) - u)) < 1e-13
+    for s in (0.9, 1 / 1.03):
+        d = dilate(g, u, s)
+        exact = s * 3.0 * np.exp(-(s**2) * (g.X**2 + g.Y**2) / 9.0)
+        assert np.max(np.abs(d - exact)) < 1e-12
+        assert abs(g.norm2(d) / g.norm2(u) - 1) < 1e-12

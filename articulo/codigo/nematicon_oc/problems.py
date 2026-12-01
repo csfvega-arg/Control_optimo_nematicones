@@ -55,3 +55,23 @@ def make_target(cfg: Config, grid: Grid, u0: np.ndarray, qn: np.ndarray, workers
     mesh = ControlMesh(cfg.zeta, cfg.nc, cfg.nz)
     w = cfg.workers if workers is None else workers
     return propagate_state(grid, cfg.nu, np.asarray(u0, dtype=complex), mesh.q_half(qn), mesh.h, cfg.nz, w)
+
+
+# ------------------------------------------------------------ dilated targets
+def dilate(grid: Grid, u: np.ndarray, s: float) -> np.ndarray:
+    """``u1(x) = s * u(s x)`` by spectral (Fourier) interpolation of the band-limited periodic field ``u``.
+
+    For ``s < 1`` the field is widened by ``1/s`` and the mass ``int |u|^2`` is preserved (2D). The Nyquist
+    mode is evaluated as a cosine (real symmetric splitting). ``u`` must be negligible near the box edge
+    (the points ``s x`` stay inside the box, so no wrap-around occurs).
+    """
+    N = grid.N
+    C = np.fft.fft2(u) / (N * N)
+    k = np.fft.fftfreq(N, d=1.0 / N) * (2.0 * np.pi / (2.0 * grid.R))  # angular wavenumbers
+    y = s * grid.x + grid.R  # FFT convention: node j <-> x_j + R = j dx
+    E = np.exp(1j * np.outer(y, k))  # (N points, N modes)
+    # Nyquist: coefficient at index N/2 represents cos(k y) (split half between +-k)
+    idx = np.where(np.isclose(np.abs(k), np.pi * N / (2.0 * grid.R)))[0]
+    if idx.size:
+        E[:, idx] = np.cos(np.outer(y, k[idx]))
+    return s * (E @ C @ E.T)

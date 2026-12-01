@@ -1,0 +1,39 @@
+{
+  "experiment": "exp_07_barrido",
+  "quick": false,
+  "N": 64,
+  "iterations": 60,
+  "kappas": [
+    1000.0,
+    300.0,
+    100.0,
+    30.0,
+    10.0,
+    3.0,
+    1.0,
+    0.3,
+    0.1,
+    0.03,
+    0.01,
+    0.001
+  ],
+  "kappas_requested": [
+    10.0,
+    3.0,
+    1.0,
+    0.3,
+    0.1,
+    0.03,
+    0.01,
+    0.001
+  ],
+  "problem": "E2(b)",
+  "wall_s": 3.9883970440005214,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

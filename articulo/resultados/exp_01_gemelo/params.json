@@ -1,0 +1,22 @@
+{
+  "experiment": "exp_01_gemelo",
+  "quick": false,
+  "kappas": [
+    0.01,
+    0.001,
+    0.0001,
+    1e-05
+  ],
+  "bc": "fixed",
+  "start": "q=5",
+  "solvers": "spg_H1 + lbfgsb, stop rho<=1e-6 rho0 or budget (1500 grads at N=64, 800 at N=128)",
+  "resolution": "nz=400, nc=100",
+  "wall_s": 9.018209821999335,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

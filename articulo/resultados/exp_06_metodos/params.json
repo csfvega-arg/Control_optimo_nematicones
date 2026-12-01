@@ -1,0 +1,26 @@
+{
+  "experiment": "exp_06_metodos",
+  "quick": false,
+  "N": 64,
+  "nz": 400,
+  "nc": 100,
+  "bc": "fixed",
+  "budget": 600,
+  "methods": [
+    "fbsm_eta1",
+    "fbsm_eta01",
+    "fbsm_armijo",
+    "spg_H1",
+    "lbfgsb",
+    "pg_L2"
+  ],
+  "rtol": 1e-06,
+  "wall_s": 3.696279372999925,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

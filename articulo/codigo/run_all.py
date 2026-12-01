@@ -25,12 +25,38 @@ def run(cmd: list[str]) -> int:
     return subprocess.call(cmd, cwd=HERE)
 
 
+# experiments that read the cached results of others (E5 reads the E4 selection; E6/E8 reuse E1/E2 solves)
+DEPS = {"exp_05_convergencia.py": ["exp_04_fisico.py"], "exp_06_metodos.py": ["exp_01_gemelo.py", "exp_02_kappa.py"],
+        "exp_08_libre.py": ["exp_01_gemelo.py", "exp_02_kappa.py"]}
+
+
+def run_parallel(scripts, jobs, quick):
+    """Run the experiment scripts as concurrent processes (at most ``jobs``), after their dependencies."""
+    pending = {s.name: s for s in scripts}
+    running, done = {}, {}
+    while pending or running:
+        for name in list(pending):
+            deps = [d for d in DEPS.get(name, []) if d in pending or d in running]
+            if len(running) < jobs and not deps:
+                cmd = [sys.executable, str(Path("experiments") / name)] + (["--quick"] if quick else [])
+                print("\n$", " ".join(cmd), flush=True)
+                running[name] = subprocess.Popen(cmd, cwd=HERE)
+                del pending[name]
+        time.sleep(2)
+        for name, p in list(running.items()):
+            if p.poll() is not None:
+                done[name] = p.returncode
+                del running[name]
+    return done
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--quick", action="store_true", help="low resolution (fast review run)")
     ap.add_argument("--skip-tests", action="store_true")
     ap.add_argument("--only", default="", help="substring: run only the experiments whose file name contains it")
     ap.add_argument("--pilot", action="store_true", help="also run the pilot study (experiments/piloto.py)")
+    ap.add_argument("--jobs", type=int, default=1, help="experiments run concurrently (each single-threaded); dependencies are respected")
     a = ap.parse_args()
 
     t0 = time.perf_counter()
@@ -40,13 +66,13 @@ def main() -> int:
     scripts = sorted((HERE / "experiments").glob("exp_*.py"))
     if a.pilot:
         scripts.append(HERE / "experiments" / "piloto.py")
-    for s in scripts:
-        if a.only and a.only not in s.name:
-            continue
-        cmd = [sys.executable, str(Path("experiments") / s.name)]
-        if a.quick:
-            cmd.append("--quick")
-        status[s.name] = run(cmd)
+    scripts = [s for s in scripts if not a.only or a.only in s.name]
+    if a.jobs <= 1:
+        for s in scripts:
+            cmd = [sys.executable, str(Path("experiments") / s.name)] + (["--quick"] if a.quick else [])
+            status[s.name] = run(cmd)
+    else:
+        status.update(run_parallel(scripts, a.jobs, a.quick))
     print("\n==== summary ====")
     for k, v in status.items():
         print(f"{k:35s} {'OK' if v == 0 else f'FAILED (exit {v})'}")

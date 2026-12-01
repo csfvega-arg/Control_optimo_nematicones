@@ -1,0 +1,63 @@
+=== E1 (quick=False, cases=['N128_1e-03'], assemble_only=False) ===
+=== E1 (quick=False, cases=['N64_1e-05'], assemble_only=False) ===
+=== E1 (quick=False, cases=['N64_1e-04'], assemble_only=False) ===
+=== E1 (quick=False, cases=['N64_1e-02', 'N64_1e-03'], assemble_only=False) ===
+solve_N64_k1e-02 spg_H1: J=5.564744e-03 T=2.375e-03 reg=3.190e-03 rho=9.683e-09 (rho/rho0=7.66e-08) solves(state/adj)=62/51 time=25s stop=tol
+solve_N64_k1e-02 lbfgsb: J=5.564744e-03 T=2.375e-03 reg=3.190e-03 rho=1.244e-07 (rho/rho0=9.83e-07) solves(state/adj)=158/159 time=85s stop=`callback` raised `StopIteration`.
+solve_N64_k1e-02: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.728e-06  K-norm=4.545e-06
+solve_N64_k1e-03 spg_H1: J=9.514160e-04 T=1.086e-04 reg=8.428e-04 rho=9.908e-09 (rho/rho0=7.83e-07) solves(state/adj)=265/175 time=99s stop=tol
+solve_N64_k1e-03 lbfgsb: J=9.514160e-04 T=1.086e-04 reg=8.428e-04 rho=1.098e-08 (rho/rho0=8.68e-07) solves(state/adj)=227/228 time=120s stop=`callback` raised `StopIteration`.
+solve_N64_k1e-03: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=1.138e-06  K-norm=5.303e-06
+solve_N64_k1e-04 spg_H1: J=1.317157e-04 T=2.802e-05 reg=1.037e-04 rho=1.243e-09 (rho/rho0=9.83e-07) solves(state/adj)=859/512 time=345s stop=tol
+solve_N64_k1e-04 lbfgsb: J=1.317157e-04 T=2.802e-05 reg=1.037e-04 rho=1.452e-08 (rho/rho0=1.15e-05) solves(state/adj)=546/547 time=356s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+solve_N64_k1e-04: best=spg_H1  ||q_spg-q_lbfgsb||_inf=2.758e-06  K-norm=1.109e-05
+solve_N128_k1e-03 spg_H1: J=9.514160e-04 T=1.086e-04 reg=8.428e-04 rho=1.132e-08 (rho/rho0=8.95e-07) solves(state/adj)=259/168 time=448s stop=tol
+solve_N128_k1e-03 lbfgsb: J=9.514160e-04 T=1.086e-04 reg=8.428e-04 rho=5.872e-09 (rho/rho0=4.64e-07) solves(state/adj)=209/210 time=479s stop=`callback` raised `StopIteration`.
+solve_N128_k1e-03: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.284e-06  K-norm=3.234e-06
+solve_N64_k1e-05 spg_H1: J=2.318887e-05 T=3.589e-06 reg=1.960e-05 rho=1.489e-06 (rho/rho0=1.18e-02) solves(state/adj)=2574/1500 time=1101s stop=max_iter
+solve_N64_k1e-05 lbfgsb: J=2.316284e-05 T=3.592e-06 reg=1.957e-05 rho=4.538e-07 (rho/rho0=3.59e-03) solves(state/adj)=1076/1077 time=501s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+solve_N64_k1e-05: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=1.198e-02  K-norm=5.678e-02
+=== E1 (quick=False, cases=None, assemble_only=True) ===
+GN spectrum: N=64; gradient of T at q_ref: ||g||_inf = 0.00e+00 (T(q_ref)=0)
+GN spectrum: symmetry defect 3.80e-08; largest eigenvalues (K-metric): 1.534e+02, 2.412e-02, 1.797e-04, 4.223e-05, 2.314e-07, 1.285e-07, 1.186e-08, 5.902e-09
+             eigenvalues 9..30: 2.94e-09, 1.83e-09, 1.17e-09, 8.15e-10, 5.56e-10, 4.10e-10, 3.02e-10, 2.28e-10, 1.74e-10, 1.37e-10, 1.08e-10, 8.68e-11, 7.01e-11, 5.74e-11, 4.71e-11, 3.94e-11, 3.28e-11, 2.76e-11, 2.34e-11, 2.00e-11, 1.61e-11, 1.34e-11
+[cache] solve_N64_k1e-02: loaded
+E1 N=64 kappa=0.01: best=spg_H1 J=5.5647e-03 (J(q_ref)=2.8060e-02, J(5)=4.2198e+00) T=2.375e-03 kappa|qdot|^2=3.190e-03 rho=9.68e-09 relL2err=0.678 inf err=0.627 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-03: loaded
+E1 N=64 kappa=0.001: best=lbfgsb J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.10e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-04: loaded
+E1 N=64 kappa=0.0001: best=spg_H1 J=1.3172e-04 (J(q_ref)=2.8060e-04, J(5)=4.2198e+00) T=2.802e-05 kappa|qdot|^2=1.037e-04 rho=1.24e-09 relL2err=0.514 inf err=0.470 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-05: loaded
+E1 N=64 kappa=1e-05: best=lbfgsb J=2.3163e-05 (J(q_ref)=2.8060e-05, J(5)=4.2198e+00) T=3.592e-06 kappa|qdot|^2=1.957e-05 rho=4.54e-07 relL2err=0.246 inf err=0.237 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N128_k1e-03: loaded
+E1 N=128 kappa=0.001: best=spg_H1 J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.13e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+=== E1 (quick=False, cases=None, assemble_only=True) ===
+[cache] solve_N64_k1e-02: loaded
+E1 N=64 kappa=0.01: best=spg_H1 J=5.5647e-03 (J(q_ref)=2.8060e-02, J(5)=4.2198e+00) T=2.375e-03 kappa|qdot|^2=3.190e-03 rho=9.68e-09 relL2err=0.678 inf err=0.627 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-03: loaded
+E1 N=64 kappa=0.001: best=lbfgsb J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.10e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-04: loaded
+E1 N=64 kappa=0.0001: best=spg_H1 J=1.3172e-04 (J(q_ref)=2.8060e-04, J(5)=4.2198e+00) T=2.802e-05 kappa|qdot|^2=1.037e-04 rho=1.24e-09 relL2err=0.514 inf err=0.470 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-05: loaded
+E1 N=64 kappa=1e-05: best=lbfgsb J=2.3163e-05 (J(q_ref)=2.8060e-05, J(5)=4.2198e+00) T=3.592e-06 kappa|qdot|^2=1.957e-05 rho=4.54e-07 relL2err=0.246 inf err=0.237 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N128_k1e-03: loaded
+E1 N=128 kappa=0.001: best=spg_H1 J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.13e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+E1 GN: kappa=0.01: number of modes with mu_k > 2 kappa (resolved by the data): 2
+E1 GN: kappa=0.001: number of modes with mu_k > 2 kappa (resolved by the data): 2
+E1 GN: kappa=0.0001: number of modes with mu_k > 2 kappa (resolved by the data): 2
+E1 GN: kappa=1e-05: number of modes with mu_k > 2 kappa (resolved by the data): 4
+=== E1 (quick=False, cases=None, assemble_only=True) ===
+[cache] solve_N64_k1e-02: loaded
+E1 N=64 kappa=0.01: best=spg_H1 J=5.5647e-03 (J(q_ref)=2.8060e-02, J(5)=4.2198e+00) T=2.375e-03 kappa|qdot|^2=3.190e-03 rho=9.68e-09 relL2err=0.678 inf err=0.627 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-03: loaded
+E1 N=64 kappa=0.001: best=lbfgsb J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.10e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-04: loaded
+E1 N=64 kappa=0.0001: best=spg_H1 J=1.3172e-04 (J(q_ref)=2.8060e-04, J(5)=4.2198e+00) T=2.802e-05 kappa|qdot|^2=1.037e-04 rho=1.24e-09 relL2err=0.514 inf err=0.470 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-05: loaded
+E1 N=64 kappa=1e-05: best=lbfgsb J=2.3163e-05 (J(q_ref)=2.8060e-05, J(5)=4.2198e+00) T=3.592e-06 kappa|qdot|^2=1.957e-05 rho=4.54e-07 relL2err=0.246 inf err=0.237 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N128_k1e-03: loaded
+E1 N=128 kappa=0.001: best=spg_H1 J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.13e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+E1 GN: kappa=0.01: number of modes with mu_k > 2 kappa (resolved by the data): 2
+E1 GN: kappa=0.001: number of modes with mu_k > 2 kappa (resolved by the data): 2
+E1 GN: kappa=0.0001: number of modes with mu_k > 2 kappa (resolved by the data): 2
+E1 GN: kappa=1e-05: number of modes with mu_k > 2 kappa (resolved by the data): 4

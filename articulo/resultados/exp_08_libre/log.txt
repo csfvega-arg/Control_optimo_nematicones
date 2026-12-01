@@ -1,0 +1,12 @@
+=== E8 quick=False cases=['e1_1e-03'] ===
+solve_e1_1e-03 spg_H1: J=2.676507e-04 T=4.694e-05 reg=2.207e-04 rho=8.123e-09 (rho/rho0=9.08e-07) solves(state/adj)=288/181 time=106s stop=tol
+solve_e1_1e-03 lbfgsb: J=2.676507e-04 T=4.694e-05 reg=2.207e-04 rho=2.971e-07 (rho/rho0=3.32e-05) solves(state/adj)=247/248 time=119s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+solve_e1_1e-03: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=7.813e-07  K-norm=3.605e-06
+=== E8 quick=False cases=['e2a_1e-02'] ===
+solve_e2a_1e-02 spg_H1: J=4.943557e-02 T=9.910e-03 reg=3.953e-02 rho=2.166e-07 (rho/rho0=8.07e-07) solves(state/adj)=74/60 time=30s stop=tol
+solve_e2a_1e-02 lbfgsb: J=4.943557e-02 T=9.910e-03 reg=3.953e-02 rho=2.529e-07 (rho/rho0=9.43e-07) solves(state/adj)=184/185 time=90s stop=`callback` raised `StopIteration`.
+solve_e2a_1e-02: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.153e-05  K-norm=1.249e-05
+=== E8 quick=False cases=['e2a_1e-03'] ===
+solve_e2a_1e-03 spg_H1: J=7.052108e-03 T=1.043e-03 reg=6.009e-03 rho=2.707e-09 (rho/rho0=1.01e-07) solves(state/adj)=384/260 time=136s stop=tol
+solve_e2a_1e-03 lbfgsb: J=7.052108e-03 T=1.043e-03 reg=6.009e-03 rho=2.529e-08 (rho/rho0=9.42e-07) solves(state/adj)=189/190 time=90s stop=`callback` raised `StopIteration`.
+solve_e2a_1e-03: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.714e-06  K-norm=6.818e-06

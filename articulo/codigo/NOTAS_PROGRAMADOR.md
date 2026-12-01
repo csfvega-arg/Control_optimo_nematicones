@@ -55,3 +55,37 @@ Desvíos respecto de `ESPECIFICACION.md`, dudas y hallazgos. Los números citado
   (0.05, 0.1, 0.2 para dt = 0.002, 0.001, 0.0005 con tol = 1e-4), reproduciendo HALLAZGOS §3; con `diff/dt < tol`
   el residuo es ~tol. Con penalización, el error respecto de PDAS no tiende a 0 con dt → 0 a β fijo: está dominado
   por la violación de la cota, O(1/β) (ver `tablas/e0_lie_trotter_error.tex`).
+
+# Fase 2 (experimentos E0-ampliado, E1-E8): desvíos y hallazgos
+
+(Los números concretos están en `articulo/resultados/RESUMEN_RESULTADOS.md`.)
+
+## Cambios en el código respecto de la Fase 1
+- `fbsm_armijo`: `warm_start=True` por defecto (decisión del matemático); `rtol` (criterio común `ρ ≤ rtol·ρ(q_ini)`,
+  `ρ = 2κ‖Φ(q)−q‖_K`) en todos los optimizadores; `ρ` se guarda en las historias (`history["rho"]`). L-BFGS-B corta
+  por el mismo criterio mediante `StopIteration` en el callback (además del presupuesto de evaluaciones) y usa
+  `ftol=1e-16, gtol=1e-14`.
+- `optim.production_solve`: protocolo de producción (SPG-H1 + L-BFGS-B desde `q ≡ 5`, óptimo = el de menor `J`).
+- `problems.dilate`: objetivo `s·u(s x)` por interpolación espectral (probado: exacto para gaussianas, conserva la masa a 1e-12).
+- `gradient.cell_integrals`: integral de `G` por celda (Simpson), usada en E3.
+- `io_utils.set_quick`: las corridas `--quick` van a `resultados/_quick` y `figuras/_quick`.
+
+## Desvíos de lo pedido (todos documentados también en los `params.json` / logs)
+1. **Presupuestos.** Para que el conjunto completo entre en el tiempo disponible: E2 usa presupuesto 400 gradientes
+   por método (no 1500) y E8 400; E4 400 (N=128); E3 800 (N=128). Todos los casos de E1 usan 1500 (N=64) y 800 (N=128) y, salvo
+   κ=1e-5, terminan por el criterio `ρ ≤ 1e-6 ρ0` mucho antes (ver tablas).
+2. **E3.** (a) con κ=1e-3 (y 1e-2, 1e-4) el contacto con M=8 abarca casi todo [0,ζ] y las capas de transición ocupan 1-2 celdas
+   (|q̇| en el borde no es pequeña, no hay nada que verificar); elegí el primer κ del grupo {1e-3,1e-2,1e-4,3e-2,1e-1,...} con capas
+   de ≥3 celdas (κ=3e-2). (b) Ninguno de los casos sugeridos activa las dos cotas: `q_osc` con A=3,4 y κ=1e-3,1e-2,1e-1 solo
+   activa la cota inferior m (A=5 queda excluido a priori: `q_osc(3ζ/4)=0` hace singular el modo cero de `−νΔ+q`); la caja [4.5,5.5]
+   con q_ref y κ=1e-3,1e-2,1e-1 tampoco (solo m, o ninguna). Lo que sí da ambas: caja [4.7,5.3] con el q_ref de E1 y κ=1e-4. Exploración
+   (N=64) registrada en `exp_03_restricciones/exploracion*.json`. La exploración del grupo (b) usa L-BFGS-B porque
+   **SPG-H1 se estanca con restricciones activas** (ρ/ρ0 queda en 0.2-0.7 tras 500 gradientes; ver `exploracion_b_spg_not_converged.json`).
+   Las refinaciones nc=200,400 de (a) se hacen a N=64 (nz=4nc) con SPG-H1, y se agrega κ=1e-2 (capas más gruesas).
+3. **E4.** Selección de ν por regla explícita (el de mayor sensibilidad de w(ζ) a q con resolución verificada; ν<200 solo si
+   gana ≥1.5×): resultó ν=20, a*=1.9916 (ver `exp_04_fisico/seleccion.json`), no ν=200.
+4. **E7s.** La grilla pedida (κ ≤ 10) no contiene ningún valor para el que el barrido puro converja: el umbral es κ ≈ μ_max/2 ≈ 77
+   (μ_max ≈ 153 es el mayor autovalor del hessiano de T en la métrica K, E1). Agregué κ ∈ {30, 100, 300, 1000} para mostrar la transición.
+5. **E5(iii).** El "más fino" es (N,nz,nc)=(64,800,200) (mayor nc); la corrida (128,400,100) no es más fina en nc. Resolvedor: SPG-H1 (el mismo para
+   los siete).
+6. **E6/E5(v).** `pg_L2_armijo` no alcanza `ρ ≤ 1e-3 ρ0` en el presupuesto en la mayoría de los casos (se marca con `*`).

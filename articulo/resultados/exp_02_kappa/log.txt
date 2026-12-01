@@ -1,0 +1,83 @@
+=== E2 (quick=False, cases=['a_1e-01', 'a_3e-02', 'a_1e-02', 'a_3e-03', 'a_1e-03', 'a_3e-04', 'a_1e-04', 'a_1e-05']) ===
+solve_a_1e-01 spg_H1: J=1.047699e+00 T=8.753e-03 reg=1.039e+00 rho=1.712e-07 (rho/rho0=5.93e-08) solves(state/adj)=85/73 time=41s stop=tol
+solve_a_1e-01 lbfgsb: J=1.047699e+00 T=8.753e-03 reg=1.039e+00 rho=2.759e-06 (rho/rho0=9.55e-07) solves(state/adj)=134/135 time=66s stop=`callback` raised `StopIteration`.
+solve_a_1e-01: best=spg_H1  ||q_spg-q_lbfgsb||_inf=4.023e-06  K-norm=1.215e-05
+solve_a_3e-02 spg_H1: J=3.181147e-01 T=4.384e-03 reg=3.137e-01 rho=1.391e-07 (rho/rho0=1.22e-07) solves(state/adj)=120/105 time=49s stop=tol
+solve_a_3e-02 lbfgsb: J=3.181147e-01 T=4.384e-03 reg=3.137e-01 rho=1.108e-06 (rho/rho0=9.73e-07) solves(state/adj)=114/115 time=55s stop=`callback` raised `StopIteration`.
+solve_a_3e-02: best=spg_H1  ||q_spg-q_lbfgsb||_inf=3.753e-06  K-norm=1.761e-05
+solve_a_1e-02 spg_H1: J=1.086759e-01 T=3.745e-03 reg=1.049e-01 rho=3.742e-07 (rho/rho0=9.86e-07) solves(state/adj)=159/133 time=59s stop=tol
+solve_a_1e-02 lbfgsb: J=1.086759e-01 T=3.745e-03 reg=1.049e-01 rho=3.683e-07 (rho/rho0=9.71e-07) solves(state/adj)=122/123 time=56s stop=`callback` raised `StopIteration`.
+solve_a_1e-02: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.011e-05  K-norm=2.008e-05
+solve_a_3e-03 spg_H1: J=3.500692e-02 T=3.177e-03 reg=3.183e-02 rho=3.460e-08 (rho/rho0=3.04e-07) solves(state/adj)=104/88 time=39s stop=tol
+solve_a_3e-03 lbfgsb: J=3.500692e-02 T=3.177e-03 reg=3.183e-02 rho=8.175e-08 (rho/rho0=7.18e-07) solves(state/adj)=140/141 time=66s stop=`callback` raised `StopIteration`.
+solve_a_3e-03: best=spg_H1  ||q_spg-q_lbfgsb||_inf=4.527e-06  K-norm=1.171e-05
+solve_a_1e-03 spg_H1: J=1.348623e-02 T=2.377e-03 reg=1.111e-02 rho=3.227e-08 (rho/rho0=8.50e-07) solves(state/adj)=104/81 time=36s stop=tol
+solve_a_1e-03 lbfgsb: J=1.348623e-02 T=2.377e-03 reg=1.111e-02 rho=3.155e-08 (rho/rho0=8.32e-07) solves(state/adj)=158/159 time=66s stop=`callback` raised `StopIteration`.
+solve_a_1e-03: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=4.357e-06  K-norm=1.772e-05
+solve_a_3e-04 spg_H1: J=5.281183e-03 T=1.363e-03 reg=3.918e-03 rho=7.333e-10 (rho/rho0=6.44e-08) solves(state/adj)=364/241 time=126s stop=tol
+solve_a_3e-04 lbfgsb: J=5.281183e-03 T=1.363e-03 reg=3.918e-03 rho=4.274e-09 (rho/rho0=3.75e-07) solves(state/adj)=202/203 time=91s stop=`callback` raised `StopIteration`.
+solve_a_3e-04: best=spg_H1  ||q_spg-q_lbfgsb||_inf=8.695e-07  K-norm=3.403e-06
+solve_a_1e-04 spg_H1: J=2.375368e-03 T=6.611e-04 reg=1.714e-03 rho=2.145e-08 (rho/rho0=5.65e-06) solves(state/adj)=574/400 time=208s stop=max_iter
+solve_a_1e-04 lbfgsb: J=2.375368e-03 T=6.611e-04 reg=1.714e-03 rho=7.202e-08 (rho/rho0=1.90e-05) solves(state/adj)=277/278 time=138s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+solve_a_1e-04: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=9.476e-06  K-norm=7.945e-05
+solve_a_1e-05 spg_H1: J=1.257296e-03 T=2.824e-05 reg=1.229e-03 rho=2.689e-04 (rho/rho0=7.09e-01) solves(state/adj)=625/400 time=227s stop=max_iter
+solve_a_1e-05 lbfgsb: J=4.260664e-04 T=9.323e-05 reg=3.328e-04 rho=1.504e-07 (rho/rho0=3.96e-04) solves(state/adj)=402/403 time=196s stop=STOP: TOTAL NO. OF F,G EVALUATIONS EXCEE
+solve_a_1e-05: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=1.201e+00  K-norm=8.544e+00
+=== E2 (quick=False, cases=['b_1e-01', 'b_3e-02', 'b_1e-02', 'b_3e-03', 'b_1e-03', 'b_3e-04', 'b_1e-04', 'b_1e-05']) ===
+solve_b_1e-01 spg_H1: J=1.301071e+01 T=1.232e+01 reg=6.953e-01 rho=1.306e-07 (rho/rho0=2.18e-07) solves(state/adj)=84/68 time=31s stop=tol
+solve_b_1e-01 lbfgsb: J=1.301071e+01 T=1.232e+01 reg=6.953e-01 rho=5.768e-07 (rho/rho0=9.63e-07) solves(state/adj)=140/141 time=66s stop=`callback` raised `StopIteration`.
+solve_b_1e-01: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.101e-06  K-norm=3.117e-06
+solve_b_3e-02 spg_H1: J=1.221518e+01 T=1.158e+01 reg=6.325e-01 rho=8.593e-08 (rho/rho0=3.55e-07) solves(state/adj)=303/220 time=115s stop=tol
+solve_b_3e-02 lbfgsb: J=1.221518e+01 T=1.158e+01 reg=6.325e-01 rho=2.323e-07 (rho/rho0=9.60e-07) solves(state/adj)=122/123 time=59s stop=`callback` raised `StopIteration`.
+solve_b_3e-02: best=spg_H1  ||q_spg-q_lbfgsb||_inf=9.811e-07  K-norm=3.641e-06
+solve_b_1e-02 spg_H1: J=1.158899e+01 T=1.114e+01 reg=4.482e-01 rho=3.530e-09 (rho/rho0=3.42e-08) solves(state/adj)=401/305 time=147s stop=tol
+solve_b_1e-02 lbfgsb: J=1.158899e+01 T=1.114e+01 reg=4.482e-01 rho=1.664e-07 (rho/rho0=1.61e-06) solves(state/adj)=85/86 time=39s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+solve_b_1e-02: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.418e-06  K-norm=6.148e-06
+solve_b_3e-03 spg_H1: J=1.118977e+01 T=1.095e+01 reg=2.368e-01 rho=2.562e-08 (rho/rho0=6.75e-07) solves(state/adj)=370/287 time=134s stop=tol
+solve_b_3e-03 lbfgsb: J=1.118977e+01 T=1.095e+01 reg=2.368e-01 rho=4.275e-08 (rho/rho0=1.13e-06) solves(state/adj)=115/116 time=50s stop=ABNORMAL: 
+solve_b_3e-03: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=9.774e-07  K-norm=5.737e-06
+solve_b_1e-03 spg_H1: J=1.098908e+01 T=1.086e+01 reg=1.321e-01 rho=7.028e-09 (rho/rho0=5.56e-07) solves(state/adj)=409/315 time=159s stop=tol
+solve_b_1e-03 lbfgsb: J=1.098908e+01 T=1.086e+01 reg=1.321e-01 rho=4.045e-09 (rho/rho0=3.20e-07) solves(state/adj)=97/98 time=43s stop=`callback` raised `StopIteration`.
+solve_b_1e-03: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=2.982e-07  K-norm=3.377e-06
+solve_b_3e-04 spg_H1: J=1.087457e+01 T=1.081e+01 reg=6.604e-02 rho=2.350e-09 (rho/rho0=6.19e-07) solves(state/adj)=391/300 time=154s stop=tol
+solve_b_3e-04 lbfgsb: J=1.087457e+01 T=1.081e+01 reg=6.601e-02 rho=4.225e-06 (rho/rho0=1.11e-03) solves(state/adj)=251/252 time=110s stop=ABNORMAL: 
+solve_b_3e-04: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=9.388e-04  K-norm=8.647e-03
+solve_b_1e-04 spg_H1: J=1.082102e+01 T=1.079e+01 reg=3.170e-02 rho=4.544e-04 (rho/rho0=3.59e-01) solves(state/adj)=510/400 time=197s stop=max_iter
+solve_b_1e-04 lbfgsb: J=1.082068e+01 T=1.079e+01 reg=3.341e-02 rho=3.263e-06 (rho/rho0=2.58e-03) solves(state/adj)=265/266 time=120s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+solve_b_1e-04: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=2.370e-01  K-norm=2.056e+00
+solve_b_1e-05 spg_H1: J=1.078197e+01 T=1.078e+01 reg=5.031e-03 rho=4.507e-13 (rho/rho0=3.56e-09) solves(state/adj)=491/390 time=180s stop=tol
+solve_b_1e-05 lbfgsb: J=1.078197e+01 T=1.078e+01 reg=5.025e-03 rho=1.426e-05 (rho/rho0=1.13e-01) solves(state/adj)=202/203 time=90s stop=ABNORMAL: 
+solve_b_1e-05: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=4.360e-03  K-norm=2.757e-02
+=== E2 (quick=False, cases=None) ===
+[cache] solve_a_1e-01: loaded
+E2 target a kappa=0.1: best=spg_H1 J=1.0477e+00 T=8.7529e-03 T/|u1|^2=1.188e-05 |qdot|^2=1.0389e+01 rho/rho0=5.9e-08 q in [5.000,8.000] solver diff inf=4.02e-06
+[cache] solve_a_3e-02: loaded
+E2 target a kappa=0.03: best=spg_H1 J=3.1811e-01 T=4.3839e-03 T/|u1|^2=5.951e-06 |qdot|^2=1.0458e+01 rho/rho0=1.2e-07 q in [5.000,8.000] solver diff inf=3.75e-06
+[cache] solve_a_1e-02: loaded
+E2 target a kappa=0.01: best=spg_H1 J=1.0868e-01 T=3.7451e-03 T/|u1|^2=5.084e-06 |qdot|^2=1.0493e+01 rho/rho0=9.9e-07 q in [5.000,8.000] solver diff inf=1.01e-05
+[cache] solve_a_3e-03: loaded
+E2 target a kappa=0.003: best=spg_H1 J=3.5007e-02 T=3.1770e-03 T/|u1|^2=4.313e-06 |qdot|^2=1.0610e+01 rho/rho0=3.0e-07 q in [5.000,7.947] solver diff inf=4.53e-06
+[cache] solve_a_1e-03: loaded
+E2 target a kappa=0.001: best=lbfgsb J=1.3486e-02 T=2.3771e-03 T/|u1|^2=3.227e-06 |qdot|^2=1.1109e+01 rho/rho0=8.3e-07 q in [5.000,7.788] solver diff inf=4.36e-06
+[cache] solve_a_3e-04: loaded
+E2 target a kappa=0.0003: best=spg_H1 J=5.2812e-03 T=1.3635e-03 T/|u1|^2=1.851e-06 |qdot|^2=1.3059e+01 rho/rho0=6.4e-08 q in [5.000,7.519] solver diff inf=8.70e-07
+[cache] solve_a_1e-04: loaded
+E2 target a kappa=0.0001: best=lbfgsb J=2.3754e-03 T=6.6115e-04 T/|u1|^2=8.975e-07 |qdot|^2=1.7142e+01 rho/rho0=1.9e-05 q in [5.000,7.394] solver diff inf=9.48e-06
+[cache] solve_a_1e-05: loaded
+E2 target a kappa=1e-05: best=lbfgsb J=4.2607e-04 T=9.3228e-05 T/|u1|^2=1.266e-07 |qdot|^2=3.3284e+01 rho/rho0=4.0e-04 q in [5.000,7.494] solver diff inf=1.20e+00
+[cache] solve_b_1e-01: loaded
+E2 target b kappa=0.1: best=spg_H1 J=1.3011e+01 T=1.2315e+01 T/|u1|^2=1.672e-02 |qdot|^2=6.9534e+00 rho/rho0=2.2e-07 q in [4.000,6.308] solver diff inf=1.10e-06
+[cache] solve_b_3e-02: loaded
+E2 target b kappa=0.03: best=spg_H1 J=1.2215e+01 T=1.1583e+01 T/|u1|^2=1.572e-02 |qdot|^2=2.1082e+01 rho/rho0=3.6e-07 q in [4.000,7.406] solver diff inf=9.81e-07
+[cache] solve_b_1e-02: loaded
+E2 target b kappa=0.01: best=spg_H1 J=1.1589e+01 T=1.1141e+01 T/|u1|^2=1.512e-02 |qdot|^2=4.4822e+01 rho/rho0=3.4e-08 q in [4.000,8.000] solver diff inf=1.42e-06
+[cache] solve_b_3e-03: loaded
+E2 target b kappa=0.003: best=lbfgsb J=1.1190e+01 T=1.0953e+01 T/|u1|^2=1.487e-02 |qdot|^2=7.8944e+01 rho/rho0=1.1e-06 q in [4.000,8.000] solver diff inf=9.77e-07
+[cache] solve_b_1e-03: loaded
+E2 target b kappa=0.001: best=lbfgsb J=1.0989e+01 T=1.0857e+01 T/|u1|^2=1.474e-02 |qdot|^2=1.3210e+02 rho/rho0=3.2e-07 q in [4.000,8.000] solver diff inf=2.98e-07
+[cache] solve_b_3e-04: loaded
+E2 target b kappa=0.0003: best=lbfgsb J=1.0875e+01 T=1.0809e+01 T/|u1|^2=1.467e-02 |qdot|^2=2.2003e+02 rho/rho0=1.1e-03 q in [4.000,8.000] solver diff inf=9.39e-04
+[cache] solve_b_1e-04: loaded
+E2 target b kappa=0.0001: best=lbfgsb J=1.0821e+01 T=1.0787e+01 T/|u1|^2=1.464e-02 |qdot|^2=3.3408e+02 rho/rho0=2.6e-03 q in [4.000,8.000] solver diff inf=2.37e-01
+[cache] solve_b_1e-05: loaded
+E2 target b kappa=1e-05: best=lbfgsb J=1.0782e+01 T=1.0777e+01 T/|u1|^2=1.463e-02 |qdot|^2=5.0247e+02 rho/rho0=1.1e-01 q in [4.000,8.000] solver diff inf=4.36e-03

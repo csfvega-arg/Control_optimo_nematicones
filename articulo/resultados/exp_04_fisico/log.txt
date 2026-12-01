@@ -1,0 +1,67 @@
+=== E4 stage=explore quick=False ===
+explore nu=200: N=64: first root of w(zeta)=w(0) (q=5) at a*=4.8578; w(zeta) for q=4.2/5/7: 2.1027/2.1213/2.1630 (w(0)=2.1213); sensitivity (w7-w4.2)/w0 = 0.0284
+explore nu=50: N=64: first root of w(zeta)=w(0) (q=5) at a*=2.7325; w(zeta) for q=4.2/5/7: 2.0775/2.1213/2.2130 (w(0)=2.1213); sensitivity (w7-w4.2)/w0 = 0.0639
+explore nu=20: N=64: first root of w(zeta)=w(0) (q=5) at a*=1.9916; w(zeta) for q=4.2/5/7: 2.0509/2.1213/2.2609 (w(0)=2.1213); sensitivity (w7-w4.2)/w0 = 0.0990
+explore nu200: resolution at (N=128, nz=400), a*=4.8578: |u(N)-u(2N)|/|u|=1.24e-15, |u(nz)-u(2nz)|/|u|=2.54e-09 -> ok (<=1e-6): True
+explore nu50: resolution at (N=128, nz=400), a*=2.7325: |u(N)-u(2N)|/|u|=8.50e-16, |u(nz)-u(2nz)|/|u|=6.90e-10 -> ok (<=1e-6): True
+explore nu20: resolution at (N=128, nz=400), a*=1.9916: |u(N)-u(2N)|/|u|=9.53e-16, |u(nz)-u(2nz)|/|u|=3.70e-10 -> ok (<=1e-6): True
+explore: SELECTION nu=20, a=1.9916: nu=20 wins: sensitivity 0.0990 >= 1.5 x 0.0284 (nu=200)
+=== E4 stage=solve quick=False ===
+=== E4 stage=solve quick=False ===
+solve_n3_1e-03 spg_H1: J=3.596634e-02 T=3.349e-02 reg=2.475e-03 rho=3.688e-09 (rho/rho0=8.18e-07) solves(state/adj)=84/63 time=131s stop=tol
+solve_n3_1e-03 lbfgsb: J=3.596634e-02 T=3.349e-02 reg=2.475e-03 rho=4.363e-09 (rho/rho0=9.68e-07) solves(state/adj)=139/140 time=244s stop=`callback` raised `StopIteration`.
+solve_n3_1e-03: best=spg_H1  ||q_spg-q_lbfgsb||_inf=3.724e-07  K-norm=1.853e-06
+solve_w3_1e-03 spg_H1: J=3.127385e-02 T=2.731e-02 reg=3.967e-03 rho=1.042e-08 (rho/rho0=9.97e-07) solves(state/adj)=509/315 time=743s stop=tol
+solve_w3_1e-03 lbfgsb: J=3.127385e-02 T=2.731e-02 reg=3.967e-03 rho=1.021e-08 (rho/rho0=9.76e-07) solves(state/adj)=135/136 time=238s stop=`callback` raised `StopIteration`.
+solve_w3_1e-03: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=2.479e-06  K-norm=6.961e-06
+solve_n3_1e-04 spg_H1: J=3.069847e-02 T=2.877e-02 reg=1.930e-03 rho=2.082e-10 (rho/rho0=2.72e-07) solves(state/adj)=280/201 time=453s stop=tol
+solve_n3_1e-04 lbfgsb: J=3.069847e-02 T=2.877e-02 reg=1.930e-03 rho=1.409e-09 (rho/rho0=1.84e-06) solves(state/adj)=102/103 time=193s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+solve_n3_1e-04: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.105e-06  K-norm=3.897e-06
+=== E4 stage=solve quick=False ===
+solve_w3_1e-04 spg_H1: J=2.511341e-02 T=2.375e-02 reg=1.360e-03 rho=4.724e-04 (rho/rho0=2.69e-01) solves(state/adj)=537/400 time=876s stop=max_iter
+solve_w3_1e-04 lbfgsb: J=2.486313e-02 T=2.275e-02 reg=2.117e-03 rho=1.726e-09 (rho/rho0=9.82e-07) solves(state/adj)=120/121 time=219s stop=`callback` raised `StopIteration`.
+solve_w3_1e-04: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=4.682e-01  K-norm=1.330e+00
+solve_w10_1e-03 spg_H1: J=3.448406e-01 T=3.320e-01 reg=1.283e-02 rho=1.062e-09 (rho/rho0=7.82e-08) solves(state/adj)=255/206 time=414s stop=tol
+solve_w10_1e-03 lbfgsb: J=3.448406e-01 T=3.320e-01 reg=1.283e-02 rho=1.274e-08 (rho/rho0=9.38e-07) solves(state/adj)=145/146 time=268s stop=`callback` raised `StopIteration`.
+solve_w10_1e-03: best=spg_H1  ||q_spg-q_lbfgsb||_inf=2.312e-06  K-norm=6.979e-06
+=== E4 stage=assemble quick=False ===
+[cache] solve_w3_1e-03: loaded
+E4 w3 (3% wider) kappa=0.001: best=lbfgsb J=3.1274e-02 T/|u1|^2=4.8698e-04 (uncontrolled: 7.3076e-04); phase-free 4.8228e-04 (unc 7.3029e-04); L1 intensity 2.7995e-02 (unc 3.9664e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1413, target 2.1850; peak: u0 3.966, unc 5.176, ctrl 5.109, target 4.879; q in [4.000,5.756] rho/rho0=9.8e-07
+[cache] solve_w3_1e-04: loaded
+E4 w3 (3% wider) kappa=0.0001: best=lbfgsb J=2.4863e-02 T/|u1|^2=4.0565e-04 (uncontrolled: 7.3076e-04); phase-free 4.0334e-04 (unc 7.3029e-04); L1 intensity 2.2915e-02 (unc 3.9664e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1445, target 2.1850; peak: u0 3.966, unc 5.176, ctrl 5.071, target 4.879; q in [4.000,7.081] rho/rho0=9.8e-07
+[cache] solve_n3_1e-03: loaded
+E4 n3 (3% narrower) kappa=0.001: best=spg_H1 J=3.5966e-02 T/|u1|^2=5.9728e-04 (uncontrolled: 7.7590e-04); phase-free 5.9009e-04 (unc 7.7541e-04); L1 intensity 3.3476e-02 (unc 4.0896e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1076, target 2.0577; peak: u0 3.966, unc 5.176, ctrl 5.216, target 5.501; q in [4.513,5.837] rho/rho0=8.2e-07
+[cache] solve_n3_1e-04: loaded
+E4 n3 (3% narrower) kappa=0.0001: best=spg_H1 J=3.0698e-02 T/|u1|^2=5.1306e-04 (uncontrolled: 7.7590e-04); phase-free 5.0777e-04 (unc 7.7541e-04); L1 intensity 2.8395e-02 (unc 4.0896e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1025, target 2.0577; peak: u0 3.966, unc 5.176, ctrl 5.251, target 5.501; q in [4.055,7.042] rho/rho0=2.7e-07
+[cache] solve_w10_1e-03: loaded
+E4 w10 (10% wider) kappa=0.001: best=spg_H1 J=3.4484e-01 T/|u1|^2=5.9210e-03 (uncontrolled: 7.5185e-03); phase-free 5.8364e-03 (unc 7.5142e-03); L1 intensity 1.0667e-01 (unc 1.2777e-01); w: u0 2.1213, unc 2.1213, ctrl 2.1598, target 2.3335; peak: u0 3.966, unc 5.176, ctrl 5.061, target 4.277; q in [4.000,6.751] rho/rho0=7.8e-08
+[assemble] missing solve_w10_1e-04
+solve_w10_1e-04 spg_H1: J=3.215765e-01 T=3.143e-01 reg=7.244e-03 rho=9.678e-10 (rho/rho0=4.21e-07) solves(state/adj)=456/352 time=743s stop=tol
+solve_w10_1e-04 lbfgsb: J=3.215765e-01 T=3.143e-01 reg=7.244e-03 rho=8.037e-09 (rho/rho0=3.49e-06) solves(state/adj)=165/166 time=287s stop=ABNORMAL: 
+solve_w10_1e-04: best=lbfgsb  ||q_spg-q_lbfgsb||_inf=4.688e-06  K-norm=1.972e-05
+=== E4 stage=assemble quick=False ===
+[cache] solve_w3_1e-03: loaded
+E4 w3 (3% wider) kappa=0.001: best=lbfgsb J=3.1274e-02 T/|u1|^2=4.8698e-04 (uncontrolled: 7.3076e-04); phase-free 4.8228e-04 (unc 7.3029e-04); L1 intensity 2.7995e-02 (unc 3.9664e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1413, target 2.1850; peak: u0 3.966, unc 5.176, ctrl 5.109, target 4.879; q in [4.000,5.756] rho/rho0=9.8e-07
+[cache] solve_w3_1e-04: loaded
+E4 w3 (3% wider) kappa=0.0001: best=lbfgsb J=2.4863e-02 T/|u1|^2=4.0565e-04 (uncontrolled: 7.3076e-04); phase-free 4.0334e-04 (unc 7.3029e-04); L1 intensity 2.2915e-02 (unc 3.9664e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1445, target 2.1850; peak: u0 3.966, unc 5.176, ctrl 5.071, target 4.879; q in [4.000,7.081] rho/rho0=9.8e-07
+[cache] solve_n3_1e-03: loaded
+E4 n3 (3% narrower) kappa=0.001: best=spg_H1 J=3.5966e-02 T/|u1|^2=5.9728e-04 (uncontrolled: 7.7590e-04); phase-free 5.9009e-04 (unc 7.7541e-04); L1 intensity 3.3476e-02 (unc 4.0896e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1076, target 2.0577; peak: u0 3.966, unc 5.176, ctrl 5.216, target 5.501; q in [4.513,5.837] rho/rho0=8.2e-07
+[cache] solve_n3_1e-04: loaded
+E4 n3 (3% narrower) kappa=0.0001: best=spg_H1 J=3.0698e-02 T/|u1|^2=5.1306e-04 (uncontrolled: 7.7590e-04); phase-free 5.0777e-04 (unc 7.7541e-04); L1 intensity 2.8395e-02 (unc 4.0896e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1025, target 2.0577; peak: u0 3.966, unc 5.176, ctrl 5.251, target 5.501; q in [4.055,7.042] rho/rho0=2.7e-07
+[cache] solve_w10_1e-03: loaded
+E4 w10 (10% wider) kappa=0.001: best=spg_H1 J=3.4484e-01 T/|u1|^2=5.9210e-03 (uncontrolled: 7.5185e-03); phase-free 5.8364e-03 (unc 7.5142e-03); L1 intensity 1.0667e-01 (unc 1.2777e-01); w: u0 2.1213, unc 2.1213, ctrl 2.1598, target 2.3335; peak: u0 3.966, unc 5.176, ctrl 5.061, target 4.277; q in [4.000,6.751] rho/rho0=7.8e-08
+[cache] solve_w10_1e-04: loaded
+E4 w10 (10% wider) kappa=0.0001: best=lbfgsb J=3.2158e-01 T/|u1|^2=5.6057e-03 (uncontrolled: 7.5185e-03); phase-free 5.5321e-03 (unc 7.5142e-03); L1 intensity 1.0219e-01 (unc 1.2777e-01); w: u0 2.1213, unc 2.1213, ctrl 2.1619, target 2.3335; peak: u0 3.966, unc 5.176, ctrl 5.026, target 4.277; q in [4.000,8.000] rho/rho0=3.5e-06
+=== E4 stage=assemble quick=False ===
+[cache] solve_w3_1e-03: loaded
+E4 w3 (3% wider) kappa=0.001: best=lbfgsb J=3.1274e-02 T/|u1|^2=4.8698e-04 (uncontrolled: 7.3076e-04); phase-free 4.8228e-04 (unc 7.3029e-04); L1 intensity 2.7995e-02 (unc 3.9664e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1413, target 2.1850; peak: u0 3.966, unc 5.176, ctrl 5.109, target 4.879; q in [4.000,5.756] rho/rho0=9.8e-07
+[cache] solve_w3_1e-04: loaded
+E4 w3 (3% wider) kappa=0.0001: best=lbfgsb J=2.4863e-02 T/|u1|^2=4.0565e-04 (uncontrolled: 7.3076e-04); phase-free 4.0334e-04 (unc 7.3029e-04); L1 intensity 2.2915e-02 (unc 3.9664e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1445, target 2.1850; peak: u0 3.966, unc 5.176, ctrl 5.071, target 4.879; q in [4.000,7.081] rho/rho0=9.8e-07
+[cache] solve_n3_1e-03: loaded
+E4 n3 (3% narrower) kappa=0.001: best=spg_H1 J=3.5966e-02 T/|u1|^2=5.9728e-04 (uncontrolled: 7.7590e-04); phase-free 5.9009e-04 (unc 7.7541e-04); L1 intensity 3.3476e-02 (unc 4.0896e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1076, target 2.0577; peak: u0 3.966, unc 5.176, ctrl 5.216, target 5.501; q in [4.513,5.837] rho/rho0=8.2e-07
+[cache] solve_n3_1e-04: loaded
+E4 n3 (3% narrower) kappa=0.0001: best=spg_H1 J=3.0698e-02 T/|u1|^2=5.1306e-04 (uncontrolled: 7.7590e-04); phase-free 5.0777e-04 (unc 7.7541e-04); L1 intensity 2.8395e-02 (unc 4.0896e-02); w: u0 2.1213, unc 2.1213, ctrl 2.1025, target 2.0577; peak: u0 3.966, unc 5.176, ctrl 5.251, target 5.501; q in [4.055,7.042] rho/rho0=2.7e-07
+[cache] solve_w10_1e-03: loaded
+E4 w10 (10% wider) kappa=0.001: best=spg_H1 J=3.4484e-01 T/|u1|^2=5.9210e-03 (uncontrolled: 7.5185e-03); phase-free 5.8364e-03 (unc 7.5142e-03); L1 intensity 1.0667e-01 (unc 1.2777e-01); w: u0 2.1213, unc 2.1213, ctrl 2.1598, target 2.3335; peak: u0 3.966, unc 5.176, ctrl 5.061, target 4.277; q in [4.000,6.751] rho/rho0=7.8e-08
+[cache] solve_w10_1e-04: loaded
+E4 w10 (10% wider) kappa=0.0001: best=lbfgsb J=3.2158e-01 T/|u1|^2=5.6057e-03 (uncontrolled: 7.5185e-03); phase-free 5.5321e-03 (unc 7.5142e-03); L1 intensity 1.0219e-01 (unc 1.2777e-01); w: u0 2.1213, unc 2.1213, ctrl 2.1619, target 2.3335; peak: u0 3.966, unc 5.176, ctrl 5.026, target 4.277; q in [4.000,8.000] rho/rho0=3.5e-06

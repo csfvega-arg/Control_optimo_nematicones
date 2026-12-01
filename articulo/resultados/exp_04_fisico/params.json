@@ -1,0 +1,41 @@
+{
+  "experiment": "exp_04_fisico",
+  "quick": false,
+  "selection": {
+    "nu": 20.0,
+    "a": 1.9915771484375,
+    "reason": "nu=20 wins: sensitivity 0.0990 >= 1.5 x 0.0284 (nu=200)",
+    "rule": "choose nu<200 only if resolution ok and sensitivity >= 1.5x that of nu=200; else nu=200, a=6"
+  },
+  "N": 128,
+  "nz": 400,
+  "nc": 100,
+  "bc": "fixed",
+  "kappas": [
+    0.001,
+    0.0001
+  ],
+  "targets": {
+    "w3": {
+      "s": 0.970873786407767,
+      "label": "3% wider"
+    },
+    "n3": {
+      "s": 1.0309278350515465,
+      "label": "3% narrower"
+    },
+    "w10": {
+      "s": 0.9090909090909091,
+      "label": "10% wider"
+    }
+  },
+  "production": "spg_H1+lbfgsb budget 400 rtol 1e-6",
+  "wall_s": 32.27977348099921,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

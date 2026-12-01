@@ -1,0 +1,6 @@
+{
+  "nu": 20.0,
+  "a": 1.9915771484375,
+  "reason": "nu=20 wins: sensitivity 0.0990 >= 1.5 x 0.0284 (nu=200)",
+  "rule": "choose nu<200 only if resolution ok and sensitivity >= 1.5x that of nu=200; else nu=200, a=6"
+}
