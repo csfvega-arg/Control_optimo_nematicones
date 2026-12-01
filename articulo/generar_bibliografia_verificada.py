@@ -42,9 +42,9 @@ OVERRIDE = {
  "HintermullerItoKunisch2002": ("VERIFICADA (DOI y autores)", "registro typeset.io con el DOI; citas en trabajos posteriores",
                                 "DOI, autores y título confirmados. Volumen 13(3) y páginas 865–888 son los de la cita habitual, "
                                 "pero no se reprodujeron en un registro primario: revisar al pasar a la plantilla."),
- "BorgnaPanayotarosRialSanchez2018": ("VERIFICADA (campos incluidos)", "registro de la Biblioteca Digital (bdu.siu.edu.ar, paper_09517715_v31_n4_p1535)",
-                                      "Confirmados: Nonlinearity 31(4), página inicial 1535, 2018. Página final y DOI NO confirmados: "
-                                      "se quitaron del .bib; completar por las autoras (es un trabajo propio)."),
+ "BorgnaPanayotarosRialSanchez2018": ("VERIFICADA (campos incluidos)", "registro de la Biblioteca Digital (bdu.siu.edu.ar, paper_09517715_v31_n4_p1535); lista de referencias de AMOP 2024",
+                                      "Confirmados: Nonlinearity 31(4), 1535–1559 (2018); el rango de páginas es el de la referencia [4] del PDF "
+                                      "publicado de AMOP 2024. DOI NO confirmado: no se incluye; completar por las autoras."),
  "BorgnaPanayotarosRialSanchez2020": ("VERIFICADA (campos incluidos)", "repositorio UChile; portal MaRDI; PDF en IIMAS-UNAM",
                                       "Confirmados: Physica D, vol. 408, 2020. El número de artículo NO se confirmó: se quitó del .bib; "
                                       "completar por las autoras. La lista de referencias de AMOP 2024 da otros datos (379(30), 1705–1714), "

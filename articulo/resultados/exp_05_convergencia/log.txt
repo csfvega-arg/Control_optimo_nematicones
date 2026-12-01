@@ -89,3 +89,16 @@ E5(v) fbsm_armijo: nc=25: 300 grads / 904 solves (NOT reached, rho/rho0=1.3e+00)
 E5(v) spg_H1: nc=25: 300 grads / 710 solves (NOT reached, rho/rho0=6.4e-01); nc=50: 222 grads / 520 solves; nc=100: 300 grads / 702 solves (NOT reached, rho/rho0=4.6e-02); nc=200: 288 grads / 656 solves
 E5(v) lbfgsb: nc=25: 48 grads / 95 solves; nc=50: 49 grads / 97 solves; nc=100: 52 grads / 103 solves; nc=200: 89 grads / 177 solves
 E5(v) pg_L2: nc=25: 262 grads / 786 solves; nc=50: 286 grads / 857 solves; nc=100: 300 grads / 898 solves (NOT reached, rho/rho0=2.8e-02); nc=200: 300 grads / 898 solves (NOT reached, rho/rho0=5.9e-01)
+=== E5 part=vi item=None quick=False ===
+E5(vi) Gaussian nu=20 a=1.9916: R=20 (N=64) q=4.2: w_rms(zeta)=2.05086292, peak=5.56313212
+E5(vi) Gaussian nu=20 a=1.9916: R=20 (N=64) q=5.0: w_rms(zeta)=2.12132209, peak=5.17577496
+E5(vi) Gaussian nu=20 a=1.9916: R=20 (N=64) q=7.0: w_rms(zeta)=2.26093186, peak=4.48584673
+E5(vi) Gaussian nu=20 a=1.9916: R=30 (N=96) q=4.2: w_rms(zeta)=2.05086288, peak=5.56313230
+E5(vi) Gaussian nu=20 a=1.9916: R=30 (N=96) q=5.0: w_rms(zeta)=2.12132208, peak=5.17577501
+E5(vi) Gaussian nu=20 a=1.9916: R=30 (N=96) q=7.0: w_rms(zeta)=2.26093186, peak=4.48584673
+E5(vi) Gaussian nu=20 a=1.9916: R=40 (N=128) q=4.2: w_rms(zeta)=2.05086288, peak=5.56313230
+E5(vi) Gaussian nu=20 a=1.9916: R=40 (N=128) q=5.0: w_rms(zeta)=2.12132208, peak=5.17577501
+E5(vi) Gaussian nu=20 a=1.9916: R=40 (N=128) q=7.0: w_rms(zeta)=2.26093186, peak=4.48584673
+E5(vi) q=4.2: max relative difference of w_rms among R = 2.222e-08
+E5(vi) q=5.0: max relative difference of w_rms among R = 5.219e-09
+E5(vi) q=7.0: max relative difference of w_rms among R = 2.177e-10

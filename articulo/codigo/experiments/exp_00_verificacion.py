@@ -213,7 +213,10 @@ def part_state(cfg, grid, u0, nzs, nz_ref, log, out):
     rows_tex, rows_csv = [], []
     uref = ControlProblem(cfg.replace(nc=nc, nz=nz_ref), u0, u0, grid=grid).solve_state(qn, store=False)
     log(f"reference solution nz={nz_ref}: mass drift {abs(grid.norm2(uref) / grid.norm2(u0) - 1):.3e}")
-    errs, drifts = [], []
+    # J_h(q) = ||u(zeta) - u1||^2 with u1 = u[q == 5](zeta) at nz_ref (kappa = 0): relative error vs nz_ref
+    u1J = ControlProblem(cfg.replace(nc=nc, nz=nz_ref), u0, u0, grid=grid).solve_state(np.full(nc + 1, 5.0), store=False)
+    J_ref = grid.norm2(uref - u1J)
+    errs, drifts, Jerrs = [], [], []
     for nz in nzs:
         cz = cfg.replace(nc=nc, nz=nz)
         P = ControlProblem(cz, u0, u0, grid=grid)
@@ -227,9 +230,14 @@ def part_state(cfg, grid, u0, nzs, nz_ref, log, out):
         err = rel_l2_diff(grid, uend, grid, uref)
         errs.append(err)
         drifts.append(mass_end)
+        Jh = grid.norm2(uend - u1J)
+        Jerrs.append(abs(Jh - J_ref) / J_ref)
+        log(f"   J_h(nz={nz}) = {Jh:.10f} vs J_h(nz={nz_ref}) = {J_ref:.10f}: relative error {Jerrs[-1]:.3e}")
         log(f"nz={nz:5d} h={cz.zeta / nz:.5f}: mass drift(zeta)={mass_end:.3e} max_n={mass_max:.3e} "
             f"elliptic residual={res:.3e}  rel L2 err u(zeta) vs nz={nz_ref}: {err:.3e}")
         rows_csv.append([nz, cz.zeta / nz, mass_end, mass_max, res, err])
+    io.save_json(out / "J_vs_nz.json", dict(nz=list(nzs), nz_ref=nz_ref, J_ref=J_ref, rel_err_J=Jerrs, control="P1 interpolant of q_ref on nc=25 cells (same as the order study)", target="u[q==5](zeta) at nz_ref"))
+    log("J_h relative error vs nz_ref: " + ", ".join(f"nz={n}: {v:.2e}" for n, v in zip(nzs, Jerrs)))
     orders = [np.nan] + [np.log2(errs[i - 1] / errs[i]) if errs[i] > 0 else np.nan for i in range(1, len(errs))]
     rows_tex = [[f"{int(r[0])}", io.fixed(r[1], 4), io.sci(r[2]), io.sci(r[3]), io.sci(r[4]), io.sci(r[5]),
                  ("--" if np.isnan(o) else f"${o:.2f}$")] for r, o in zip(rows_csv, orders)]

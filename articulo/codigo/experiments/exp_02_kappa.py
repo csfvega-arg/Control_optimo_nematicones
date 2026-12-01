@@ -40,6 +40,7 @@ def case_list(quick):
 def assemble(out, quick, log):
     N = 32 if quick else 64
     rows, qs = {"a": [], "b": []}, {"a": {}, "b": {}}
+    T0 = {}
     for tgt, k in case_list(quick):
         base = out / f"solve_{cid(tgt, k)}"
         if not base.with_suffix(".json").exists():
@@ -49,8 +50,11 @@ def assemble(out, quick, log):
         d = C.cached_production(base, prob, 0, 0, log)
         s = C.q_summary(prob, d["q"])
         n2u1 = prob.grid.norm2(prob.u1)
+        if tgt not in T0:  # T0 = T(q == 5): one state evaluation per target (no optimisation solve)
+            T0[tgt] = prob.tracking(prob.solve_state(np.full(prob.cfg.nc + 1, 5.0), store=False))
+            log(f"E2 target {tgt}: T0 = T(q==5) = {T0[tgt]:.6f} (T0/|u1|^2 = {T0[tgt] / n2u1:.4e}); |u1|^2 = {n2u1:.4f}")
         sm = d["summary"][d["best"]]
-        r = dict(kappa=k, best=d["best"], J=s["J"], T=s["T"], T_rel=s["T"] / n2u1, qdot2=s["qdot_norm2"], reg=s["reg"],
+        r = dict(T0=T0[tgt], T0_rel=T0[tgt] / n2u1, kappa=k, best=d["best"], J=s["J"], T=s["T"], T_rel=s["T"] / n2u1, qdot2=s["qdot_norm2"], reg=s["reg"],
                  rho=s["rho"], rho_rel=s["rho"] / sm["rho0"], qmin=float(d["q"].min()), qmax=float(d["q"].max()),
                  diff_inf=d["diff_inf"], diff_K=d["diff_K"], n_solves=sm["n_state"] + sm["n_adjoint"])
         rows[tgt].append(r)
@@ -58,6 +62,7 @@ def assemble(out, quick, log):
         log(f"E2 target {tgt} kappa={k:g}: best={d['best']} J={s['J']:.4e} T={s['T']:.4e} T/|u1|^2={r['T_rel']:.3e} |qdot|^2={s['qdot_norm2']:.4e} "
             f"rho/rho0={r['rho_rel']:.1e} q in [{r['qmin']:.3f},{r['qmax']:.3f}] solver diff inf={d['diff_inf']:.2e}")
     io.save_json(out / "summary.json", rows)
+    io.save_json(out / "T0.json", dict(T0=T0, description="T(q == 5) = ||u[q==5](zeta) - u1||^2 for each target (N, nz, nc of this experiment)"))
     for tgt in ("a", "b"):
         tex = [[io.sci(r["kappa"], 0), io.sci(r["T"]), io.sci(r["T_rel"]), io.sci(r["qdot2"]), io.sci(r["J"]), io.sci(r["rho_rel"], 1),
                 f"${r['qmin']:.2f}$", f"${r['qmax']:.2f}$", io.sci(r["diff_inf"], 1)] for r in rows[tgt]]

@@ -9,3 +9,5 @@ armijo_warm_3e02: J=1.472073e+01 T=1.461e+01 rho=8.083e-08 (rho/rho0=5.75e-09) s
 E7s kappa=300: rho 1.405e+01 -> 1.011e-11 (min 6.741e-12); iterations to rho<=1e-6 rho0: 10; contraction(last <=10 above round-off) = 0.2158 (x 2 kappa = 129.48); J increases = 0/58; J 1.486e+01 -> 1.472e+01; Armijo median eta: plain 1 (min 1), warm start 1 (min 1); converged to 1e-6: True
 [cache] sweep_1e02
 [cache] armijo_plain_1e02
+armijo_warm_1e02: J=1.455600e+01 T=1.437e+01 rho=5.669e-06 (rho/rho0=4.04e-07) solves=109/60 increases=0 time=38s stop=max_iter
+E7s kappa=100: rho 1.405e+01 -> 2.355e-10 (min 2.355e-10); iterations to rho<=1e-6 rho0: 33; contraction(last <=10 above round-off) = 0.6567 (x 2 kappa = 131.34); J increases = 1/58; J 1.486e+01 -> 1.456e+01; Armijo median eta: plain 1 (min 1), warm start 1 (min 1); converged to 1e-6: True

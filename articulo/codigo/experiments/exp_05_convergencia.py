@@ -233,6 +233,28 @@ def assemble_v(out, quick, log):
     io.save_json(out / "part_v.json", rows)
 
 
+def part_vi(out, quick, log):
+    """RMS width / peak of the E4 Gaussian output (nu, a from the E4 selection) for q = 4.2, 5, 7 and R = 20, 30, 40 (same dx)."""
+    from nematicon_oc.diagnostics import peak_intensity, rms_width
+    sel = e4_selection()
+    boxes = [(20.0, 32), (30.0, 48), (40.0, 64)] if quick else BOXES
+    res = {}
+    for R, N in boxes:
+        cfg = Config(N=N, R=R, nu=sel["nu"], nz=400, nc=100, kappa=0.0)
+        g = make_grid(N, R)
+        u0 = gaussian_beam(g, sel["a"], 3.0)
+        P = ControlProblem(cfg, u0, u0, grid=g)
+        for qv in (4.2, 5.0, 7.0):
+            u = P.solve_state(np.full(101, qv), store=False)
+            res[f"R{R:g}|q{qv:g}"] = dict(R=R, N=N, q=qv, w_rms=rms_width(g, u), peak=peak_intensity(u))
+            log(f"E5(vi) Gaussian nu={sel['nu']:g} a={sel['a']:.4f}: R={R:g} (N={N}) q={qv}: w_rms(zeta)={res[f'R{R:g}|q{qv:g}']['w_rms']:.8f}, peak={res[f'R{R:g}|q{qv:g}']['peak']:.8f}")
+    for qv in (4.2, 5.0, 7.0):
+        w = [res[f"R{R:g}|q{qv:g}"]["w_rms"] for R, _ in boxes]
+        log(f"E5(vi) q={qv}: max relative difference of w_rms among R = {(max(w) - min(w)) / w[-1]:.3e}")
+    io.save_json(out / "part_vi.json", dict(selection=sel, results=res))
+    return res
+
+
 def figures(out, quick, log):
     pi = out / "part_i.json"
     if pi.exists():
@@ -266,7 +288,7 @@ def main(quick=False, part="all", item=None, force=False):
     t0 = time.perf_counter()
     f, log = C.open_log(out, append=(part != "all"))
     log(f"=== E5 part={part} item={item} quick={quick} ===")
-    parts = ["i", "ii", "iii", "iv", "v", "assemble"] if part == "all" else [part]
+    parts = ["i", "ii", "iii", "iv", "v", "vi", "assemble"] if part == "all" else [part]
     for p in parts:
         if p == "i":
             part_i(out, quick, log)
@@ -283,6 +305,8 @@ def main(quick=False, part="all", item=None, force=False):
         elif p == "v":
             for nc in ([NCS[item]] if item is not None else NCS):
                 run_v(out, nc, quick, log, force)
+        elif p == "vi":
+            part_vi(out, quick, log)
         elif p == "assemble":
             figures(out, quick, log)
             assemble_iii(out, quick, log)

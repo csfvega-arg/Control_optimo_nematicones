@@ -65,7 +65,7 @@ def main(quick=False, force=False):
                    converged=bool(h["rho"][-1] <= 1e-6 * h["rho"][0]), J_armijo_last=float(a["hist"]["J"][-1]), armijo_rho_ratio=float(a["hist"]["rho"][-1] / a["hist"]["rho"][0]))
         rows.append(row)
         hist[k] = np.maximum(h["rho"], 1e-16 * h["rho"][0])
-        log(f"E7s kappa={k:g}: rho {h['rho'][0]:.3e} -> {h['rho'][-1]:.3e} (min {h['rho'].min():.3e}); iterations to rho<=1e-6 rho0: {iters_conv}; contraction(last <=10 above round-off) = {contraction:.4f} (x 2 kappa = {contraction * 2 * k:.2f}); J increases = {row['increases']}/{row['n_iterations'] - 1}; "
+        log(f"E7s kappa={k:g}: rho {h['rho'][0]:.3e} -> {h['rho'][-1]:.3e} (min {h['rho'].min():.3e}); iterations to rho<=1e-6 rho0: {iters_conv}; contraction(last <=10 above round-off) = {contraction:.4f} (x 2 kappa = {contraction * 2 * k:.2f}); J increases = {row['increases']}/{row['n_iterations']} updates; "
             f"J {row['J_first']:.3e} -> {row['J_last']:.3e}; Armijo median eta: plain {row['eta_median']:.4g} (min {row['eta_min']:.3g}), warm start {row['eta_median_warm']:.4g} (min {row['eta_min_warm']:.3g}); converged to 1e-6: {row['converged']}")
     rows.sort(key=lambda r: -r["kappa"])
     io.save_json(out / "summary.json", rows)

@@ -2,7 +2,7 @@
 # Compila el artículo en sus dos versiones y las copia con el nombre de la versión.
 #   ./compilar.sh v1      -> articulo_v1.pdf (marcado en azul) y articulo_v1_limpio.pdf
 # Requiere: texlive-latex-recommended texlive-latex-extra texlive-science
-#           texlive-bibtex-extra texlive-fonts-recommended latexmk
+#           texlive-bibtex-extra texlive-fonts-recommended lmodern latexmk
 set -euo pipefail
 cd "$(dirname "$0")"
 V="${1:-v1}"

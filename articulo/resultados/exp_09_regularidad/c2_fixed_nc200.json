@@ -1,0 +1,24 @@
+{
+  "method": "lbfgsb",
+  "J": 0.10866421510640495,
+  "T": 0.003744035773303214,
+  "reg": 0.10492017933310173,
+  "rho": 1.9302929647774844e-08,
+  "res_K": 9.65146482388742e-07,
+  "rho0": 0.0006837731703258082,
+  "n_state": 130,
+  "n_adjoint": 131,
+  "n_increase": 0,
+  "iterations": 126,
+  "time_s": 205.06896955700003,
+  "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "params": {
+    "max_fun": 400,
+    "ftol": 1e-16,
+    "gtol": 1e-14,
+    "maxcor": 20,
+    "rtol": 1e-08,
+    "nit": 126,
+    "nfev": 130
+  }
+}

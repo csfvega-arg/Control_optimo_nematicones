@@ -18,6 +18,7 @@ from nematicon_oc import io_utils as io  # noqa: E402
 
 RES, TAB = io.RESULTS, io.TABLES
 CONV = 1e-4  # tolerance on rho/rho0 used to flag the runs (the solvers were asked for 1e-6)
+KAPPAS_ARTICLE = (1e-1, 1e-2, 1e-3, 1e-4, 1e-5)  # rows of the regularization sweep printed in the article
 DIFF = 1e-2  # sup-norm distance between the two computed controls below which they are considered cross-checked
 
 
@@ -94,7 +95,8 @@ def table_kappa():
         return
     rows = []
     for t, name in (("a", "(a)"), ("b", "(b)")):
-        for i, r in enumerate(d[t]):
+        sel = [r for r in d[t] if r["kappa"] in KAPPAS_ARTICLE]  # the complete sweep is in tablas/e2_{a,b}.tex
+        for i, r in enumerate(sel):
             c = shown(f"exp_02_kappa/solve_{t}_{klabel(r['kappa']).replace('e-', 'e-0')}.json")
             u1norm2 = r["T"] / r["T_rel"]
             rows.append([name if i == 0 else "", kap(r["kappa"]) + c["mark"], io.sci(c["T"]), io.sci(c["T"] / u1norm2),

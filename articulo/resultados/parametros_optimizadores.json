@@ -1,0 +1,96 @@
+{
+  "common_stopping_rule": "rho = 2 kappa ||Phi(q) - q||_K <= rtol * rho(q_ini)  (rtol = 1e-6 unless stated; 1e-3 in E5(v)) or gradient budget",
+  "spg_H1": {
+    "q_ini": null,
+    "max_iter": 50,
+    "tol": 0.0,
+    "rtol": 1e-06,
+    "memory": 10,
+    "gamma": 0.0001,
+    "tau_min": 1e-10,
+    "tau_max": 10000000000.0,
+    "first_step_tau": "1/(2 kappa)",
+    "armijo_constant": "gamma (nonmonotone, memory = `memory`)",
+    "line_search": "halving-safeguarded quadratic interpolation: lambda_new in [0.1, 0.9] lambda; lambda < 1e-14 -> failure",
+    "spectral_step": "Barzilai-Borwein tau = dq^T K dq / dq^T dgrad (euclidean gradient), clipped to [tau_min, tau_max]; tau_max if dq^T dgrad <= 0"
+  },
+  "lbfgsb": {
+    "q_ini": null,
+    "max_fun": 60,
+    "max_iter": 1000000,
+    "ftol": 1e-16,
+    "gtol": 1e-14,
+    "maxcor": 20,
+    "rtol": 1e-06,
+    "tol": 0.0,
+    "implementation": "scipy.optimize.minimize(method='L-BFGS-B'), euclidean gradient on free nodal values, bounds [m, M]",
+    "stop": "callback raises StopIteration when rho <= rtol*rho0; otherwise scipy criteria (ftol, gtol) or max_fun"
+  },
+  "fbsm_armijo": {
+    "q_ini": null,
+    "sigma": 0.0001,
+    "max_iter": 50,
+    "tol": 0.0,
+    "eta_min": 1e-12,
+    "warm_start": true,
+    "rtol": 1e-06,
+    "backtracking_factor": 0.5,
+    "first_trial": "min(1, 2 eta_prev) (eta_prev = 1 at the start) if warm_start else 1",
+    "accepted_if": "J(q + eta d) <= J(q) + sigma eta grad^T d",
+    "stop": "rho <= rtol * rho0, or not-a-descent-direction, or eta < eta_min, or max_iter"
+  },
+  "fbsm_relajado": {
+    "q_ini": null,
+    "eta": 1.0,
+    "n_iter": 50,
+    "tol": 0.0,
+    "rtol": 1e-06
+  },
+  "pg_L2_armijo": {
+    "q_ini": null,
+    "sigma": 0.0001,
+    "max_iter": 50,
+    "tol": 0.0,
+    "alpha0": null,
+    "rtol": 1e-06,
+    "initial_alpha": "Delta/(8 kappa); trial alpha = 2*alpha_prev, halved until Armijo"
+  },
+  "budgets_from_params_json": {
+    "exp_00_verificacion": {},
+    "exp_01_gemelo": {
+      "solvers": "spg_H1 + lbfgsb, stop rho<=1e-6 rho0 or budget (1500 grads at N=64, 800 at N=128)"
+    },
+    "exp_02_kappa": {
+      "budget_gradients": 400,
+      "rtol": 1e-06
+    },
+    "exp_03_restricciones": {
+      "production": "spg_H1+lbfgsb, budget 800, rtol 1e-6",
+      "refinement": "SPG-H1 N=64 budget 300, nc=100,200,400 (nz=4nc)",
+      "exploration": "N=64 SPG budget 250"
+    },
+    "exp_04_fisico": {
+      "production": "spg_H1+lbfgsb budget 400 rtol 1e-6"
+    },
+    "exp_05_convergencia": {
+      "solvers": "iii: spg_H1 rtol 1e-6 budget 800; iv: spg_H1 budget 400; v: rtol 1e-3 budget 300"
+    },
+    "exp_06_metodos": {
+      "budget": 600,
+      "rtol": 1e-06
+    },
+    "exp_07_barrido": {
+      "iterations": 60
+    },
+    "exp_08_libre": {
+      "production": "spg_H1+lbfgsb budget 400 rtol 1e-6"
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

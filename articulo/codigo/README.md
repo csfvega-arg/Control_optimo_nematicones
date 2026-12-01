@@ -14,13 +14,13 @@ matplotlib 3.11, Python 3.13). No hay dependencias de `google.colab` ni de `seab
 pip install numpy scipy matplotlib pytest
 cd articulo/codigo
 python -m pytest tests -q                      # ~30 s
-python experiments/exp_00_verificacion.py      # E0 completo (N=128), ~1 min;  --quick para N=64
-python run_all.py --quick                      # tests + todos los experimentos en baja resolución
+python experiments/exp_00_verificacion.py      # E0 completo (N=128), ~2 min (medido: 118 s);  --quick para N=64
+python run_all.py --quick                      # PRUEBA DE HUMO (ver abajo): tests + todos los experimentos en baja resolución
 python run_all.py                              # tests + todos los experimentos (resolución completa)
 python run_all.py --pilot                      # además el piloto (experiments/piloto.py)
 ```
 
-Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
+**`--quick` es solo una prueba de humo**: usa N=32, presupuestos de 40–60 gradientes y mallas gruesas, los resultados NO están convergidos y no deben interpretarse (p. ej. E8 da cocientes de pendiente ~0.55 en vez de ~0.99). Tiempo real medido de `python run_all.py --quick --skip-tests --jobs 4`: 432 s en 4 núcleos (secuencial: varias veces más). Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
 completos; no deben commitearse). Todas las rutas se resuelven con `pathlib` relativas a la raíz del repositorio. Los experimentos aceptan
 `--quick`; `run_all.py` acepta `--skip-tests`, `--only <subcadena>` y `--pilot`.
 
@@ -109,7 +109,7 @@ python experiments/tablas_articulo.py      # después de run_all.py; tarda segun
 ## Compilar el artículo (las dos versiones)
 
 Desde `articulo/` (requiere TeX Live con `latexmk`, `pdflatex`, `bibtex`; en Debian/Ubuntu:
-`apt-get install texlive-latex-recommended texlive-latex-extra texlive-science texlive-bibtex-extra texlive-fonts-recommended latexmk`):
+`apt-get install texlive-latex-recommended texlive-latex-extra texlive-science texlive-bibtex-extra texlive-fonts-recommended lmodern latexmk`):
 
 ```bash
 ./compilar.sh v1     # genera articulo_v1.pdf (lo nuevo en azul) y articulo_v1_limpio.pdf (todo en negro)

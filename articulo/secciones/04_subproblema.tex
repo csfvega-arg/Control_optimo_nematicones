@@ -178,35 +178,8 @@ which is the reformulation used by the primal--dual active set method of Section
 		$\dot{\eta}(z) \le 0 $ for $z \in (a_{+}, b_{+})$. \label{it: eta1 2}
 	\end{enumerate}
 \end{lemma}
-\begin{proof}
-	Let $\varphi \in C_{c}^{\infty}(0,1)$ be such that $\varphi \ge 0$ with integral $1$; we define
-	\begin{align*}
-		\eta_{1}(z) = \left\{
-		\begin{array}{cl}
-			\phantom{-}\lambda_{-} \, \varphi\left(\lambda_{-} \, (z - a_{-})\right) &
-			\text{if } z \in (a_{-}, b_{-}) \\[8pt]
-			-\lambda_{+} \, \varphi\left(\lambda_{+} \, (z - a_{+})\right) &
-			\text{if } z \in (a_{+}, b_{+}) \\[8pt]
-			0 & \text{otherwise}
-		\end{array}
-		\right.
-	\end{align*}
-	where $\lambda_{\pm} = (b_{\pm} - a_{\pm})^{-1}$. Taking
-	\begin{align*}
-		\eta(z) = \int_{0}^{z} \eta_{1}(z') \, dz',
-	\end{align*}
-	we have $\eta \in C^{\infty}(0,\zeta)$ and $\dot{\eta} = \eta_{1}$
-	satisfies conditions (\ref{it: eta1 1}) and (\ref{it: eta1 2}).
-	Since $\eta_{1}(z) \ge 0$ for $z \in (0, a_{+})$, $\eta $ is increasing \nuevo{there} and $\eta(z) \ge 0$.
-	Also, $\eta$ is decreasing in $(a_{+}, b_{+})$ since $\dot{\eta} \le 0$.
-	For $z \ge b_{+}$, we have
-	\begin{align*}
-		\eta(z) & = \int_{a_{-}}^{b_{-}} \lambda_{-} \, \varphi\left(\lambda_{-} \, (z' - a_{-})\right) dz'
-		-\int_{a_{+}}^{b_{+}} \lambda_{+} \, \varphi\left(\lambda_{+} \, (z' - a_{+})\right) dz' \\
-		& = \int_{0}^{1} \varphi(t) \, dt - \int_{0}^{1} \varphi(t) \, dt = 0,
-	\end{align*}
-	which proves that $\eta \in C_{c}^{\infty}(0,\zeta)$ satisfies (\ref{it: eta 1}) and (\ref{it: eta 2}).
-\end{proof}
+\nuevo{The construction is elementary; it is given in Appendix~\ref{app:eta} for completeness.}
+
 \begin{lemma}
 	\label{le: dotq = 0}
 	Under the hypotheses of Theorem \ref{th: C1+C2}, $\dot{q}^{*}$ is \nuevo{Lipschitz continuous on each interval $(a_{i},b_{i})$ with constant $\|g\|_{C([0,\zeta])}$,} and $\dot{q}^{*}(a_{i}^{+}) = 0$ \nuevo{if $a_{i}>0$,} and $\dot{q}^{*}(b_{i}^{-}) = 0$ \nuevo{if $b_{i}<\zeta$}.
