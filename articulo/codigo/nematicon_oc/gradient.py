@@ -48,6 +48,17 @@ def simpson_load(G: np.ndarray, nc: int, r: int, H: float) -> np.ndarray:
     return b
 
 
+def cell_integrals(G: np.ndarray, nc: int, r: int, H: float) -> np.ndarray:
+    """``int_{Z_{c}}^{Z_{c+1}} G dz`` for every control cell (composite Simpson), length ``nc``."""
+    m = 2 * r
+    w = np.ones(m + 1)
+    w[1:-1:2] = 4.0
+    w[2:-1:2] = 2.0
+    w *= H / 3.0
+    idx = np.arange(nc)[:, None] * m + np.arange(m + 1)[None, :]
+    return G[idx] @ w
+
+
 @dataclass
 class Counters:
     """Number of PDE solves performed so far."""

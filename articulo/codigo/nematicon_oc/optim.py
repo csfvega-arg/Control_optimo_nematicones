@@ -255,9 +255,12 @@ def lbfgsb(prob: ControlProblem, q_ini=None, max_fun: int = 60, max_iter: int = 
         store[prob._key(q)] = (J, g, parts, q)
         return J, g[sl]
 
+    last_key = [None]
+
     def log_point(x, eta=np.nan):
         q = full(x)
         key = prob._key(q)
+        last_key[0] = key
         if key not in store:
             fg(x)
         J, g, (tr, rg), _ = store[key]
@@ -275,6 +278,8 @@ def lbfgsb(prob: ControlProblem, q_ini=None, max_fun: int = 60, max_iter: int = 
     out = minimize(fg, x0, jac=True, method="L-BFGS-B", bounds=[(cfg.m, cfg.M)] * x0.size, callback=cb,
                    options=dict(maxfun=max_fun, maxiter=max_iter, ftol=ftol, gtol=gtol, maxcor=maxcor))
     qf = full(out.x)
+    if prob._key(qf) != last_key[0]:  # make sure the last logged iterate is the returned one
+        log_point(out.x)
     return rec.finish("lbfgsb", qf, out.message if isinstance(out.message, str) else str(out.message),
                       dict(max_fun=max_fun, ftol=ftol, gtol=gtol, maxcor=maxcor, rtol=rtol, nit=int(out.nit), nfev=int(out.nfev)))
 
@@ -321,3 +326,20 @@ def pg_L2_armijo(prob: ControlProblem, q_ini=None, sigma: float = 1e-4, max_iter
             break
         q, alpha, a_used = qt, a, a
     return rec.finish("pg_L2_armijo", q, stop, dict(sigma=sigma, max_iter=max_iter, tol=tol, rtol=rtol))
+
+
+def production_solve(prob: ControlProblem, q_ini=None, budget: int = 800, rtol: float = 1e-6) -> dict:
+    """Production protocol of the article: two independent solvers from the same start.
+
+    Runs ``spg_H1`` and ``lbfgsb`` with a budget of ``budget`` gradient evaluations each and the common
+    stopping rule ``rho <= rtol * rho(q_ini)``. The "computed optimum" is the control of lowest ``J``.
+    Returns a dict with both ``OptResult`` objects, the name of the best one and the discrepancy between
+    the two controls (``inf`` norm and ``K`` norm).
+    """
+    r_spg = spg_H1(prob, q_ini, max_iter=budget - 1, rtol=rtol)
+    r_lbf = lbfgsb(prob, q_ini, max_fun=budget, rtol=rtol)
+    res = {"spg_H1": r_spg, "lbfgsb": r_lbf}
+    best = min(res, key=lambda k: res[k].J)
+    d = r_spg.q - r_lbf.q
+    return dict(results=res, best=best, q=res[best].q, J=res[best].J,
+                diff_inf=float(np.max(np.abs(d))), diff_K=prob.K_norm(d))
