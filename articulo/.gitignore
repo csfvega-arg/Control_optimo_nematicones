@@ -10,3 +10,5 @@ __pycache__/
 *.toc
 *.synctex.gz
 .pytest_cache/
+main.pdf
+main_limpio.pdf
