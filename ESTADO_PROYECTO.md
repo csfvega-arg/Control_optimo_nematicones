@@ -1,8 +1,8 @@
 # Estado del proyecto (lo mantiene el Coordinador)
 
 ronda_de_revision: 1 de 3
-fase: RONDA_1_REVISION (el Grupo 2 revisa v1; el Grupo 1 espera el informe)
-actualizado: 2026-12-01T22:05Z
+fase: RONDA_2_REDACCION (el Grupo 1 prepara v2 respondiendo a revision/revision_v1.md; el Grupo 2 espera v2)
+actualizado: 2026-12-01T23:05Z
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -98,6 +98,10 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 | D2-bis | 2026-12-01 | **Revisa D2.** Se acepta la propuesta del Grupo 1: la teoría (condiciones necesarias, caracterización, regularidad, algoritmo) se escribe para los dos casos a la vez, extremo libre (marco de AMOP) y extremo fijo (borrador), con notación unificada. Los experimentos principales siguen con extremos fijos y se agrega la variante libre (S8 pasa a ser esperado, no opcional) | Las demostraciones son las mismas con variaciones en {η(0)=0} o en H¹₀; el caso libre solo agrega la condición natural q̇*(ζ)=0. Cubre exactamente el marco donde AMOP probó existencia y condiciones necesarias, y deja "cuál es el caso principal" como cuestión de redacción que la autora puede cambiar sin tocar resultados. Condición: que la notación unificada no dañe la legibilidad; el Grupo 2 lo evalúa |
 | D6 | 2026-12-01 | Formato: clase `article` con disposición equivalente; no se afirma ninguna norma de JOTA que no se haya podido leer | Ni el Grupo 1 ni el Coordinador tienen acceso de red a los sitios de Springer (verificado: los dominios no resuelven desde estos entornos) y `sn-jnl.cls` no está en TeX Live de apt. Pasa a "Pendientes para la autora" |
 
+| D7 | 2026-12-01 | **Cierre de la ronda 1.** Veredicto del Grupo 2 sobre v1: CAMBIOS_MENORES (0 bloqueantes, 3 mayores, 22 menores). Se pide v2 con respuesta punto por punto; la ronda 2 será una verificación focalizada (respuestas, texto nuevo, experimentos tocados), no una revisión completa | Protocolo, paso 3. La matemática nueva fue verificada línea por línea por el Grupo 2 y, en lo que hace al Lema 5.2 y al Teo. 5.3, también por el Coordinador; los tres mayores son de evidencia y redacción |
+| D8 | 2026-12-01 | Se aceptan **todas** las observaciones O1–O25 de `revision/revision_v1.md`, con estas precisiones: (a) O1: las pruebas fuertes (cruce por cero de q̇ junto al contacto, ∫g frente a su cota al refinar, condición natural medida en un punto interior) se implementan en `articulo/codigo` con salida propia; no se citan scripts de `revision/`; (b) O11: si no se confirma en fuente primaria la terminación finita del conjunto activo con cotas bilaterales, se enuncia solo lo observado; (c) O13: la limitación del dominio R=20 se declara en 7.1 y en Conclusiones; no se repiten los experimentos con R=30 (las conclusiones son sobre el método y son cualitativamente independientes de R; ya hay una tabla R=20/30/40); (d) O21: se agrega la continuación en κ del gemelo; (e) corridas opcionales κ=50 y 80 del barrido puro: se hacen (minutos) | Cada observación está respaldada por un cálculo o por una lectura concreta del texto; ninguna cambia teoremas. (c) es la opción de menor costo que no deja nada sin declarar |
+| D9 | 2026-12-01 | **Extensión:** objetivo ≈32 páginas. A apéndice: §6.4 (flujo penalizado con Lie–Trotter del borrador) con su tabla y su párrafo de 7.2, las tablas de verificación secundarias y la de dependencia de malla; se condensan 7.9 y el Remark hamiltoniano. Las demostraciones del teorema de regularidad quedan en el cuerpo | Propuesta coincidente de ambos grupos. El flujo penalizado ya no es el método usado, pero es material del borrador de las autoras: se conserva en apéndice, no se elimina |
+
 ## 4. Bitácora
 
 - 2026-12-01 18:26Z — El Grupo 2 entregó su preparación (`revision/preparacion/`): deducción independiente del adjunto, que **coincide** con HALLAZGOS §1 (chequeo 1D propio, error relativo 6·10⁻⁹; variantes de AMOP no convergen), verificación de 1.5.1 y 1.5.5, y notas sobre huecos del borrador. Con esto D1 tiene tres comprobaciones: la del Coordinador, la del Grupo 2 y la del Grupo 1 por modelo tangente (`articulo/codigo/verificacion_independiente`).
@@ -111,11 +115,13 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 - 2026-12-01 22:05Z — **v1 LISTA_PARA_REVISION** (commit `2bf6ad8`). Verificado por el Coordinador: pusheada; `./compilar.sh v1` compila desde cero los dos PDFs (40 pp. cada uno, sin referencias ni citas indefinidas). Nota de entorno: hace falta además el paquete apt `lmodern`. Simulaciones S1–S8 presentes según el Grupo 1. Avisé al Grupo 2 con prioridades de revisión: matemática nueva (teorema de convergencia, condición natural, hipótesis del Teo. C¹+C², W^{2,∞}), Remark de AMOP, reproducción de S1/gemelo/caja, honestidad de los experimentos con resultados no favorables, bibliografía y extensión.
 - Resultados no favorables declarados por el Grupo 1 en v1 (a evaluar en la revisión): gemelo sin recuperación de q_ref; Algoritmo 1 monótono pero lento y casos sin convergencia para κ ≤ 1e-4; barrido puro convergente solo para κ ≳ 65; haz gaussiano con 18–36 % del cambio de ancho; dominio R=20 no convergido (J* varía 4.3 % con R=40); caja activa caso (b) con un solo método convergido; sin independencia de malla en sentido fuerte.
 
+- 2026-12-01 22:55Z — **Revisión de v1 terminada** (commit `1ec3351`, `revision/revision_v1.md` y `revision/revision_codigo_v1/informe_codigo_v1.md`). Resultado: matemática correcta; adjunto corregido confirmado por tres vías; J, gradiente y derivada direccional del Grupo 1 coinciden con la implementación independiente del Grupo 2 a 1e-14; E0, E1, E3, E7, E8 y las nueve tablas se reproducen bit a bit. Mayores: O1 (evidencia numérica débil o tautológica de C¹ en el contacto, ∫g=0 y condición natural, presentada como confirmación), O2 (cola del espectro de Gauss–Newton contaminada por el paso de diferencias finitas), O3 (cuatro frases que dicen más que los datos). Instrucciones enviadas al Grupo 1 (D7–D9).
+
 ## 5. Pendientes
 
-- Grupo 2: informe `revision/revision_v1.md` con veredicto.
-- Grupo 1: en espera del informe; mientras tanto puede adelantar lo listado en `articulo/PENDIENTES.md` que no dependa de la revisión.
-- Coordinador: leer el informe y decidir (otra ronda o versión final); evaluar recorte de extensión (40 pp.).
+- Grupo 1: v2 con `articulo/RESPUESTA_REVISION_v1.md` (punto por punto), en este orden: (1) O1–O3; (2) precisiones de texto O4–O12; (3) experimentos y código O13–O23; (4) recorte a ≈32 pp. (D9); (5) bibliografía O24–O25.
+- Grupo 2: en espera de v2; ronda 2 focalizada.
+- Coordinador: verificar push y compilación de v2; avisar al Grupo 2.
 
 ## 6. Pendientes para la autora
 
@@ -125,3 +131,7 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 4. **Financiamiento y agradecimientos**: se dejará un marcador; los datos de AMOP 2024 pueden estar desactualizados.
 5. **Disponibilidad del código**: el repositorio es público; confirmar si se cita en la sección "Data availability".
 6. **Normas y plantilla de JOTA** (D6): no se pudieron leer las "Submission guidelines" ni descargar la plantilla `sn-jnl` desde los entornos de trabajo (los sitios de Springer no son accesibles). Antes de enviar: confirmar límite de páginas, longitud del resumen, palabras clave, MSC, declaraciones obligatorias y estilo de citas, y pasar el preámbulo a la plantilla oficial. Detalle en `articulo/NORMAS_JOTA.md`.
+7. **PDF editorial de AMOP en un repositorio público.** `Paper AMOP publicado.pdf` es la versión de la editorial; revisar si el acuerdo de publicación con Springer permite redistribuirla en un repositorio público (si no, quitarla del repositorio y de su historial, o hacer privado el repositorio). Lo mismo conviene revisar para los cuadernos originales. Ningún grupo toca los archivos de la raíz.
+8. **Datos de dos trabajos propios en la bibliografía.** (a) Borgna–Panayotaros–Rial–Sánchez de la Vega, *Physica D* (2020), "arbitrary deviation angle model": los revisores no pudieron confirmar volumen, número de artículo ni DOI; además, la lista de referencias de AMOP 2024 lo cita como "Physica D 379(30), 1705–1714 (2020)", que no coincide con el volumen 408 que encontró el Grupo 1. (b) *Nonlinearity* 31(4) (2018): falta confirmar el DOI.
+9. **Título** (propuesta del Grupo 1): "Optimal Control of Optical Solitons in Nematic Liquid Crystals: Regularity of the Optimal Control and a Projected Sobolev Gradient Method".
+10. **Lista completa de pendientes del manuscrito:** `articulo/PENDIENTES.md`.
