@@ -73,6 +73,9 @@ def main() -> int:
             status[s.name] = run(cmd)
     else:
         status.update(run_parallel(scripts, a.jobs, a.quick))
+    if not a.quick and not a.only:
+        # short versions of the tables used in the article (reads the saved results; no PDE solves)
+        status["tablas_articulo.py"] = run([sys.executable, str(Path("experiments") / "tablas_articulo.py")])
     print("\n==== summary ====")
     for k, v in status.items():
         print(f"{k:35s} {'OK' if v == 0 else f'FAILED (exit {v})'}")

@@ -154,7 +154,31 @@ Erratas de HALLAZGOS §5 y otras detectadas al verificar:
   puntos estacionarios), Remarks 5.4–5.5.
 - §6.3: discretización completa y gradiente consistente; Algoritmo 2 (conjunto activo primal-dual);
   discusión de las limitaciones del esquema de penalización + Lie–Trotter.
-- §7 (experimentos) y §8 (conclusiones), declaraciones.
+- §7 (experimentos), toda nueva. Los experimentos 1 y 3 de los cuadernos originales **no se usan** (decisión D3
+  del Coordinador: su convergencia la explicaban las condiciones de borde y el término `κ‖q̇‖²`, no el
+  gradiente). Contenido: 7.1 datos; 7.2 verificación (orden del integrador, test de Taylor con el adjunto
+  corregido y con los sistemas impresos en AMOP, problema de obstáculo contra soluciones cerradas, flujo
+  penalizado del borrador); 7.3 protocolo de dos métodos independientes y marcas de convergencia; 7.4 gemelo;
+  7.5 objetivos no alcanzables y papel de κ; 7.6 cotas activas; 7.7 objetivo físico (ancho del haz gaussiano);
+  7.8 extremo libre (condición natural); 7.9 convergencia (N, n_z, n_c, tamaño de caja, dependencia de malla);
+  7.10 comparación de métodos y barrido puro en función de κ.
+  Todas las tablas se generan desde `resultados/` (`codigo/experiments/tablas_articulo.py` y los scripts
+  `exp_0*.py`); el resumen completo de resultados, incluidos los que no salieron como se esperaba, está en
+  `resultados/RESUMEN_RESULTADOS.md`.
+- §8 (conclusiones y problemas abiertos) y declaraciones (financiamiento y dirección del repositorio quedan
+  como marcadores para las autoras).
+
+### 4.1 Resultados numéricos que conviene que las autoras conozcan (no son favorables, se informan tal cual)
+
+- El experimento gemelo **no recupera** `q_ref` (error relativo 0.5–0.7): el dato final determina 1–2
+  direcciones del control (autovalores del hessiano de seguimiento: 153, 2.4·10⁻², 1.8·10⁻⁴, …).
+- El Algoritmo 1 (barrido relajado con Armijo, el que tiene teorema de convergencia) es monótono pero lento;
+  en la práctica se usan SPG-H¹ y L-BFGS-B, y para κ ≤ 10⁻⁴ SPG-H¹ no converge dentro del presupuesto en
+  varios casos (marcados con asteriscos en las tablas).
+- El barrido puro (η = 1, el del borrador) solo converge para κ ≳ 65.
+- Con el haz gaussiano se logra solo 18–36 % del cambio de ancho pedido.
+- La caja `R = 20` de los cuadernos no está convergida respecto del tamaño del dominio: `J*` cambia 4.3 % al
+  pasar a `R = 40` (0.3 % para `R = 30`). Las conclusiones cualitativas no dependen de eso.
 
 ## 5. Bibliografía
 

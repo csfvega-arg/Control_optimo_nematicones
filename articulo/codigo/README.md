@@ -95,3 +95,26 @@ python experiments/exp_01_gemelo.py --assemble-only                 # tablas y f
 | E7s: barrido puro vs κ | `exp_07_barrido.py` | `tablas/e7_sweep.tex`, `figuras/e7_rho.pdf` |
 | E8: extremo libre | `exp_08_libre.py` | `tablas/e8_{free_end,end_slope}.tex`, `figuras/e8_controls.pdf` |
 | Piloto (tiempos, escala del seguimiento, resolución, E1 corto, haz gaussiano) | `piloto.py` | `resultados/piloto/`, `figuras/piloto_*.pdf` |
+| Tablas que usa el artículo (versiones cortas, con marcas de convergencia) | `tablas_articulo.py` (sin resolver EDP: lee los JSON/NPZ de `resultados/`) | `resultados/tablas/art_*.tex` |
+
+## Tablas del artículo
+
+Los scripts `exp_0*.py` escriben tablas completas (`resultados/tablas/e*_*.tex`). El artículo usa, para la mayoría de los
+experimentos, las versiones cortas `resultados/tablas/art_*.tex`, que se generan a partir de los mismos resultados guardados:
+
+```bash
+python experiments/tablas_articulo.py      # después de run_all.py; tarda segundos
+```
+
+## Compilar el artículo (las dos versiones)
+
+Desde `articulo/` (requiere TeX Live con `latexmk`, `pdflatex`, `bibtex`; en Debian/Ubuntu:
+`apt-get install texlive-latex-recommended texlive-latex-extra texlive-science texlive-bibtex-extra texlive-fonts-recommended latexmk`):
+
+```bash
+./compilar.sh v1     # genera articulo_v1.pdf (lo nuevo en azul) y articulo_v1_limpio.pdf (todo en negro)
+```
+
+La versión limpia usa el mismo fuente con `\def\versionlimpia{1}`, que apaga el interruptor `\ifmarcas` de `main.tex`.
+Las dependencias de Python están en `requirements.txt` (`pip install -r requirements.txt`).
+
