@@ -1,0 +1,2 @@
+caso (a): mejor del G1 = lbfgsb; ||q_indep(N=64) - q_G1(N=128)||_inf = 2.29e-09; vs SPG del G1: 2.17e-06
+caso (b): mejor del G1 = lbfgsb; ||q_indep(N=64) - q_G1(N=128)||_inf = 2.88e-07; vs SPG del G1: 3.38e-01

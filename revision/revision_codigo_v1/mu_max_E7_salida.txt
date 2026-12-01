@@ -1,0 +1,4 @@
+kappa=100: J=14.556000 T=14.373765 nfev=225 nodos en cotas=0; min q=4.959 max q=5.000
+   mu_max (potencias, 4 it, eps=0.001) = 131.34  -> umbral kappa > mu_max/2 = 65.7; factor de contraccion predicho mu/(2 kappa) = 0.6567
+kappa=300: J=14.720730 T=14.609124 nfev=239 nodos en cotas=0; min q=4.981 max q=5.000
+   mu_max (potencias, 4 it, eps=0.001) = 129.50  -> umbral kappa > mu_max/2 = 64.7; factor de contraccion predicho mu/(2 kappa) = 0.2158

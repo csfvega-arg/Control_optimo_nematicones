@@ -63,4 +63,15 @@ for kappa in (0.0,0.05):
     rows.append(run(f"B_cruce_N64_k{kappa:g}", N, R, 0.8, 2.0, nc, 1, kappa, u0,u1,q,dq))
 # --- Caso B2: sub mas fino (r=2) para ver que la diferencia no es de truncamiento comun
 rows.append(run("B_cruce_N64_r2_k0.05", N, R, 0.8, 2.0, 50, 2, 0.05, u0,u1,q[::2].copy(),dq[::2].copy()))
+# --- Caso C: extremo FIJO q(0)=q(zeta)=5 (bc="fixed"), parametros por defecto de G1, N=64
+cfg = Config(N=64, nz=400, nc=100, kappa=1e-3)
+grid = make_grid(64, cfg.R); u0 = vortex_beam(grid)
+u1 = make_target(cfg, grid, u0, nodal(q_ref_E1, cfg))
+s = np.linspace(0, 1, 101)
+qf = 5.0 + 0.8 * np.sin(2*np.pi*s) * s * (1 - s) * 4; qf[0] = qf[-1] = 5.0
+qrg = 5.0 + 0.3*rng.standard_normal(101); qrg[0] = qrg[-1] = 5.0
+dqf = np.sin(np.pi*s) * (1 + 0.5*np.cos(5*s)) * 0.7; dqf[0] = dqf[-1] = 0
+for tag, q in (("C_fijo_q_suave", qf), ("C_fijo_q_rugoso", qrg)):
+    for kappa in (0.0, 1e-3):
+        rows.append(run(f"{tag}_k{kappa:g}", 64, cfg.R, 200.0, 5.0, 100, 1, kappa, u0, u1, q, dqf, bc="fixed"))
 Path(__file__).with_name("contraste_G1_vs_indep.json").write_text(json.dumps(rows, indent=1))

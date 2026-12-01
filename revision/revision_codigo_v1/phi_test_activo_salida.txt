@@ -1,0 +1,6 @@
+bc=free scale=0.2: nodos libres=25, activos en Phi(q) (en las cotas)=25  (100 %)
+bc=free scale=1.0: nodos libres=25, activos en Phi(q) (en las cotas)=25  (100 %)
+bc=free scale=3.0: nodos libres=25, activos en Phi(q) (en las cotas)=25  (100 %)
+bc=fixed scale=0.2: nodos libres=24, activos en Phi(q) (en las cotas)=24  (100 %)
+bc=fixed scale=1.0: nodos libres=24, activos en Phi(q) (en las cotas)=24  (100 %)
+bc=fixed scale=3.0: nodos libres=24, activos en Phi(q) (en las cotas)=24  (100 %)

@@ -1,0 +1,3 @@
+kappa=300: reproducido: it_conv=10 c=0.2158 2kc=129.48 subidas J=0 rho60/rho0=7.197e-13 | guardado: it=10 c=0.2158 2kc=129.48 subidas=0 rho60/rho0=7.197e-13
+kappa=100: reproducido: it_conv=33 c=0.6567 2kc=131.34 subidas J=1 rho60/rho0=1.676e-11 | guardado: it=33 c=0.6567 2kc=131.34 subidas=1 rho60/rho0=1.676e-11
+kappa=30: reproducido: it_conv=-1 c=1.0000 2kc=60.00 subidas J=31 rho60/rho0=1.956e+01 | guardado: it=-1 c=1.0000 2kc=60.00 subidas=31 rho60/rho0=1.956e+01

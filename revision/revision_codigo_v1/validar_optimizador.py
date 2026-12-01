@@ -70,9 +70,23 @@ def kkt_and_contacts(cfg, u0, u1, q, m, M, tol=1e-9):
             if mask[i]:
                 j = i
                 while j + 1 <= nc and mask[j + 1]: j += 1
+                def fit_zero(cells):
+                    # ajuste lineal de la pendiente por celda vs punto medio; devuelve cruce por cero (en z) y pendiente extrapolada
+                    cells = [c for c in cells if 0 <= c < nc]
+                    if len(cells) < 3: return None, None
+                    zm = (np.array(cells) + 0.5) * D; sv = sl[cells]
+                    A = np.polyfit(zm, sv, 1)
+                    return float(-A[1] / A[0]), float(A[0])
+                zl, al = fit_zero([i - 1, i - 2, i - 3]) if i >= 1 else (None, None)
+                zr, ar = fit_zero([j, j + 1, j + 2]) if j < nc else (None, None)
                 cont.append(dict(bound=nm, i0=i, i1=j, z0=i * D, z1=j * D, n=j - i + 1,
                                  slope_in=float(abs(sl[i - 1])) if i >= 1 else None,
-                                 slope_out=float(abs(sl[j])) if j < nc else None))
+                                 slope_out=float(abs(sl[j])) if j < nc else None,
+                                 slopes_left=[float(x) for x in sl[max(i - 6, 0):i]],
+                                 slopes_right=[float(x) for x in sl[j:j + 6]],
+                                 fit_cross_left_in_cells=None if zl is None else float((zl - i * D) / D),
+                                 fit_cross_right_in_cells=None if zr is None else float((zr - j * D) / D),
+                                 fit_gradient_left=al, fit_gradient_right=ar))
                 i = j + 1
             else:
                 i += 1
@@ -86,7 +100,7 @@ def main():
     ap.add_argument('caso'); ap.add_argument('--N', type=int, default=64)
     ap.add_argument('--kappas', default='1e-3'); ap.add_argument('--cont', action='store_true')
     ap.add_argument('--ncs', default='100'); ap.add_argument('--maxfun', type=int, default=3000)
-    ap.add_argument('--nc', type=int, default=100)
+    ap.add_argument('--nc', type=int, default=100); ap.add_argument('--eps', type=float, default=2e-3)
     a = ap.parse_args()
     res_all = {}
     if a.caso == 'gemelo':
@@ -141,7 +155,7 @@ def main():
         j = np.arange(nc + 1)
         Phi = np.array([np.sin(k * np.pi * j / nc) for k in range(1, 31)])
         Phi /= np.sqrt([K_seminorm2(p) for p in Phi])[:, None]
-        eps = 2e-3
+        eps = a.eps
         HP = np.empty_like(Phi)
         for k in range(30):
             gp = nr.grad_J_nodal(cfg, qr + eps * Phi[k], u0, u1, 'linear')[1]
@@ -150,5 +164,6 @@ def main():
         Hb = Phi @ HP.T; asym = np.max(np.abs(Hb - Hb.T)) / np.max(np.abs(Hb)); Hb = .5 * (Hb + Hb.T)
         mu = np.sort(np.linalg.eigvalsh(Hb))[::-1]
         print('asim', asym); print('mu', ' '.join(f"{x:.3e}" for x in mu))
-        json.dump(dict(mu=list(mu), asym=asym), open(os.path.join(AQUI, 'gn_indep.json'), 'w'))
-main()
+        json.dump(dict(mu=list(mu), asym=asym, eps=eps), open(os.path.join(AQUI, f'gn_indep_eps{eps:g}.json'), 'w'))
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,61 @@
+# Comparacion de las salidas reproducidas (copia de articulo/codigo en scratch, sin salidas previas) vs articulo/resultados/ del G1
+## exp_00_verificacion
+[json] cruce_grupo2.json: max dif. relativa numerica = 0.00e+00 (None)
+[csv] directional_derivative.csv: IDENTICO
+[csv] dst_vs_tridiagonal.csv: IDENTICO
+[csv] lie_trotter_contact.csv: IDENTICO
+[csv] lie_trotter_stopping.csv: IDENTICO
+[json] params.json: max dif. relativa numerica = 2.32e-01 (timings_s.arrow4)
+[csv] state_vs_nz.csv: IDENTICO
+[csv] taylor.csv: IDENTICO
+[csv] taylor_pair2.csv: IDENTICO
+## exp_01_gemelo
+[csv] gn_spectrum.csv: IDENTICO
+[json] gn_spectrum.json: max dif. relativa numerica = 0.00e+00 (None)
+[json] params.json: max dif. relativa numerica = 0.00e+00 (None)
+[json] solve_N128_k1e-03.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_N128_k1e-03.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] solve_N64_k1e-02.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_N64_k1e-02.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] solve_N64_k1e-03.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_N64_k1e-03.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] solve_N64_k1e-04.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_N64_k1e-04.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] solve_N64_k1e-05.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_N64_k1e-05.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] summary_main.json: max dif. relativa numerica = 0.00e+00 (None)
+[json] summary_solvers.json: max dif. relativa numerica = 0.00e+00 (None)
+## exp_03_restricciones
+[npz] analysis_a.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[npz] analysis_b.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] exploracion.json: max dif. relativa numerica = 0.00e+00 (None)
+[json] exploracion_a.json: max dif. relativa numerica = 0.00e+00 (None)
+[json] exploracion_b.json: max dif. relativa numerica = 0.00e+00 (None)
+[json] params.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] refine_a_k1e-02_nc100.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[npz] refine_a_k1e-02_nc200.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[npz] refine_a_k1e-02_nc400.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[npz] refine_a_k3e-02_nc100.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[npz] refine_a_k3e-02_nc200.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[npz] refine_a_k3e-02_nc400.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] solve_a_N128.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_a_N128.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] solve_b_N128.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_b_N128.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+[json] summary.json: max dif. relativa numerica = 0.00e+00 (None)
+## exp_08_libre
+[json] solve_e1_1e-03.json: max dif. relativa numerica = 0.00e+00 (None)
+[npz] solve_e1_1e-03.npz: max dif. absoluta de arrays = 0.00e+00 (None)
+## tablas e0_*, e1_*, e3_*
+IGUAL art_twin.tex
+IGUAL e0_arrow4_closed_form.tex
+IGUAL e0_directional_derivative.tex
+IGUAL e0_lie_trotter_error.tex
+IGUAL e0_lie_trotter_stop.tex
+IGUAL e0_mass_residual.tex
+IGUAL e1_gn_modes.tex
+IGUAL e1_recovery.tex
+IGUAL e1_solvers.tex
+IGUAL e3_contact.tex
+IGUAL e3_interior_integral.tex
+IGUAL e3_refinement.tex

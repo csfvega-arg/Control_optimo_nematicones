@@ -1,0 +1,3 @@
+R=  20 N=128: w(0)=2.12132  w(zeta;q=4.2/5/7)=2.05084/2.12130/2.26091  cambio vs q=5: -3.32% / +6.58%  fraccion de masa en banda de borde (5 pts): 1.08e-13
+R=  30 N=192: w(0)=2.12132  w(zeta;q=4.2/5/7)=2.05084/2.12130/2.26091  cambio vs q=5: -3.32% / +6.58%  fraccion de masa en banda de borde (5 pts): 2.50e-23
+R=  40 N=256: w(0)=2.12132  w(zeta;q=4.2/5/7)=2.05084/2.12130/2.26091  cambio vs q=5: -3.32% / +6.58%  fraccion de masa en banda de borde (5 pts): 1.20e-28

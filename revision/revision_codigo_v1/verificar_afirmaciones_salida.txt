@@ -1,0 +1,77 @@
+=== (i) Algoritmo 1 (FBSM-Armijo): monotonia recalculada desde las historias guardadas (J[k+1]<=J[k]) ===
+  A fbsm_armijo        iter= 599  subidas de J=   0  J0=1.4856e+01 Jfin=1.158902e+01  rho/rho0=1.02e-02  estados=1203 adj=600
+  A spg_H1             iter= 304  subidas de J=  50  J0=1.4856e+01 Jfin=1.158899e+01  rho/rho0=3.42e-08  estados=401 adj=305
+  A lbfgsb             iter=  66  subidas de J=   0  J0=1.4856e+01 Jfin=1.158899e+01  rho/rho0=1.61e-06  estados=85 adj=86
+  A pg_L2              iter= 599  subidas de J=   0  J0=1.4856e+01 Jfin=1.158899e+01  rho/rho0=6.45e-05  estados=1198 adj=600
+  A fbsm_eta1          iter= 599  subidas de J= 300  J0=1.4856e+01 Jfin=1.921450e+02  rho/rho0=4.90e+00  estados=600 adj=600
+  A fbsm_eta01         iter= 599  subidas de J= 299  J0=1.4856e+01 Jfin=1.618757e+01  rho/rho0=1.05e+00  estados=600 adj=600
+  B fbsm_armijo        iter= 599  subidas de J=   0  J0=4.2198e+00 Jfin=5.866857e-03  rho/rho0=7.55e-01  estados=1209 adj=600
+  B fbsm_armijo_plain  iter=  99  subidas de J=   0  J0=4.2198e+00 Jfin=9.820052e-03  rho/rho0=8.66e-01  estados=1211 adj=100
+  B spg_H1             iter= 174  subidas de J=  43  J0=4.2198e+00 Jfin=9.514160e-04  rho/rho0=7.83e-07  estados=265 adj=175
+  B lbfgsb             iter= 205  subidas de J=   0  J0=4.2198e+00 Jfin=9.514160e-04  rho/rho0=8.68e-07  estados=227 adj=228
+  B pg_L2              iter= 599  subidas de J=   0  J0=4.2198e+00 Jfin=2.814606e-03  rho/rho0=7.62e-01  estados=1200 adj=600
+  B fbsm_eta1          iter= 599  subidas de J= 300  J0=4.2198e+00 Jfin=1.527368e+02  rho/rho0=4.00e+00  estados=600 adj=600
+  B fbsm_eta01         iter= 599  subidas de J= 150  J0=4.2198e+00 Jfin=1.495541e+01  rho/rho0=7.47e-01  estados=600 adj=600
+
+=== (i-bis) Filas con asteriscos (marcas) y regla: re-derivadas de los JSON de produccion ===
+  exp_01_gemelo/solve_N128_k1e-03.json   rho/rho0(mejor)=4.6e-07 marca='' diff_inf=1.3e-06 best=spg_H1 spg=9.0e-07 lbfgsb=4.6e-07
+  exp_01_gemelo/solve_N64_k1e-02.json    rho/rho0(mejor)=7.7e-08 marca='' diff_inf=1.7e-06 best=spg_H1 spg=7.7e-08 lbfgsb=9.8e-07
+  exp_01_gemelo/solve_N64_k1e-03.json    rho/rho0(mejor)=7.8e-07 marca='' diff_inf=1.1e-06 best=lbfgsb spg=7.8e-07 lbfgsb=8.7e-07
+  exp_01_gemelo/solve_N64_k1e-04.json    rho/rho0(mejor)=9.8e-07 marca='' diff_inf=2.8e-06 best=spg_H1 spg=9.8e-07 lbfgsb=1.1e-05
+  exp_01_gemelo/solve_N64_k1e-05.json    rho/rho0(mejor)=3.6e-03 marca='**' diff_inf=1.2e-02 best=lbfgsb spg=1.2e-02 lbfgsb=3.6e-03
+  exp_02_kappa/solve_a_1e-01.json        rho/rho0(mejor)=5.9e-08 marca='' diff_inf=4.0e-06 best=spg_H1 spg=5.9e-08 lbfgsb=9.6e-07
+  exp_02_kappa/solve_a_1e-02.json        rho/rho0(mejor)=9.7e-07 marca='' diff_inf=1.0e-05 best=spg_H1 spg=9.9e-07 lbfgsb=9.7e-07
+  exp_02_kappa/solve_a_1e-03.json        rho/rho0(mejor)=8.3e-07 marca='' diff_inf=4.4e-06 best=lbfgsb spg=8.5e-07 lbfgsb=8.3e-07
+  exp_02_kappa/solve_a_1e-04.json        rho/rho0(mejor)=5.7e-06 marca='' diff_inf=9.5e-06 best=lbfgsb spg=5.7e-06 lbfgsb=1.9e-05
+  exp_02_kappa/solve_a_1e-05.json        rho/rho0(mejor)=4.0e-04 marca='**' diff_inf=1.2e+00 best=lbfgsb spg=7.1e-01 lbfgsb=4.0e-04
+  exp_02_kappa/solve_a_3e-02.json        rho/rho0(mejor)=1.2e-07 marca='' diff_inf=3.8e-06 best=spg_H1 spg=1.2e-07 lbfgsb=9.7e-07
+  exp_02_kappa/solve_a_3e-03.json        rho/rho0(mejor)=3.0e-07 marca='' diff_inf=4.5e-06 best=spg_H1 spg=3.0e-07 lbfgsb=7.2e-07
+  exp_02_kappa/solve_a_3e-04.json        rho/rho0(mejor)=6.4e-08 marca='' diff_inf=8.7e-07 best=spg_H1 spg=6.4e-08 lbfgsb=3.8e-07
+  exp_02_kappa/solve_b_1e-01.json        rho/rho0(mejor)=2.2e-07 marca='' diff_inf=1.1e-06 best=spg_H1 spg=2.2e-07 lbfgsb=9.6e-07
+  exp_02_kappa/solve_b_1e-02.json        rho/rho0(mejor)=3.4e-08 marca='' diff_inf=1.4e-06 best=spg_H1 spg=3.4e-08 lbfgsb=1.6e-06
+  exp_02_kappa/solve_b_1e-03.json        rho/rho0(mejor)=3.2e-07 marca='' diff_inf=3.0e-07 best=lbfgsb spg=5.6e-07 lbfgsb=3.2e-07
+  exp_02_kappa/solve_b_1e-04.json        rho/rho0(mejor)=2.6e-03 marca='**' diff_inf=2.4e-01 best=lbfgsb spg=3.6e-01 lbfgsb=2.6e-03
+  exp_02_kappa/solve_b_1e-05.json        rho/rho0(mejor)=3.6e-09 marca='' diff_inf=4.4e-03 best=lbfgsb spg=3.6e-09 lbfgsb=1.1e-01
+  exp_02_kappa/solve_b_3e-02.json        rho/rho0(mejor)=3.6e-07 marca='' diff_inf=9.8e-07 best=spg_H1 spg=3.6e-07 lbfgsb=9.6e-07
+  exp_02_kappa/solve_b_3e-03.json        rho/rho0(mejor)=6.8e-07 marca='' diff_inf=9.8e-07 best=lbfgsb spg=6.8e-07 lbfgsb=1.1e-06
+  exp_02_kappa/solve_b_3e-04.json        rho/rho0(mejor)=6.2e-07 marca='' diff_inf=9.4e-04 best=lbfgsb spg=6.2e-07 lbfgsb=1.1e-03
+
+=== (ii) Barrido puro (exp_07): kappa donde converge y 2*kappa*c ===
+  kappa=1000: converge=True it=6 c=0.0642 2kc=128.5 subidas=0 rho60/rho0=0.00e+00
+  kappa=300: converge=True it=10 c=0.2158 2kc=129.5 subidas=0 rho60/rho0=7.20e-13
+  kappa=100: converge=True it=33 c=0.6567 2kc=131.3 subidas=1 rho60/rho0=1.68e-11
+  kappa=30: converge=False it=-1 c=1.0000 2kc=60.0 subidas=31 rho60/rho0=1.96e+01
+  kappa=10: converge=False it=-1 c=1.0000 2kc=20.0 subidas=30 rho60/rho0=8.81e+00
+  kappa=3: converge=False it=-1 c=1.0000 2kc=6.0 subidas=30 rho60/rho0=6.66e+00
+  kappa=1: converge=False it=-1 c=1.0000 2kc=2.0 subidas=30 rho60/rho0=6.69e+00
+  kappa=0.3: converge=False it=-1 c=1.0000 2kc=0.6 subidas=30 rho60/rho0=6.67e+00
+  kappa=0.1: converge=False it=-1 c=1.0000 2kc=0.2 subidas=30 rho60/rho0=6.70e+00
+  kappa=0.03: converge=False it=-1 c=1.0000 2kc=0.1 subidas=30 rho60/rho0=6.27e+00
+  kappa=0.01: converge=False it=-1 c=1.0000 2kc=0.0 subidas=30 rho60/rho0=4.90e+00
+  kappa=0.001: converge=False it=-1 c=1.0000 2kc=0.0 subidas=30 rho60/rho0=4.00e+00
+  -> el umbral observado esta entre kappa=30 (no converge) y kappa=100 (converge); 'kappa>~65' es la prediccion lineal mu_max/2 con mu_max=130, NO un valor observado.
+
+=== (iii) Dominio R (exp_05 iv) ===
+  R=20: J=0.000951416, T=0.000108589, reg=0.000842827, rho=9.90818e-09, res_K=4.95409e-06, rho0=0.0126491, time_s=99.3621
+  R=30: J=0.000915084, T=8.89497e-05, reg=0.000826134, rho=3.1837e-09, res_K=1.59185e-06, rho0=0.0126491, time_s=138.079
+  R=40: J=0.000912002, T=8.7429e-05, reg=0.000824573, rho=1.224e-08, res_K=6.12e-06, rho0=0.0126491, time_s=240.562
+{"20.0": {"N": 64, "u_rel_diff_vs_R40": 0.02463922664079084, "T": 4.219842293202715, "T_rel_diff": 0.12089008945404013}, "30.0": {"N": 96, "u_rel_diff_vs_R40": 0.000790112164909986, "T": 3.789680265022724, "T_rel_diff": 0.006628863383324651}, "40.0": {"N": 128, "u_rel_diff_vs_R40": 0.0, "T": 3.764724421158995, "T_rel_diff": 0.0}}
+
+=== (iv) Haz gaussiano (exp_04): fraccion del cambio de ancho pedido ===
+dict_keys(['selection', 'rows'])
+{'target': 'w3', 'kappa': 0.001, 'best': 'lbfgsb', 'rho_rel': 0.0, 'w_unc': 2.12132, 'w_ctrl': 2.14126, 'w_target': 2.18496, 'diff_inf': 0.0}
+{'target': 'w3', 'kappa': 0.0001, 'best': 'lbfgsb', 'rho_rel': 0.0, 'w_unc': 2.12132, 'w_ctrl': 2.14451, 'w_target': 2.18496, 'diff_inf': 0.46818}
+{'target': 'n3', 'kappa': 0.001, 'best': 'spg_H1', 'rho_rel': 0.0, 'w_unc': 2.12132, 'w_ctrl': 2.10761, 'w_target': 2.05768, 'diff_inf': 0.0}
+{'target': 'n3', 'kappa': 0.0001, 'best': 'spg_H1', 'rho_rel': 0.0, 'w_unc': 2.12132, 'w_ctrl': 2.10255, 'w_target': 2.05768, 'diff_inf': 0.0}
+{'target': 'w10', 'kappa': 0.001, 'best': 'spg_H1', 'rho_rel': 0.0, 'w_unc': 2.12132, 'w_ctrl': 2.15976, 'w_target': 2.33345, 'diff_inf': 0.0}
+{'target': 'w10', 'kappa': 0.0001, 'best': 'lbfgsb', 'rho_rel': 0.0, 'w_unc': 2.12132, 'w_ctrl': 2.16187, 'w_target': 2.33345, 'diff_inf': 0.0}
+
+=== (v) Extremo libre (exp_08) ===
+   e1_1e-03 {'kappa': 0.001, 'J': 0.000268, 'T': 4.7e-05, 'reg': 0.000221, 'q_zeta': 4.387375, 'qdot_zeta': 0.007416, 'pred': 0.007469, 'g_zeta': -0.298774, 'rho_rel': 3.3e-05, 'best': 'lbfgsb', 'diff_inf': 1e-06, 'J_fixed': 0.000951, 'T_fixed': 0.000109, 'q_zeta_fixed': 5.0}
+   e2a_1e-02 {'kappa': 0.01, 'J': 0.049436, 'T': 0.00991, 'reg': 0.039526, 'q_zeta': 7.091535, 'qdot_zeta': 0.010537, 'pred': 0.010673, 'g_zeta': -0.426923, 'rho_rel': 1e-06, 'best': 'spg_H1', 'diff_inf': 1.2e-05, 'J_fixed': 0.108676, 'T_fixed': 0.003745, 'q_zeta_fixed': 5.0}
+   e2a_1e-03 {'kappa': 0.001, 'J': 0.007052, 'T': 0.001043, 'reg': 0.006009, 'q_zeta': 6.694701, 'qdot_zeta': 0.011118, 'pred': 0.011172, 'g_zeta': -0.446875, 'rho_rel': 0.0, 'best': 'spg_H1', 'diff_inf': 2e-06, 'J_fixed': 0.013486, 'T_fixed': 0.002377, 'q_zeta_fixed': 5.0}
+   {'problem': 'e1', 'kappa': 0.001, 'nc': 100, 'Delta': 0.05, 'qdot_zeta': 0.007416435949654243, 'pred': 0.007469358604300546, 'g_zeta': -0.2987743441720218, 'ratio': 0.992914698911921}
+   {'problem': 'e1', 'kappa': 0.001, 'nc': 200, 'Delta': 0.025, 'qdot_zeta': 0.0037227900926239954, 'pred': 0.0037361418827157517, 'g_zeta': -0.29889135061726013, 'ratio': 0.9964263161007014}
+   {'problem': 'e2a', 'kappa': 0.01, 'nc': 100, 'Delta': 0.05, 'qdot_zeta': 0.010536571747774559, 'pred': 0.010673078309813537, 'g_zeta': -0.4269231323925414, 'ratio': 0.9872101976509003}
+   {'problem': 'e2a', 'kappa': 0.01, 'nc': 200, 'Delta': 0.025, 'qdot_zeta': 0.005301353700346567, 'pred': 0.0053354304989576724, 'g_zeta': -0.4268344399166138, 'ratio': 0.9936131117034019}
+   {'problem': 'e2a', 'kappa': 0.01, 'nc': 400, 'Delta': 0.0125, 'qdot_zeta': 0.0026590272416626703, 'pred': 0.0026675749192126724, 'g_zeta': -0.42681198707402757, 'ratio': 0.9967957122821784}

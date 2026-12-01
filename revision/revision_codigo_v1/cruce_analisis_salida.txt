@@ -1,0 +1,30 @@
+=== kappa=0.0: valor de referencia del G2 (README_herramientas/test_taylor) = -1.77633793
+  nc= 100: G1 -1.7761142973  mio (nodal P1, mi nz=nc, sub=2) -1.7761142973  dif.rel G1-mio = 2.5e-16
+  nc= 200: G1 -1.7762820243  mio (nodal P1, mi nz=nc, sub=2) -1.7762820243  dif.rel G1-mio = 7.5e-16
+  nc= 400: G1 -1.7763239545  mio (nodal P1, mi nz=nc, sub=2) -1.7763239545  dif.rel G1-mio = 5.0e-16
+  diferencias sucesivas G1: +1.677e-04 +4.193e-05 +1.048e-05  razones: 4.0001 4.0000
+  Richardson (nc=100,200): -1.7763379333  dif.rel vs ref G2 = 1.87e-09
+  Richardson (nc=200,400): -1.7763379313  dif.rel vs ref G2 = 7.09e-10
+  Richardson (nc=400,800): -1.7763379311  dif.rel vs ref G2 = 6.37e-10
+  Richardson 2o nivel (D^4): -1.7763379311 -1.7763379311  dif.rel vs ref: 6.3e-10 6.3e-10
+  mi dJ con control CONTINUO (q,dq funciones; nz=100) segun sub (paso temporal adjunto h/sub):
+    sub= 2: -1.776337932474  (dif.rel. vs sub=16: 7.6e-10)
+    sub= 4: -1.776337931208  (dif.rel. vs sub=16: 4.8e-11)
+    sub= 8: -1.776337931128  (dif.rel. vs sub=16: 2.8e-12)
+    sub=16: -1.776337931123  (dif.rel. vs sub=16: 0.0e+00)
+  => dif.rel(ref G2 publicada, sub=2) vs mi sub=16: 6.32e-10;  Richardson G1 (400,800) vs mi sub=16: 4.63e-12
+=== kappa=0.05: valor de referencia del G2 (README_herramientas/test_taylor) = -1.754059631
+  nc= 100: G1 -1.7538418021  mio (nodal P1, mi nz=nc, sub=2) -1.7538418021  dif.rel G1-mio = 2.5e-16
+  nc= 200: G1 -1.7540051759  mio (nodal P1, mi nz=nc, sub=2) -1.7540051759  dif.rel G1-mio = 8.9e-16
+  nc= 400: G1 -1.7540460178  mio (nodal P1, mi nz=nc, sub=2) -1.7540460178  dif.rel G1-mio = 5.1e-16
+  diferencias sucesivas G1: +1.634e-04 +4.084e-05 +1.021e-05  razones: 4.0001 4.0000
+  Richardson (nc=100,200): -1.7540596338  dif.rel vs ref G2 = 1.57e-09
+  Richardson (nc=200,400): -1.7540596317  dif.rel vs ref G2 = 4.18e-10
+  Richardson (nc=400,800): -1.7540596316  dif.rel vs ref G2 = 3.46e-10
+  Richardson 2o nivel (D^4): -1.7540596316 -1.7540596316  dif.rel vs ref: 3.4e-10 3.4e-10
+  mi dJ con control CONTINUO (q,dq funciones; nz=100) segun sub (paso temporal adjunto h/sub):
+    sub= 2: -1.754059632950  (dif.rel. vs sub=16: 7.7e-10)
+    sub= 4: -1.754059631684  (dif.rel. vs sub=16: 4.8e-11)
+    sub= 8: -1.754059631604  (dif.rel. vs sub=16: 2.8e-12)
+    sub=16: -1.754059631599  (dif.rel. vs sub=16: 0.0e+00)
+  => dif.rel(ref G2 publicada, sub=2) vs mi sub=16: 3.41e-10;  Richardson G1 (400,800) vs mi sub=16: 4.61e-12

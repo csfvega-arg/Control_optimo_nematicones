@@ -1,0 +1,62 @@
+[
+ [
+  "M1 signo del acoplamiento -2uy -> +2uy (adjunto)",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]"
+ ],
+ [
+  "M2 conjugado: Im(conj(u) p) -> Im(u p) (error del cuaderno)",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]"
+ ],
+ [
+  "M3 factor 2 de la regularizacion: 2*kappa*K q -> kappa*K q",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.01-free]"
+ ],
+ [
+  "M4 Simpson: pesos 4/2 intercambiados",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]"
+ ],
+ [
+  "M5 indice del control en el adjunto: q_fine[n] -> q_fine[max(n-1,0)]",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]"
+ ],
+ [
+  "M6 propagador hacia atras: exp(+i s h/2) -> exp(+i s h/4)",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]"
+ ],
+ [
+  "M7 paso del barrido: q - s/(2k) -> q - s/k",
+  "SOBREVIVE (no detectado)",
+  ""
+ ],
+ [
+  "M8 rigidez: esquinas 1/D -> 2/D (condicion natural en extremo libre)",
+  "SOBREVIVE (no detectado)",
+  ""
+ ],
+ [
+  "M9 estado: control del punto medio q_half[2n+1] -> q_half[2n] en k2",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]"
+ ],
+ [
+  "M10 Armijo: criterio J<=Jk+sigma*eta*slope -> sin pendiente (acepta todo)",
+  "DETECTADO",
+  "FAILED tests/test_optim.py::test_fbsm_armijo_monotone - AssertionError: asser..."
+ ],
+ [
+  "M11 PDAS: signo del multiplicador (cota inferior) lam + c(p-m) < 0 -> > 0",
+  "DETECTADO",
+  "FAILED tests/test_obstacle.py::test_tridiagonal_equals_discrete_dst_to_roundoff"
+ ],
+ [
+  "M12 conservacion de masa: factor 2j -> 2.0j*1.0001 en no linealidad",
+  "DETECTADO",
+  "FAILED tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]"
+ ]
+]

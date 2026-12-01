@@ -1,0 +1,5 @@
+bc=free  kappa=0: error rel. adjunto vs FD(1e-4) por direccion = 1.4e-08, 3.3e-08, 3.2e-08 | (FD(1e-4) vs FD(1e-3): 1.0e-07, 2.9e-06, 2.7e-06)  -> umbral del test 1e-6
+bc=free  kappa=0.01: error rel. adjunto vs FD(1e-4) por direccion = 1.4e-08, 3.3e-08, 3.2e-08 | (FD(1e-4) vs FD(1e-3): 1.0e-07, 2.9e-06, 2.7e-06)  -> umbral del test 1e-6
+bc=fixed kappa=0: error rel. adjunto vs FD(1e-4) por direccion = 2.1e-08, 3.3e-08, 3.2e-08 | (FD(1e-4) vs FD(1e-3): 9.0e-07, 2.9e-06, 2.7e-06)  -> umbral del test 1e-6
+bc=fixed kappa=0.01: error rel. adjunto vs FD(1e-4) por direccion = 2.1e-08, 3.3e-08, 3.2e-08 | (FD(1e-4) vs FD(1e-3): 9.1e-07, 2.9e-06, 2.7e-06)  -> umbral del test 1e-6
+q rugoso (ruido 0.3), d rugoso: adjunto=6.456526936 FD(Richardson)=6.456612934  err.rel = 1.3e-05  (los tests no cubren este regimen)
