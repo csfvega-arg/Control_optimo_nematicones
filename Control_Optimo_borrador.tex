@@ -1,0 +1,855 @@
+\documentclass[a4paper,10pt, leqno]{article}
+
+%\usepackage{ucs}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{caption}
+\usepackage{subfigure}
+\usepackage[english,spanish]{babel}
+\usepackage{fontenc}
+\usepackage{graphicx}
+\usepackage{enumerate}
+\usepackage{physics}
+\usepackage{color}
+\usepackage{dsfont}
+\usepackage{tikz}
+%\usetikzlibrary{calc,matrix,positioning, shapes}
+\usepackage{tikz-timing}[2009/05/15]
+\usepackage{pgfplots}
+%\usepackage{subfigure}
+% \usepackage[english,spanish,es-lcroman]{babel}
+\usepackage[linesnumbered,lined,boxed,commentsnumbered, ruled, vlined]{algorithm2e}
+%\usepackage[dvips]{hyperref}
+
+\numberwithin{equation}{section}
+
+
+% \usepackage[spanish, onelanguage]{algorithm2e}
+
+\newtheorem{theorem}{Teorema}
+
+\newtheorem{proposition}{Proposición}
+
+\newtheorem{lemma}{Lema}
+
+\newtheorem{corollary}{Corolario}
+
+\newtheorem{remark}{Observaci\'{o}n}
+
+\newenvironment{dem}[1][Demostraci\'{o}n]{\begin{proof}[{\bf #1}]}{\end{proof}}
+
+
+\date{\today}
+
+\title{Borrador de Control Óptimo}
+\author{Moe, Larry y Curly}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+	In this way, we study an optimal control problem for the coupled system
+ considering the control $q=q\left(  z\right) :$%
+\begin{subequations} \label{eq: lineal q variable}
+	\begin{align}
+		0=&  i\partial_{z}u+\frac{1}{2}\nabla^{2} u+2u\theta \label{eq: u}\\
+		0=&  \nu\nabla^{2}\theta-q(z)\theta+|u|^{2}. \label{eq: theta}
+	\end{align}
+\end{subequations}
+
+We introduce the set of admissible controls
+\begin{align*}
+	\mathcal{Q}_{\mathrm{ad}} =
+	\{q \in H^{1}([0,\zeta]): q(0)=q_0 \text{ and } m \le q(z) \le M \text{ for all } z \} 
+\end{align*}
+with $q_0$ given, and say that $q$ is an admissible control if $q\in\mathcal{Q}_{\mathrm{ad}}$.
+Given $q$ an admissible control and $u_0$ 
+initial data we will call $u[q,u_0]$ the solution of system \eqref{eq: lineal q variable}
+associated to the control $q$ with initial data $u(0)=u_0$. Also, we will write $u[q]$ when no confusion can arise. 
+
+In this article, we will consider the variational problem
+\begin{align} 
+	\label{probl_var}
+	0\le \mathcal{J}^{\star} = \inf_{q\in\mathcal{Q}_{\text{ad}}} \mathcal{J}(q) \end{align}
+where
+\begin{align*}
+	\mathcal{J}(q) = \|u[q,u_0](\zeta)- u_1 \|^2_{L^2(\mathbb{R}^2)} + \kappa \|\dot{q}\|^2_{L^{2}([0,\zeta])}
+\end{align*}
+and  $u_1$ is a given desired target.
+
+
+As a direct consequence of the previous results we obtain the first order necessary conditions given in the following Theorem.
+\begin{theorem} \label{th: cond_1er_orden}
+	Let $q^{\star}\in {\cal Q}_{ad}$ be an optimal solution of problem \eqref{probl_var} and $u^{\star}=u[q^{\star}], \theta^{\star}=\theta[q^{\star}]$ its associated state, solution of equation \eqref{eq: lineal q variable}. Then, there exists $p \in C([0,\zeta],H^{1}(\mathbb{R}^2))\cap C^1([0,\zeta],H^{-1}(\mathbb{R}^2)), \, y\in C([0,\zeta],H^2(\mathbb{R}^2))$ satisfying
+	
+\begin{itemize}
+	\item[]State equation
+	\begin{subequations} \label{eq: cond_1er_orden_directo}
+		\begin{align}
+			\label{eq: u*}
+			&i \partial_{z} u^{\star}=-\frac{1}{2}\nabla^{2} u^{\star}-2u^{\star} \theta^{\star},\\
+			\label{eq: theta*}
+			&\nu\nabla^{2}\theta^{\star}-q^{\star} \theta^{\star}=-|u^{\star}|^{2} \\
+			\label{eq: u*inicial}
+			&u^{\star}(0)=u_0
+				\end{align}
+		\end{subequations}
+		\item[]Costate equation
+				\begin{subequations} \label{eq: cond_1er_orden_adjunto}
+			\begin{align}
+				\label{eq: p}
+			&i \partial_{z} p=- \frac12 \nabla^{2} p(z)+2i p \theta^{\star} +2i u^{\star}y \\
+			\label{eq: y}
+			& \nu\nabla^{2}\ y -q^{\star} y=2\mathrm{Re}({\bar{u}^{\star}p}) \\ 
+			\label{eq: pfinal}
+			&p(\zeta)=u^{\star}(\zeta)-u_1 
+			\end{align}
+		\end{subequations}
+			\item[]Optimality condition
+	\begin{align}
+			\label{eq: q*_optimo}
+			&\left(\frac{1}{\kappa} \langle y, \theta^{\star} \rangle_{L^2}+\frac{d}{dz}{\dot{q^{\star}}} \right) (q-q^{\star}) \le 0 \text{ for all } q\in{\cal Q}_{ad}
+		\end{align}
+	\end{itemize}
+
+	where the last inequality is in the distributional sense.
+\end{theorem}
+
+We note that condition \eqref{eq: q*_optimo} does not characterize univocally the optimal control $q^*$. In order to do that, in the next section we will reduce the set of admissible controls.
+
+
+\section{Characterization of the optimality condition}
+
+In this section we will characterize condition \eqref{eq: q*_optimo} in the subset of admissible controls 
+\begin{align} \label{def: control set}
+	\mathcal{Q}_{ad} = \left\{q \in H^{1}([0,\zeta]): 0 < m \le q(z) \le M, q(0) = q_{0}, q(\zeta) = q_{\zeta} \right\},
+\end{align}
+that we keep calling $\mathcal{Q}_{ad}$.
+We will show that given $g(t)=\frac{1}{\kappa}\langle y, \theta^{\star} \rangle_{L^2} $, the solution $q^*\in \mathcal{Q}_{ad}$ for equation  \eqref{eq: q*_optimo} exists and is the unique solution of the variational problem
+\begin{align}
+	\label{eq: variacional}
+	\inf_{q \in \mathcal{Q}_{ad}} \mathcal{V}(q) = \int_{0}^{\zeta} \left(\frac{1}{2} \dot{q}^{2}(z) - g(z) q(z)\right) \, dz.
+\end{align}
+\begin{proposition}
+	El funcional $\mathcal{V}$ está acotado inferiormente y existe una única $q^{*} \in \mathcal{Q}_{ad}$ tal que
+	$\mathcal{V}(q^{*}) = \inf_{q \in \mathcal{Q}_{ad}} \mathcal{V}(q)$.
+\end{proposition}
+\begin{dem}
+	Si $q \in \mathcal{Q}_{ad}$, entonces $\|q\|_{L^{\infty}([0,\zeta])} \le M$,
+	por lo tanto
+	\begin{align*}
+		\mathcal{V}(q) & \ge \frac{1}{2} \|\dot{q}\|_{L^{2}([0,\zeta])}^{2} - M \|g\|_{L^{1}([0,\zeta])} \ge - M \|g\|_{L^{1}([0,\zeta])}.
+	\end{align*}
+	Sea $q_{n} \in \mathcal{Q}_{ad}$ una sucesión minimizante, por la desigualdad anterior $\|\dot{q}_{n}\|_{L^{2}([0,\zeta])}$ está acotada.
+	Por lo tanto, existe una subsucesión $q_{n_{j}} \in \mathcal{Q}_{ad}$ y $q^{*} \in H^{1}([0,\zeta])$ tal que
+	$q_{n_{j}}\rightharpoonup q^{*}$ en $H^{1}([0,\zeta])$.
+	Como $H^{1}([0,\zeta]) \hookrightarrow C([0,\zeta])$ en forma compacta, podemos asumir que $q_{n_{j}} \rightrightarrows q^{*}$.
+	Por el lema de Fatou y la convergencia uniforme
+	\begin{align*}
+		\int_{0}^{\zeta} \frac{1}{2} (\dot{q}^{*})^{2}(z) \, dz & \le \liminf_{n\to\infty} \int_{0}^{\zeta} \frac{1}{2} \dot{q}_{n}^{2}(z) \, dz, \\
+		\int_{0}^{\zeta} g(z) q^{*}(z) \, dz & = \lim_{n\to\infty} \int_{0}^{\zeta} g(z) q_{n}(z) \, dz,
+	\end{align*}
+	entonces $\mathcal{V}(q^{*}) \le \lim_{n\to\infty} \mathcal{V}(q_{n})$.
+	Además, por la convergencia uniforme tenemos $q^{*}(0) = \lim\limits_{n \to \infty} q_{n}(0) = q_{0}$,
+	$q^{*}(\zeta) = \lim\limits_{n \to \infty} q_{n}(\zeta) = q_{\zeta}$ y $m \le q^{*}(z) \le M$.
+	Por lo tanto, $q^{*} \in \mathcal{Q}_{ad}$ y alcanza el ínfimo del funcional.
+	
+	Supongamos que $q_{0}, q_{1} \in \mathcal{Q}_{ad}$ son dos funciones donde se alcanza el ínfimo del funcional,
+	como el conjunto $\mathcal{Q}_{ad}$ es convexo, se verifica $q_{t} = (1 - t) q_{0} + t q_{1} \in \mathcal{Q}_{ad}$ para $t \in (0,1)$ y
+	por lo tanto
+	\begin{align*}
+		0 \ge \inf_{q \in \mathcal{Q}_{ad}} \mathcal{V}(q) - \mathcal{V}(q_{t})
+		& = (1 - t) \mathcal{V}(q_{0}) + t \mathcal{V}(q_{1}) - \mathcal{V}(q_{t})  \\
+		& = \frac{1}{2} t (1 - t) \int_{0}^{\zeta} \left(\dot{q}_{0} - \dot{q}_{1}\right)^{2} \, dz \ge 0,
+	\end{align*}
+	de donde se deduce $\dot{q}_{0} = \dot{q}_{1}$, esto implica $q_{0} = q_{1}$.
+\end{dem}
+\begin{proposition}
+	Sea $q^{*} \in \mathcal{Q}_{ad}$, son equivalentes las siguientes afirmaciones
+	\begin{enumerate}[{\rm i.}]
+		\item \label{it: minimo} $q^{*}$ es el mínimo de $\mathcal{V}$.
+		\item \label{it: KT} Sea $\eta \in H_0^{1}([0,\zeta])$, de manera que $q^{*} + \eta \in \mathcal{Q}_{ad}$, entonces
+		\begin{align}
+			\label{eq: Tq le 0}
+			\int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \, \dot{\eta}(z) + g(z) \, \eta(z)\right) \, dz \le 0.
+		\end{align}
+	\end{enumerate}
+\end{proposition}
+\begin{dem} \phantom{cualquier cosa} \\
+	\noindent
+	\eqref{it: minimo}$\Rightarrow$\eqref{it: KT}
+	
+	\noindent
+	Como $\mathcal{Q}_{ad}$ es convexo, y dado que $q^{*}, q^{*}+\eta \in \mathcal{Q}_{ad}$ tenemos $q^{*} + t \eta = (1 - t) q^{*} + t (q^{*} + \eta) \in \mathcal{Q}_{ad}$
+	para $t \in (0,1)$. Dado que $q^{*}$ alcanza el mínimo, entonces
+	\begin{align*}
+		0 \ge \mathcal{V}(q^{*}) - \mathcal{V}(q^{*} + t \eta)
+		= t \int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \dot{\eta}(z) + g(z) \eta(z)\right) dz
+		- \frac{1}{2} t^{2} \int_{0}^{\zeta} \dot{\eta}^{2}(z) \, dz.
+	\end{align*}
+	Como la desigualdad anterior vale para $t \in (0, 1)$, entonces se verifica \eqref{eq: Tq le 0}.
+	
+	\noindent
+	\eqref{it: KT}$\Rightarrow$\eqref{it: minimo}
+	
+	Si $q \in \mathcal{Q}_{ad}$, entonces $\eta = q - q^{*}$, verifica las hipótesis de \eqref{it: KT}, por lo tanto vale \eqref{eq: Tq le 0}.
+	Por otro lado,
+	\begin{align*}
+		\mathcal{V}(q) = \mathcal{V}(q^{*}) + \frac{1}{2} \int_{0}^{\zeta} \dot{\eta}^{2}(z) dz
+		+ \int_{0}^{\zeta} \left(\dot{q}^{*}(z) \dot{\eta}(z) - g(z) \eta(z)\right) dz \ge \mathcal{V}(q^{*}) .
+	\end{align*}
+	lo que prueba \eqref{it: minimo}.
+\end{dem}
+\begin{corollary} \label{co: q*_optimo_variacional}
+	Given $g\in C([0,\zeta])$, there exists a unique $q^{*} \in \mathcal{Q}_{ad}$ satisfying \eqref{eq: Tq le 0} and therefore the variational inequality \eqref{eq: q*_optimo}.
+\end{corollary}
+
+In the next section we analyse the regularity of the solution $q^*$ satisfying inequality \eqref{eq: Tq le 0}.
+
+\subsection{Regularidad}
+
+Como $\mathcal{Q}_{ad} \subset C([0,\zeta]) $, entonces si $q \in \mathcal{Q}_{ad}$,
+el conjunto
+\begin{align*}
+	\mathcal{A}(q) = \left\{z \in [0,\zeta]: m < q(z) < M \right\}
+\end{align*}
+es un abierto del intervalo $[0,\zeta]$ y por lo tanto
+$\mathcal{A}(q) = [0,\zeta] \cap\cup_{i \in I} (a_{i}, b_{i})$, donde $I$ es un conjunto contable
+y $(a_{i}, b_{i})\cap(a_{i'}, b_{i'}) = \varnothing$ si $i,i' \in I$, $i \ne i'$. Además $q(a_{i}) = m, M$ (si $a_{i} > 0$) y $q(b_{i}) = m, M$
+(si $b_{i} < \zeta$).
+\begin{theorem}
+	\label{th: C1+C2}
+	Sea $g \in C([0,\zeta])$, si $q^{*} \in \mathcal{Q}_{ad}$ es la solución de \eqref{eq: Tq le 0},
+	% \begin{align}
+		% \label{eq: Tq le 0}
+		% T(\eta)= \int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \, \dot{\eta}(z) + g(z) \, \eta(z)\right) \, dz \le 0,
+		% \end{align}
+	% para todo $\eta \in H^{1}([0,\zeta])$ tal que $q^{*} + \eta \in \mathcal{Q}_{ad}$,
+	entonces
+	\begin{enumerate}[{\rm (i)}]
+		\item $q^{*} \in C^{2}(\mathcal{A}(q^{*}))$ y verifica $\ddot{q}^{*}(z) + g(z) = 0$ para $z \in
+		\mathcal{A}(q^{*})$.
+		\item $\dot{q}^{*}$ es uniformemente continua en $\mathcal{A}(q^{*})$ y
+		$\dot{q}^{*}(a_{i}^{+}) = 0$ y $\dot{q}^{*}(b_{i}^{-}) = 0$.
+		\item $q^{*} \in C^{1}([0,\zeta])$ y $\dot{q}^{*}(z) = 0$
+		para todo $z \in [0,\zeta] \setminus \mathcal{A}(q^{*})$.
+		\item En cada intervalo $(a_{i}, b_{i})$, la función $g$ cambia de signo. \textcolor{red}{ver si vale la pena dejarlo}
+	\end{enumerate}
+\end{theorem}
+\begin{lemma}
+	\label{le: ddq}
+	En las hipótesis del Teorema \ref{th: C1+C2}, $q^{*} \in C^{2}(\mathcal{A}(q^{*}))$ y
+	$\ddot{q}^{*}(z) + g(z) = 0$ para $z \in \mathcal{A}(q^{*})$.
+\end{lemma}
+\begin{dem}
+	Dado un punto $z_{0} \in \mathcal{A}(q^{*})$, entonces existen $\varepsilon, r > 0$
+	tales que $m + \varepsilon < q^{*}(z) < M - \varepsilon$, para $z \in (z_{0} - r, z_{0} + r)$.
+	Para $\eta \in C_{c}^{\infty}(z_{0} - r, z_{0} + r)$ y $\epsilon > 0$ suficientemente pequeño,
+	$q^{*} \pm \epsilon \, \eta \in \mathcal{Q}_{ad}$. Por lo tanto, se verifica
+	la desigualdad \eqref{eq: Tq le 0} para $\pm \eta$, de donde se deduce
+	\begin{align*}
+		\int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \, \dot{\eta}(z) + g(z) \, \eta(z)\right) \, dz = 0.
+	\end{align*}
+	Siendo $\eta$ arbitrario, obtenemos el resultado.
+\end{dem}
+\begin{lemma}
+	\label{le: eta}
+	Dado $0\le a_{-} < b_{-} < a_{+} < b_{+} \le \zeta$ existe $\eta \in C_{c}^{\infty}(0, \zeta)$
+	que verifica
+	\begin{enumerate}[{\rm (i)}]
+		\item $0 \le \eta \le 1$. \label{it: eta 1}
+		\item $\mathrm{sop}(\eta) \subset (a_{-}, b_{+})$.  \label{it: eta 2}
+		\item $\mathrm{sop}(\dot{\eta}) \subset (a_{-}, b_{-}) \cup (a_{+}, b_{+})$ y vale
+		\begin{align*}
+			\int_{a_{-}}^{b_{-}} \dot{\eta}(z) \, dz = -\int_{a_{+}}^{b_{+}} \dot{\eta}(z) \, dz = 1.
+		\end{align*}
+		\label{it: eta1 1}
+		\item $\dot{\eta}(z) \ge 0 $ para $z \in (a_{-}, b_{-})$,
+		$\dot{\eta}(z) \le 0 $ para $z \in (a_{+}, b_{+})$. \label{it: eta1 2}
+	\end{enumerate}
+\end{lemma}
+\begin{dem}
+	Sea $\varphi \in C_{c}^{\infty}(0,1)$ tal que $\varphi \ge 0$ con integral $1$, definimos
+	\begin{align*}
+		\eta_{1}(z) = \left\{
+		\begin{array}{cl}
+			\phantom{-}\lambda_{-} \, \varphi\left(\lambda_{-} \, (z - a_{-})\right) &
+			\text{si } z \in (a_{-}, b_{-}) \\[8pt]
+			-\lambda_{+} \, \varphi\left(\lambda_{+} \, (z - a_{+})\right) &
+			\text{si } z \in (a_{+}, b_{+}) \\[8pt]
+			0 & \text{en otro caso}
+		\end{array}
+		\right.
+	\end{align*}
+	donde $\lambda_{\pm} = (b_{\pm} - a_{\pm})^{-1}$. Tomando
+	\begin{align*}
+		\eta(z) = \int_{0}^{z} \eta_{1}(z') \, dz',
+	\end{align*}
+	tenemos $\eta \in C^{\infty}(0,\zeta)$ y $\dot{\eta} = \eta_{1}$
+	verifica las condiciones (\ref{it: eta1 1}) y (\ref{it: eta1 2}).
+	Como $\eta_{1}(z) \ge 0$ para $z \in (0, a_{+})$, $\eta $ es creciente y $\eta(z) \ge 0$.
+	Vale que $\eta$ es decreciente en $(a_{+}, b_{+})$ dado que $\dot{\eta} \le 0$.
+	Para $z \ge b_{+}$, se verifica
+	\begin{align*}
+		\eta(z) & = \int_{a_{-}}^{b_{-}} \lambda_{-} \, \varphi\left(\lambda_{-} \, (z' - a_{-})\right) dz'
+		-\int_{a_{+}}^{b_{+}} \lambda_{+} \, \varphi\left(\lambda_{+} \, (z' - a_{+})\right) dz' \\
+		& = \int_{0}^{1} \varphi(t) \, dt - \int_{0}^{1} \varphi(t) \, dt = 0.
+	\end{align*}
+	lo que prueba $\eta \in C_{c}^{\infty}(0,\zeta)$ satisface (\ref{it: eta 1}) y(\ref{it: eta 2}).
+\end{dem}
+\begin{lemma}
+	\label{le: dotq = 0}
+	En las hipótesis del Teorema \ref{th: C1+C2}, $\dot{q}^{*}$ es uniformemente continua en
+	$\mathcal{A}(q^{*})$ y $\dot{q}^{*}(a_{i}^{+}) = 0$ y $\dot{q}^{*}(b_{i}^{-}) = 0$.
+\end{lemma}
+\begin{dem}
+	Por el Lema \ref{le: ddq}, $\ddot{q}^{*}(z) = -g(z)$ para todo $z \in \mathcal{A}(q^{*})$ y dado que $g \in C([0,\zeta])$,
+	$\dot{q}^{*}$ es uniformemente continua en el conjunto $\mathcal{A}(q^{*})$.
+	Por lo tanto, existen los límites $\dot{q}^{*}(a_{i}^{+})$ y $\dot{q}^{*}(b_{i}^{-})$.
+	
+	Consideramos el caso $q^{*}(b_{i}) = M$, como $q^{*}(z) < M$ para $z \in (a_{i},b_{i})$,
+	vale $\dot{q}^{*}(b_{i}^{-}) \ge 0$. Vamos a suponer que $\dot{q}^{*}(b_{i}^{-}) > 0$
+	y llegar a una contradicción.
+	Tomamos
+	\begin{align*}
+		0 < \delta <
+		\min\left\{b_{i} - a_{i},\frac{\dot{q}^{*}(b_{i}^{-})}{4 \|g\|_{C([0,\zeta])}}\right\},
+	\end{align*}
+	por la la continuidad de $\dot{q}^{*}$, existe un intervalo
+	$(a_{-}, b_{-}) \subset (b_{i} - \delta, b_{i})$ tal que
+	$\dot{q}^{*}(z) > \frac{1}{2}\dot{q}^{*}(b_{i}^{-})$ para $z \in (a_{-}, b_{-})$.
+	Si $q^{*}(z) = M$ para todo $b_{i} < z < b_{i} + \delta$, entonces
+	$\dot{q}^{*}(z) = 0$.
+	En caso contrario, $(b_{i}, b_{i} +\delta) \cap\mathcal{A}(q^{*}) \ne \varnothing$.
+	En ambos casos, existe un intervalo $(a_{+}, b_{+}) \subset (b_{i}, b_{i} +\delta)$
+	satisfaciendo $\dot{q}^{*}(z) \le 0$ para todo $z \in (a_{+}, b_{+})$.
+	Tomemos $\eta$ como en el Lema \ref{le: eta}. Para $\epsilon > 0$ suficientemente pequeño
+	$q = q^{*}- \epsilon \, \eta \in \mathcal{Q}_{ad}$, por lo tanto $T(-\varepsilon \eta)\le 0$ y en consecuencia
+	\begin{align}
+		\label{eq: intq_g}
+		\begin{split}
+			0 & \le \int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \, \dot{\eta}(z) + g(z) \, \eta(z)\right) \, dz \\
+			& = -\int_{a_{-}}^{b_{-}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz
+			- \int_{a_{+}}^{b_{+}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz
+			+ \int_{a_{-}}^{b_{+}} g(z) \, \eta(z) \, dz
+		\end{split}
+	\end{align}
+	Dado que $\dot{q}^{*}(z) > \frac{1}{2}\dot{q}^{*}(b_{i}) > 0$ y $\dot{\eta}(z) \ge 0$
+	en el intervalo $(a_{-}, b_{-})$, tenemos
+	\begin{align*}
+		-\int_{a_{-}}^{b_{-}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz
+		\le -\frac{1}{2}\dot{q}^{*}(b_{i}) \int_{a_{-}}^{b_{-}} \dot{\eta}(z) \, dz
+		= -\frac{1}{2}\dot{q}^{*}(b_{i}).
+	\end{align*}
+	En forma similar, $\dot{q}^{*}(z) \le 0$ y $\dot{\eta}(z) \le 0$ en el intervalo $(a_{+}, b_{+})$
+	de donde resulta
+	\begin{align*}
+		-\int_{a_{+}}^{b_{+}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz \le 0.
+	\end{align*}
+	Siendo que $\|\eta\|_{C([0,\zeta])} \le 1$ y $b_{+} - a_{-} < 2 \delta$,
+	\begin{align*}
+		\int_{a_{-}}^{b_{+}} g(z) \, \eta(z) \, dz
+		\le 2 \, \delta \, \|g\|_{C([0,\zeta])} < \frac{1}{2} \, q^{*}(b_{i})
+	\end{align*}
+	lo que contradice la desigualdad \eqref{eq: intq_g}.
+	Los casos $q^{*}(b_{i}) = m$, $q^{*}(a_{i}) = m, M$ se prueban de manera similar.
+\end{dem}
+\begin{lemma}
+	En las hipótesis del Teorema \ref{th: C1+C2}, $q^{*} \in C^{1}([0,\zeta])$ y si $z \in [0,\zeta]\setminus\mathcal{A}(q^{*})$
+	entonces $\dot{q}^{*}(z) = 0$.
+\end{lemma}
+\begin{dem}
+	Sea $z_0 \in [0,\zeta]\setminus\mathcal{A}(q^{*})$. Supongamos $q^{*}(z_{0}) = M$, vamos a probar que $\dot{q}^{*}(z_{0}^{+}) = 0$.
+	Por la continuidad de $q^{*}$, existe $r > 0$ tal que si $z_{0} < z < z_{0} + r$, se verifica
+	$q^{*}(z) > m$. Entonces, para todo $z\in [z_0,z_0+r]- \mathcal{A}(q^{*})$ vale $q^{*}(z) = M$ y
+	\begin{align*}
+		\frac{q^{*}(z) - q^{*}(z_{0})}{z - z_{0}} = 0.
+	\end{align*}
+	Sea  $z \in [z_0,z_0+r] \cap \mathcal{A}(q^{*})$, entonces existe un intervalo $(a_{i},b_{i})$
+	tal que $z \in (a_{i},b_{i})$ con $z_{0} \le a_{i} < z$.
+	De la fórmula integral de Taylor para $q^{*}$ en el punto $a_{i}$ y el Lema
+	\ref{le: dotq = 0} tenemos
+	\begin{align*}
+		q^{*}(z) & = q^{*}(a_{i}) + \dot{q}^{*}(a_{i}) (z - a_{i})
+		+ \int_{a_{i}}^{z} (z' - a_{i}) \, \ddot{q}^{*}(z') \, dz' \\
+		& = M - \int_{a_{i}}^{z} (z' - a_{i}) \, g(z') \, dz'
+		\ge M - \frac{1}{2} \, \|g\|_{C([0,\zeta])} \, (z' - a_{i})^{2} \\
+		& \ge M - \frac{1}{2} \, \|g\|_{C([0,\zeta])} \, (z - z_{0})^{2},
+	\end{align*}
+	de donde obtenemos las desigualdades
+	\begin{align*}
+		0 \ge \frac{q^{*}(z) - q^{*}(z_{0})}{z - z_{0}}
+		\ge - \frac{1}{2} \, \|g\|_{C([0,\zeta])} \, (z - z_{0}).
+	\end{align*}
+	Se deduce entonce $\dot{q}^{*}(z_{0}^{+}) = 0$. Análogamente, se prueba que $\dot{q}^{*}(z_{0}^{-}) = 0$.  Los otros casos se obtienen de forma similar.
+	
+	La continuidad de $\dot{q}^{*}$ en $\mathcal{A}(q^{*})$ está probada en el Lema \ref{le: ddq},
+	falta ver que es continua en $z_{0} \in [0,\zeta]\setminus\mathcal{A}(q^{*})$, mostraremos que
+	$\dot{q}^{*}(z) \to 0$ cuando $z \to z_{0}^{+}$.
+	Asumimos $q^{*}(z_{0}) = M$, por continuidad $q^{*}(z) > m$ si $z \in (z_{0}, z_{0} + r)$,
+	por lo tanto si $z \in (z_{0}, z_{0} + r)\setminus\mathcal{A}(q^{*})$, $q^{*}(z) = M$.
+	Por otro lado, si $z \in (z_{0}, z_{0} + r)\cap\mathcal{A}(q^{*})$,
+	$z \in (a_{i},b_{i})$ con $a_{i} > z_{0}$, entonces
+	\begin{align*}
+		|\dot{q}^{*}(z)| = |\dot{q}^{*}(z) - \dot{q}^{*}(a_{i}^{+})|
+		\le \int_{a_{i}}^{z} |\ddot{q}(z')| \, dz' \le \|g\|_{C([0,\zeta])} |z - z_{0}|.
+	\end{align*}
+	Los otros casos se prueban de forma similar.
+\end{dem}
+
+
+
+\section{Numerical solutions}
+
+In what follows we ...
+\textcolor{red}{describir lo que vamos hacer}
+
+Para resolver numericamente este problema se usara un metodo indirecto del tipo Forward Backward Sweep Method basado en las ecuaciones \eqref{eq: cond_1er_orden_directo}-\eqref{eq: q*_optimo}. Es decir, comenzando con un control admisible semilla, buscaremos un nuevo control iterativamente resolviendo cada una de las cuatro flechas del diagrama \ref{fig: 4flechas}.
+In what follows we will describe the numerical method to solve each step of the iterative process.
+\bigskip
+
+\begin{figure}[h!]
+\begin{tikzpicture}%[>=Stealth]
+	
+	% Definir nodos q y u,theta 
+	\node (q) at (-0.5,0) [draw, circle] {\textcolor{blue}{$q$}};
+	\node (u) at (3.5,2) [draw, circle] {\textcolor{violet}{$u,\theta$}};
+	% Flecha y ecuaciones
+	\draw[-latex] (q) -- node[below]{1} (u);
+	\node at (0,2) [above]{\small $ i u_{z}+\frac{1}{2}\nabla^{2} u=-2u \theta$};
+	\node at (0,1.5) [above]{$\nu\nabla^{2}\theta-\textcolor{blue}{q}\theta=-|u|^{2}$};
+	\node at (0,1) [above]{\hspace{0.5cm}$u(0)=u_0$};
+	
+	% Nodo p,y
+	\node (p) at (7.5,0) [draw, circle] {$\textcolor{cyan}{p,y}$};
+	% Flecha y ecuaciones
+	\draw[-latex] (u) -- node[below]{2} (p);
+	\node at (7,2) [above]{$i p_z+ \frac12 \nabla^{2} p(z)=2i p \textcolor{violet}{\theta} +2i \textcolor{violet}{u}y$};
+	\node at (7,1.5)  [above]{$ \nu\nabla^{2}\ y -q y=2\mathrm{Re}({\bar{\textcolor{violet}{u}}p})$};
+	\node at (7,1)  [above]{\hspace{1.4cm}$ p(\zeta)=\textcolor{violet}{u}(\zeta)-u_1$};
+	
+	%Nodo g
+	\node (g) at (3.5,-2) [draw, circle] {$g$};
+	% Flechas y ecuaciones
+	%\draw[-latex] (u) -- (g);
+	\draw[-latex] (p) -- node[above]{3} (g);
+	\node at (7,-2) {$g= \frac{1}{\kappa}\langle \textcolor{cyan}{y}, \textcolor{violet}{\theta} \rangle_{L^2(\mathbb{R}^2)}$};
+	
+	% Ultima flecha
+	\draw[-latex] (g) -- node[above]{4} (q) ;
+	\node at (1,-2) {$\inf_{q \in \mathcal{Q}_{ad}} \mathcal{V}(q) $};
+	
+\end{tikzpicture}
+\caption{Diagrama iterativo \label{fig: 4flechas}}
+\end{figure}
+
+
+\subsection{Spectral Runge-Kutta for the nonhomogeneous problem}
+
+A continuación daremos un método numérico para resolver en forma general las ecuaciones \eqref{eq: u*} y \eqref{eq: p}. Consideramos la ecuación
+\[
+ i \, v_{z} + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} v = f
+\]
+donde $v(\boldsymbol{x}, z) \in \mathbb{C}$ y $f(\boldsymbol{x}, z) \in \mathbb{C}$,
+con $\boldsymbol{x} \in \mathbb{R}^{2}$ y $z \in [0,\zeta]$.
+
+En términos espectrales obtenemos
+\begin{align}
+\label{eq: v espectral}
+ i \, \hat{v}_{z}(\xi, z) - \frac{1}{2} \, \sigma(\xi) \, \hat{v}(\xi, z) = \hat{f}(\xi, z),
+\end{align}
+donde $\sigma(\xi)=4\pi^2|\xi|^2$ es el multiplicador asociado al operador $-\nabla_{\boldsymbol{x}}^{2}$.%, es decir
+%\[
+% \widehat{\left(\nabla_{\boldsymbol{x}}^{2} v\right)}(\xi, z) = - \frac{1}{2} \, \sigma(\xi) \, \hat{v}(\xi, z),
+%\]
+
+Si definimos $w(\xi, z) \in \mathbb{C}$ como
+\begin{align} \label{eq: def_w}
+ w(\xi, z) = e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{v}(\xi, z)
+\end{align}
+multiplicando la ecuación \eqref{eq: v espectral} por $i \, e^{\tfrac{i}{2} z \sigma(\xi)}$
+\begin{align}
+\label{eq: RK}
+\begin{split}
+ i \, \frac{\partial}{\partial z}\left(w(\xi, z)\right)
+ & = i \, e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{v}_{z}(\xi, z)
+ - \tfrac{1}{2} \, \sigma(\xi) \, e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{v}(\xi, z) \\
+ & = e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{f}(\xi, z).
+\end{split}
+\end{align}
+%Resolviendo la ecuación
+%\begin{align}
+%\label{eq: evol w}
+% w(\xi, z) = w(\xi, z_{0}) - i \, \int_{z_{0}}^{z} e^{\tfrac{i}{2} z' \sigma(\xi)} \, \hat{f}(\xi, z') \, dz',
+%\end{align}
+%de donde obtenemos la ecuación de Duhamel (espectral): \textcolor{red}{ver si dejamos el duhamel}
+%\begin{align*}
+% \hat{v}(\xi, z) = e^{-\tfrac{i}{2} (z - z_{0}) \, \sigma(\xi)} \, \hat{v}(\xi, z_{0})
+% - i \, \int_{z_{0}}^{z} e^{-\tfrac{i}{2} (z - z') \sigma(\xi)} \, \hat{f}(\xi, z') \, dz'.
+%\end{align*}
+%Si $f(\boldsymbol{x}, z) = G(v(\boldsymbol{x}, z), z)$, dado que
+%\begin{align*}
+% \hat{v}(\xi, z) = e^{-\tfrac{i}{2} z \sigma(\xi)} \, w(\xi, z),
+%\end{align*}
+%podemos escribir
+%\begin{align*}
+% \hat{f}(\xi, z) = S(w(\xi, z), z)
+%\end{align*}
+In what follows we will derive a numerical method to solve in the elliptic equations \eqref{eq: theta*} and \eqref{eq: y}. We consider the general equation:
+
+\begin{align*}
+	\nu \, \nabla_{\boldsymbol{x}}^{2}\psi - q(z) \, \psi & = g,
+\end{align*}
+where  $\psi(\boldsymbol{x}, z) \in \mathbb{R}$ and $g(\boldsymbol{x}, z) \in \mathbb{R}$,
+with $\boldsymbol{x} \in \mathbb{R}^{2}$ y $z \in [0,\zeta]$.
+Applying Fourier's transform
+\begin{align*}
+-\nu \, \sigma(\xi) \, \hat{\psi}(\xi, z) - q(z) \, \hat{\psi}(\xi, z) & = \hat{g}(\xi, z)
+\end{align*}
+from where we obtain
+\begin{align} \label{eq: psi_trans}
+	\hat{\psi}(\xi, z)= - \frac{\hat{g}(\xi, z)}{\nu \sigma(\xi) +q(z)}.
+\end{align}
+
+\subsection{Coupled systems}
+
+Queremos ahora resolver numéricamente sistemas de ecuaciones acopladas Schrödinger-Poisson del tipo \eqref{eq: cond_1er_orden_directo} y \eqref{eq: cond_1er_orden_adjunto}. Consideramos la forma general
+\begin{align} \label{eq: acoplado_general}
+ i \, v_{z} + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} v & = \Gamma(z,v,\psi), \\
+ \nu \, \nabla_{\boldsymbol{x}}^{2}\psi - q \, \psi & = \Omega(z,v),
+\end{align}
+donde $\nu > 0$, $q\in \mathcal{Q}_{ad}$, $v(\boldsymbol{x}, z) \in \mathbb{C}$ y $\psi(\boldsymbol{x}, z) \in \mathbb{R}$,
+con $\boldsymbol{x} \in \mathbb{R}^{2}$ y $z \in [0,\zeta]$.
+
+Using \eqref{eq: def_w} and \eqref{eq: psi_trans} for $g(\boldsymbol{x},z)=\Omega(z,v(\boldsymbol{x},z))$ we obtain
+
+\begin{align} \label{eq: psi_hat}
+		\hat{\psi}(\xi,z) & = - \frac{\tilde{\Omega}(z,w(\xi,z))}{\nu \sigma(\xi) +q(z)}
+\end{align}
+where 
+\begin{align*}
+	\tilde{\Omega}(z,w) & = \mathcal{F}\left(\Omega\left(z, \mathcal{F}^{-1}\left(we^{-\tfrac{i}{2} z \sigma(\xi)}\right)\right)\right).
+\end{align*}
+
+Moreover, applying the inverse of Fourier transform to equations \eqref{eq: def_w} and \eqref{eq: psi_hat}, we can define
+\begin{align*}
+	R(\xi,z,w)=  e^{\frac{i}{2} \, z \, \sigma(\xi)} \, \mathcal{F} \left(\Gamma(z,v,\psi) \right)
+%	R(\xi,z,w)=  e^{\frac{i}{2} \, z \, \sigma(\xi)} \, \tilde{ \Gamma}\left(z,we^{-\frac{i}{2} \, z \, \sigma},- \frac{\tilde{\Omega}(z,w(\xi,z))}{\nu \sigma(\xi) +q(z)}\right) 
+\end{align*}
+obtaing from \eqref{eq: RK} 
+\begin{align} \label{eq: ode_w}
+	iw_{z} & = R(\xi,z, w).
+\end{align}
+
+Thus, setting $\Gamma(z,v,\psi)=-2v\psi$ and $\Omega(z,v)=-|v|^2$, solving \eqref{eq: ode_w} with $w(0)=\hat{u}_0$, and using \eqref{eq: psi_hat}, we can solve the forward state system \eqref{eq: cond_1er_orden_directo}, as indicated by arrow (1) in Figure \ref{fig: 4flechas}.
+%where
+%\begin{align*}
+%	R(\xi,z,w)=  e^{\frac{i}{2} \, z \, \sigma(\xi)} \, \tilde{ \Gamma}\left(z,we^{-\frac{i}{2} \, z \, \sigma},- \frac{\tilde{\Omega}(z,w(\xi,z))}{\nu \sigma(\xi) +q(z)}\right) 
+%\end{align*}
+%and
+%\begin{align*} 
+%	\tilde{\Gamma}(z,V,{\Psi})
+%	&= \mathcal{F}\left(\Gamma\left(z, \mathcal{F}^{-1}V, \mathcal{F}^{-1}\Psi\right)\right). 
+%\end{align*}
+
+%Si consideramos la transformada de la soluci\'on
+%$\hat{v} = \mathcal{F}(v)$ y $\hat{\psi} = \mathcal{F}(\psi)$, tenemos
+%\begin{align*}
+% i \, \hat{v}_{z}(\xi, z) - \frac{1}{2} \, \sigma(\xi) \, \hat{v}(\xi, z) &
+% = \mathcal{F} (\Gamma(z,v,\psi)) = \tilde{\Gamma}(z,\hat{v}(\xi, z), \hat{\psi}(\xi, z)), \\
+% -\nu \, \sigma(\xi) \, \hat{\psi}(\xi, z) - q(z) \, \hat{\psi}(\xi, z) & = \mathcal{F}(\Omega(z,v))= \tilde{\Omega}(z,\hat{v}(\xi, z)),
+%\end{align*}
+%donde 
+%\begin{align*} 
+%\tilde{\Gamma}(z,\hat{v},\hat{\psi})
+%&= \mathcal{F}\big(\Gamma\big(z, \mathcal{F}^{-1}\hat{v}, \mathcal{F}^{-1}\hat{\psi}\big)\big), \\
+%\tilde{\Omega}(z,\hat{v}) & = \mathcal{F}\big(\Omega\big(z, \mathcal{F}^{-1}\hat{v}\big)\big),
+%\end{align*}
+%y
+%$\sigma(\xi) =c |\xi|^{2}$.
+%De la ecuación de $\hat{\psi}$ obtenemos
+%\begin{align*}
+%	\hat{\psi}= - \frac{\widehat{\Omega(z,v) }}{\nu \sigma +q(z)}=- \frac{\tilde{\Omega}(z,\hat{v})}{\nu \sigma +q(z)}.
+%\end{align*}
+%Podemos reducir el sistema a la ecuaci\'on
+%\begin{align*}
+% i \, \hat{v}_{z}(\xi, z) - \frac{1}{2} \, \sigma(\xi) \, \hat{v}(\xi, z) & = S(z, \hat{v}).
+%\end{align*}
+%donde $S(z, \hat{v}) =
+%\tilde{\Gamma}(z, \hat{v}, -(\nu \, \sigma + q)^{-1} \, \tilde{\Omega}(z,\hat{v}))$.
+%Si definimos $w=  e^{\frac{i}{2} \, z \, \sigma}\hat{v}$, obtenemos  $\hat{\psi}= - \frac{\widehat{\Omega(z,v) }}{\nu \sigma +q(z)}$ y recuperamos $\Psi$. Luego, si definimos
+%\begin{align*}
+%	R(z,w)= -i e^{\frac{i}{2} \, z \, \sigma} \, \widehat{ \Gamma(z,v,\psi) } =  -i e^{\frac{i}{2} \, z \, \sigma} \, S\big(z, e^{-\frac{i}{2} \, z \, \sigma} \, w\big)
+%\end{align*}
+%\begin{align*}
+%  \, w_{z} = R(z, w)
+%\end{align*}
+
+For the backward costate system \eqref{eq: cond_1er_orden_adjunto}, in order to transform the system in a forward problem like \eqref{eq: acoplado_general},  we consider the following change of variables:
+\begin{align*}
+	V(\boldsymbol{x},z) = \bar{v}(\boldsymbol{x},\zeta - z) \, , \Psi(\boldsymbol{x},z) = \psi(\boldsymbol{x},\zeta - z),
+\end{align*}
+where $\bar{v}$ is the conjugate.
+Thus
+\begin{align*}
+ i \, V_{z}(z) + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} V(z)
+ & = -i \, \bar{v}_{z}(\zeta - z) + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} \bar{v}(\zeta - z) \\
+ & = \bar{\Gamma}(\zeta - z, v(\zeta - z), \psi(\zeta - z)) = \bar{\Gamma}(\zeta - z, \bar{V}(z), \Psi(z)) \\
+ & = \tilde{\Gamma}(z, V(z), \Psi(z)),
+\end{align*}
+where $\tilde{\Gamma}(z, V, \Psi) = \bar{\Gamma}(\zeta - z, \bar{V}, \Psi)$. Moreover,
+\begin{align*}
+\nu \nabla_{\boldsymbol{x}}^{2}\Psi(z) - q(\zeta - z) \, \Psi(z)
+ & = \nu \nabla_{\boldsymbol{x}}^{2}\psi(\zeta - z) - q(\zeta - z) \, \psi(\zeta - z) \\
+ & = \Omega(\zeta - z, v(\zeta - z)) = \Omega(\zeta - z, \bar{V}(z)).
+\end{align*}
+Defining $\tilde{q}(z) = q(\zeta - z)$ and $\tilde{\Omega}(z, V) = \Omega(\zeta - z, \bar{V})$, we obtain
+\begin{align*}
+\nu  \nabla_{\boldsymbol{x}}^{2}\Psi(z) - \tilde{q}(z) \, \Psi(z) & = \tilde{\Omega}(z, V(z)).
+\end{align*}
+Using the same technique as for the forward system, we solve the system for the variables $V$ and $\Psi$, with initial condition $V(0)=\bar{v}(\zeta)$. This yields the solution of the backward costate system \eqref{eq: cond_1er_orden_adjunto}, corresponding to arrow (2) in Figure \ref{fig: 4flechas}.
+
+\subsection{Computation of $q$}
+
+Given $\psi$ and $\theta$ obtained from arrows (1) and (2) in Figure \ref{fig: 4flechas}, the computation of $g$ in arrow (3) is straightforward and can be carried out using a standard quadrature rule. 
+
+To compute $q$, defined through the distributional inequality \eqref{eq: q*_optimo}, we use the equivalence established in Corollary \ref{co: q*_optimo_variacional} and  compute the unique solution of the variational inequality \eqref{eq: variacional}.
+
+%Barrier method
+To this end, we employ a barrier method, in which violations of the constraints defining the admissible set for $q$ are penalized. We consider the penalized variational problem
+
+\begin{align*}
+	\inf_{q \in H^{1}([0,\zeta])} \mathcal{V}_{\beta}(q) = \int_{0}^{\zeta} \left(\frac{1}{2} \dot{q}^{2}(z) - g(z) q(z) + \beta \, \Phi(q)\right) \, dz,
+\end{align*}
+where $\beta > 0$ and
+\begin{align*}
+	\Phi(q) =
+	\begin{cases}
+		\frac12 \, (q - M)^{2} & \text{ if }\, q > M, \\
+		\quad \ 0 & \text{ if }\, m \le q \le M, \\
+		\frac12 \, (m - q)^{2} & \text{ if }\, q < m.
+	\end{cases}
+\end{align*}
+
+The term $\Phi(q)$ can be regarded as a penalty term that becomes active whenever $q$ lies outside the interval $[m,M]$. Thus, for sufficiently large values of $\beta$, the minimizer of the functional $\mathcal{V}_{\beta}$ is expected to be close to $q^{*}$, the solution of the variational inequality \eqref{eq: variacional}.
+
+To solve this problem, we consider the following gradient descent method:
+
+\begin{equation}
+	\label{eq: grad}
+		\begin{cases}
+			q_{t} = -\mathcal{V}_{\beta}'(q) = \ddot{q} + g - \beta \, \Phi'(q) \\[4pt]
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta}.
+		\end{cases}
+	\end{equation}
+
+We decompose problem \eqref{eq: grad} into the following two subproblems:
+
+\begin{minipage}{0.45\linewidth}
+	\begin{align}
+		\label{eq: linear}
+		\tag{A}
+		\begin{cases}
+			q_{t} = \ddot{q} + g, \\
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta},
+		\end{cases}
+	\end{align}
+\end{minipage}
+\begin{minipage}{0.45\linewidth}
+	\begin{align}
+		\label{eq: nonlinear}
+		\tag{B}
+		\begin{cases}
+			q_{t} = - \beta \, \Phi'(q), \\
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta}.
+		\end{cases}
+	\end{align}
+\end{minipage}
+\bigskip
+
+We will solve each subproblem separately, allowing us to apply time-splitting methods like Lie-Trotter \cite{} \textcolor{red}{poner cita}.
+Let us define the linear function
+\begin{align*}
+	\theta(z) = \left(1 - z/\zeta \right) \, q_{0} + z/\zeta \, q_{\zeta}
+\end{align*}
+and set $u = q - \theta$ (\textcolor{red}{cambiar el nombre de $u$}). Then $q$ solves \eqref{eq: linear} if and only if $u$ satisfies
+\begin{align*}
+	\begin{cases}
+		u_{t} = \ddot{u} + g, \\
+		u(0) = 0, \ u(\zeta) = 0.
+	\end{cases}
+\end{align*}
+Expanding $g$ and $u$ in Fourier sine series,
+\begin{align*}
+	g(z) & = \sum_{k = 1}^{\infty} \hat{g}_{k}\, \sin(\lambda_{k} \, z), \\
+	u(z,t) & = \sum_{k = 1}^{\infty} \hat{u}_{k}(t) \, \sin(\lambda_{k} \, z)
+\end{align*}
+where $\lambda_{k} = k \, \pi /\zeta$, we obtain
+\begin{align*}
+	\hat{u}_{k}(t) = e^{-\lambda_{k}^{2} \, t} \, \hat{u}_{k}(0) + \lambda_{k}^{-2}\left(1 - e^{-\lambda_{k}^{2} \, t}\right) \, \hat{g}_{k},
+\end{align*}
+from where we obtain $q$.
+%Hence, $q(z,t) = \theta(z) + u(z,t)$.
+\textcolor{red}{no falta decir cómo se toma el $q(z,0)$ inicial para la evolución de (3.9)}
+\medskip
+The nonlinear problem \eqref{eq: nonlinear} can be solved explicitly. For each $z$, its solution is given by
+\begin{align*}
+	q(z,t) =
+	\begin{cases}
+		e^{-\beta \, t} \, q(z,0) + \left(1 -  e^{-\beta \, t}\right) \, M & \text{ si } q(z,0) > M, \\[2pt]
+		q(z,0) & \text{ si } m \le q(z,0) \le M, \\[2pt]
+		e^{-\beta \, t} \, q(z,0) + \left(1 -  e^{-\beta \, t}\right) \, m & \text{ si } q(z,0) < m.
+	\end{cases}
+\end{align*}
+
+\textcolor{red}{seguir desde aca}
+
+\section{Numerical Simulations}
+
+\section{Algoritmos}
+
+Asumimimos que:
+\begin{itemize}
+ \item $\mathtt{esc} * \mathtt{vec}$ es el producto por escalares usual
+ \item $\mathtt{vec} * \mathtt{vec}$ es el producto coordenada a coordenada
+ \item $\mathtt{vec} / \mathtt{vec}$ es el cociente coordenada a coordenada
+\end{itemize}
+
+\begin{algorithm}
+ \SetKwFunction{FFT}{fft}
+ \SetKwFunction{IFFT}{ifft}
+ \SetKwFunction{GAMMA}{gamma}
+ \SetKwFunction{TGAMMA}{T{\_}gamma}
+ \KwData{$\mathtt{z}, \mathtt{V}, \mathtt{Psi}$}
+ \KwResult{Valor de la función \TGAMMA}
+ \tcc{\\ \GAMMA es una función dada y depende del problema \\
+ $\mathtt{V}$ es la Transformada Discreta de Fourier (DFT) de $\mathtt{v}$ \\
+ $\mathtt{Psi}$ es la DFT de $\mathtt{psi}$ \\
+ El resultado es la DFT de la evaluación $\GAMMA(\mathtt{v}, \mathtt{psi})$ \\}
+ \SetKwProg{Def}{def}{:}{}
+ \Def{$\TGAMMA(\mathtt{z}, \mathtt{V}, \mathtt{Psi}, \GAMMA)$}{
+ $\mathtt{v} = \IFFT(\mathtt{V})$ \tcc*{Transformada inversa de $\mathtt{V}$ \ }
+ $\mathtt{psi} = \IFFT(\mathtt{Psi})$ \tcc*{Transformada inversa de $\mathtt{Psi}$}
+ return $\FFT(\GAMMA(\mathtt{z}, \mathtt{v}, \mathtt{psi}))$\;}
+\caption{Función $\mathtt{T\_gamma}$}
+\end{algorithm}
+
+\begin{algorithm}
+%  \SetKwFunction{FFT}{fft}
+%  \SetKwFunction{IFFT}{ifft}
+ \SetKwFunction{OMEGA}{omega}
+ \SetKwFunction{TOMEGA}{T{\_}omega}
+ \KwData{$\mathtt{z}, \mathtt{V}$}
+ \KwResult{Valor de la función $\TOMEGA$}
+ \tcc{\\ \OMEGA es una función dada y depende del problema \\
+ $\mathtt{V}$ es la Transformada Discreta de Fourier (DFT) de $\mathtt{v}$ \\}
+ \SetKwProg{Def}{def}{:}{}
+ \Def{$\TOMEGA(\mathtt{z}, \mathtt{V}, \OMEGA)$}{
+ $\mathtt{v} = \IFFT(\mathtt{V})$ \tcc*{Transformada inversa de $\mathtt{V}$ \ }
+ return $\FFT(\OMEGA(\mathtt{z}, \mathtt{v}))$\;}
+\caption{Función $\mathtt{T\_omega}$}
+\end{algorithm}
+
+
+\begin{algorithm}
+ \KwData{$\mathtt{z}, \mathtt{w}$}
+ \KwResult{Valor de la función $\mathtt{R}$}
+ \tcc{el parámetro $\mathtt{nu}$ es un número real positivo \\
+ la variable $\mathtt{z}$ es la posición en el eje óptico \\
+ la función $\mathtt{q}$ depende de $\mathtt{z}$ \\
+ el vector $\mathtt{sigma}$ representa $-\Delta$ en la transformada \\ discreta de Fourier}
+ \SetKwFunction{EXP}{exp}
+ \SetKwFunction{R}{R}
+ \SetKwProg{Def}{def}{:}{}
+ \Def{$\R(\mathtt{z}, \mathtt{w}, \TGAMMA, \TOMEGA)$}{
+ $\mathtt{mu} = \EXP(0.5 * i * \mathtt{z} * \mathtt{sigma})$ \;
+ $\mathtt{V} = \mathtt{w}/\mathtt{mu}$  \;
+ $\mathtt{Psi} = -\TOMEGA(\mathtt{z}, \mathtt{V})/(\mathtt{nu} * \mathtt{sigma} + \mathtt{q}(\mathtt{z}))$ \;
+ return $ -i * \mathtt{mu} * \TGAMMA(\mathtt{z}, \mathtt{V}, \mathtt{Psi})$\;}
+\caption{Función $\mathtt{R}$}
+\end{algorithm}
+
+\subsection{Casos particulares}
+\begin{enumerate}
+ \item Para las ecuaciones (44.a) y (44.b), valen
+ $v = u$, $\psi = \theta$, $\Gamma(z, u, \theta) = -2 \, \theta \, u$, $\Omega(z, u) = -|u|^{2}$.
+ \begin{algorithm}
+ \KwData{$\mathtt{zeta}, \mathtt{u\_0}$}
+ \KwResult{solución $\mathtt{u}$}
+ \SetKwProg{Def}{def}{:}{}
+ \SetKwFunction{IVP}{solve{\_}ivp}
+ \SetKwFunction{CONJ}{conjugate}
+ \Def{$\GAMMA(\mathtt{z}, \mathtt{v}, \mathtt{psi})$}{
+ return $-2 * \mathtt{psi} * \mathtt{v}$}
+ \Def{$\OMEGA(\mathtt{z}, \mathtt{v})$}{
+ return $-\CONJ(\mathtt{v}) * \mathtt{v}$}
+ $\mathtt{w}_{0} = \FFT(\mathtt{u\_0})$ \;
+ $\mathtt{sol} = \IVP(R, [0,\mathtt{zeta}], \mathtt{w}_{0}) $ \;
+\caption{Integración 44.a--44.c}
+ \end{algorithm}
+
+ \item Para las ecuaciones (44.d) y (44.f), valen
+ $v = p$, $\psi = y$, $\Gamma(z, p, y) = 2 \, i \, (\theta(z) \, p + u(z) \, y)$,
+       $\Omega(z, p) = 2 \, \mathrm{Re}(\bar{u}(z) \, p)$.
+\end{enumerate}
+
+
+\subsection{Algoritmos}
+
+Para resolver el problema lineal, usamos la transformada discreta seno
+Si $u_{j}$ es la aproximación de la solución $u$ evaluada en $z_{j} = j\,\zeta/L$, donde $j = 1,\ldots,L-1$
+\begin{align*}
+ \hat{u}_{k} & = \sqrt{\frac{2}{L}} \, \sum_{j = 1}^{L-1} \sin(j \, k \, \pi/L) \, u_{j}, \\
+  u_{j} & = \sqrt{\frac{2}{L}} \, \sum_{j = 1}^{L-1} \sin(j \, k \, \pi/L) \, \hat{u}_{k}.
+\end{align*}
+
+
+\begin{algorithm}[H]
+ \DontPrintSemicolon
+ \caption{Problema \eqref{eq: linear}}
+     \SetAlgoLined
+ \KwIn{$dt$, $g\_hat$, $q$, $\theta$}
+ \tcp{$dt$ real positivo, es el incremento en la variable $t$}
+ \tcp{$g\_hat$ vector real $\mathrm{dim}=L-1$, transformada seno de $g$}
+ \tcp{$q$ vector real $\mathrm{dim}=L-1$, estado del sistema}
+ \tcp{$\theta$ vector real $\mathrm{dim}=L-1$, función lineal}
+ \KwOut{$q$}
+  $u \leftarrow q - \theta$ \;
+  $u\_hat \leftarrow \mathrm{dst}(u)$ \tcp*{$\mathrm{dst}$ es la DST de tipo I}
+  \For{$k = 1;\ k < L;\ k = k + 1$}{
+     $\lambda\_2 \leftarrow (k*\pi/\zeta)^2$ \;
+     $exp\lambda \leftarrow \exp(-\lambda\_2 * dt)$\;
+     $u\_hat[k] \leftarrow exp\lambda*u\_hat[k] + (1 - exp\lambda)*g\_hat[k]$
+   }
+   $q \leftarrow \mathrm{idst}(u\_hat) + \theta$
+\end{algorithm}
+
+\begin{algorithm}[H]
+ \DontPrintSemicolon
+ \caption{Problema \eqref{eq: nonlinear}}
+ \SetAlgoLined
+ \KwIn{$\beta$, $dt$, $q$}
+ \tcp{$\beta > 0$ representa el peso de la barrera}
+ \tcp{$dt > 0$ es el incremento en el tiempo}
+ \tcp{$q$ es un vector real de dimensión $L-1$}
+ \KwOut{$q$}
+  $\alpha = \exp(-\beta * dt)$ \;
+  \For{$k = 1;\ k < L;\ k = k + 1$}{
+     \uIf{$q[k] > M$}{
+          $q[k] \leftarrow \alpha * q[k] + (1 - \alpha) * M$ \;
+        }
+        \uElseIf{$q[k] < m$}{
+          $q[k] \leftarrow \alpha * q[k] + (1 - \alpha) * M$ \;
+        }
+        \Else{
+          $q[k] \leftarrow q[k]$ \;
+        }
+    }
+\end{algorithm}
+
+\end{document}
