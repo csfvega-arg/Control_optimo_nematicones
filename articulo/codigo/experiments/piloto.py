@@ -192,7 +192,7 @@ def sec5_gaussian(log, out, quick):
     N = 64 if quick else 128
     w0 = 3.0
     rows_a, curves = [], {}
-    amps = (1.0, 2.0, 3.0, 4.0)
+    amps = (1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0)  # 1-4 requested; 5-8 added (vortex beam has mass ~ a=7.2 Gaussian)
     for a in amps:
         cfg, grid, u0 = _problem(N, u0fun=lambda g, a=a: gaussian_beam(g, a, w0))
         P = ControlProblem(cfg, u0, u0, grid=grid)
@@ -226,6 +226,14 @@ def sec5_gaussian(log, out, quick):
             log(f"a={a} q={qv}: w(zeta)={rows_q[-1][2]:.4f}  I_peak(zeta)={rows_q[-1][3]:.4f}")
         del P
     io.save_csv(out / "gaussian_output_vs_q.csv", ["a", "q", "w_zeta", "I_peak_zeta"], rows_q)
+    # resolution check for the largest amplitudes (width/peak at zeta: nz=400 vs 800, N=128 vs N)
+    for a in (6.0, 8.0):
+        r = {}
+        for tag, (NN, nz) in {"base": (N, 400), "nz800": (N, 800), "N2x": (2 * N, 400)}.items():
+            cfg, grid, u0 = _problem(NN, nz=nz, u0fun=lambda g, a=a: gaussian_beam(g, a, w0))
+            u = ControlProblem(cfg, u0, u0, grid=grid).solve_state(np.full(101, 5.0), store=False)
+            r[tag] = (rms_width(grid, u), peak_intensity(u))
+        log(f"resolution check a={a}, q=5: (w, I_peak) at zeta: " + "; ".join(f"{k}: ({v[0]:.5f}, {v[1]:.4f})" for k, v in r.items()))
     fig, axs = pl.new_fig(aspect=0.5, ncols=2)
     for i, a in enumerate(amps):
         z, w, p = curves[a]
@@ -251,7 +259,7 @@ def main(quick=False, sections=(1, 2, 3, 4, 5)):
                 log(f"(section {s} took {time.perf_counter() - t:.0f} s)")
         log(f"total {time.perf_counter() - t0:.0f} s")
     io.save_params(out, dict(experiment=NAME, quick=quick, sections=list(sections), total_time_s=time.perf_counter() - t0,
-                             defaults=Config().to_dict(), vortex="a1=2.5, beta1=3.5", gaussian="a exp(-r^2/w0^2), w0=3, a in {1,2,3,4}",
+                             defaults=Config().to_dict(), vortex="a1=2.5, beta1=3.5", gaussian="a exp(-r^2/w0^2), w0=3, a in {1..8}",
                              E1_short="kappa=1e-3, N=64, free bc, budget ~60 gradients"))
     return res
 
