@@ -1,5 +1,5 @@
-version: v1
-estado: LISTA_PARA_REVISION
+version: v2
+estado: EN_PROGRESO
 pdf: articulo/articulo_v1.pdf
-responde_a: ninguna
-actualizado: 2026-12-01T21:55Z
+responde_a: revision/revision_v1.md
+actualizado: 2026-12-01T23:05Z
