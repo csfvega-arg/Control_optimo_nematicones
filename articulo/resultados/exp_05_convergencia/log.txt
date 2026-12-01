@@ -42,3 +42,4 @@ v_pg_L2_nc200: J=1.197536e+01 T=1.177e+01 rho=6.261e-02 (rho/rho0=5.88e-01) solv
 === E5 part=v item=0 quick=False ===
 v_pg_L2_nc100: J=1.158923e+01 T=1.115e+01 rho=2.897e-03 (rho/rho0=2.81e-02) solves=598/300 increases=0 time=439s stop=max_iter
 v_spg_H1_nc50: J=1.159611e+01 T=1.115e+01 rho=3.070e-05 (rho/rho0=3.43e-04) solves=298/222 increases=31 time=229s stop=tol
+v_lbfgsb_nc50: J=1.159611e+01 T=1.115e+01 rho=9.712e-06 (rho/rho0=1.09e-04) solves=48/49 increases=0 time=40s stop=`callback` raised `StopIteration`.
