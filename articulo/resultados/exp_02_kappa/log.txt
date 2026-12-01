@@ -81,3 +81,38 @@ E2 target b kappa=0.0003: best=lbfgsb J=1.0875e+01 T=1.0809e+01 T/|u1|^2=1.467e-
 E2 target b kappa=0.0001: best=lbfgsb J=1.0821e+01 T=1.0787e+01 T/|u1|^2=1.464e-02 |qdot|^2=3.3408e+02 rho/rho0=2.6e-03 q in [4.000,8.000] solver diff inf=2.37e-01
 [cache] solve_b_1e-05: loaded
 E2 target b kappa=1e-05: best=lbfgsb J=1.0782e+01 T=1.0777e+01 T/|u1|^2=1.463e-02 |qdot|^2=5.0247e+02 rho/rho0=1.1e-01 q in [4.000,8.000] solver diff inf=4.36e-03
+=== E2 (quick=False, cases=None) ===
+[cache] solve_a_1e-01: loaded
+E2 target a: T0 = T(q==5) = 397.379993 (T0/|u1|^2 = 5.3947e-01); |u1|^2 = 736.6176
+E2 target a kappa=0.1: best=spg_H1 J=1.0477e+00 T=8.7529e-03 T/|u1|^2=1.188e-05 |qdot|^2=1.0389e+01 rho/rho0=5.9e-08 q in [5.000,8.000] solver diff inf=4.02e-06
+[cache] solve_a_3e-02: loaded
+E2 target a kappa=0.03: best=spg_H1 J=3.1811e-01 T=4.3839e-03 T/|u1|^2=5.951e-06 |qdot|^2=1.0458e+01 rho/rho0=1.2e-07 q in [5.000,8.000] solver diff inf=3.75e-06
+[cache] solve_a_1e-02: loaded
+E2 target a kappa=0.01: best=spg_H1 J=1.0868e-01 T=3.7451e-03 T/|u1|^2=5.084e-06 |qdot|^2=1.0493e+01 rho/rho0=9.9e-07 q in [5.000,8.000] solver diff inf=1.01e-05
+[cache] solve_a_3e-03: loaded
+E2 target a kappa=0.003: best=spg_H1 J=3.5007e-02 T=3.1770e-03 T/|u1|^2=4.313e-06 |qdot|^2=1.0610e+01 rho/rho0=3.0e-07 q in [5.000,7.947] solver diff inf=4.53e-06
+[cache] solve_a_1e-03: loaded
+E2 target a kappa=0.001: best=lbfgsb J=1.3486e-02 T=2.3771e-03 T/|u1|^2=3.227e-06 |qdot|^2=1.1109e+01 rho/rho0=8.3e-07 q in [5.000,7.788] solver diff inf=4.36e-06
+[cache] solve_a_3e-04: loaded
+E2 target a kappa=0.0003: best=spg_H1 J=5.2812e-03 T=1.3635e-03 T/|u1|^2=1.851e-06 |qdot|^2=1.3059e+01 rho/rho0=6.4e-08 q in [5.000,7.519] solver diff inf=8.70e-07
+[cache] solve_a_1e-04: loaded
+E2 target a kappa=0.0001: best=lbfgsb J=2.3754e-03 T=6.6115e-04 T/|u1|^2=8.975e-07 |qdot|^2=1.7142e+01 rho/rho0=1.9e-05 q in [5.000,7.394] solver diff inf=9.48e-06
+[cache] solve_a_1e-05: loaded
+E2 target a kappa=1e-05: best=lbfgsb J=4.2607e-04 T=9.3228e-05 T/|u1|^2=1.266e-07 |qdot|^2=3.3284e+01 rho/rho0=4.0e-04 q in [5.000,7.494] solver diff inf=1.20e+00
+[cache] solve_b_1e-01: loaded
+E2 target b: T0 = T(q==5) = 14.856262 (T0/|u1|^2 = 2.0168e-02); |u1|^2 = 736.6176
+E2 target b kappa=0.1: best=spg_H1 J=1.3011e+01 T=1.2315e+01 T/|u1|^2=1.672e-02 |qdot|^2=6.9534e+00 rho/rho0=2.2e-07 q in [4.000,6.308] solver diff inf=1.10e-06
+[cache] solve_b_3e-02: loaded
+E2 target b kappa=0.03: best=spg_H1 J=1.2215e+01 T=1.1583e+01 T/|u1|^2=1.572e-02 |qdot|^2=2.1082e+01 rho/rho0=3.6e-07 q in [4.000,7.406] solver diff inf=9.81e-07
+[cache] solve_b_1e-02: loaded
+E2 target b kappa=0.01: best=spg_H1 J=1.1589e+01 T=1.1141e+01 T/|u1|^2=1.512e-02 |qdot|^2=4.4822e+01 rho/rho0=3.4e-08 q in [4.000,8.000] solver diff inf=1.42e-06
+[cache] solve_b_3e-03: loaded
+E2 target b kappa=0.003: best=lbfgsb J=1.1190e+01 T=1.0953e+01 T/|u1|^2=1.487e-02 |qdot|^2=7.8944e+01 rho/rho0=1.1e-06 q in [4.000,8.000] solver diff inf=9.77e-07
+[cache] solve_b_1e-03: loaded
+E2 target b kappa=0.001: best=lbfgsb J=1.0989e+01 T=1.0857e+01 T/|u1|^2=1.474e-02 |qdot|^2=1.3210e+02 rho/rho0=3.2e-07 q in [4.000,8.000] solver diff inf=2.98e-07
+[cache] solve_b_3e-04: loaded
+E2 target b kappa=0.0003: best=lbfgsb J=1.0875e+01 T=1.0809e+01 T/|u1|^2=1.467e-02 |qdot|^2=2.2003e+02 rho/rho0=1.1e-03 q in [4.000,8.000] solver diff inf=9.39e-04
+[cache] solve_b_1e-04: loaded
+E2 target b kappa=0.0001: best=lbfgsb J=1.0821e+01 T=1.0787e+01 T/|u1|^2=1.464e-02 |qdot|^2=3.3408e+02 rho/rho0=2.6e-03 q in [4.000,8.000] solver diff inf=2.37e-01
+[cache] solve_b_1e-05: loaded
+E2 target b kappa=1e-05: best=lbfgsb J=1.0782e+01 T=1.0777e+01 T/|u1|^2=1.463e-02 |qdot|^2=5.0247e+02 rho/rho0=1.1e-01 q in [4.000,8.000] solver diff inf=4.36e-03

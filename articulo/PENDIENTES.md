@@ -22,11 +22,17 @@ Cosas que no se pudieron o no correspondía resolver sin intervención humana.
 
 6. **Financiamiento y agradecimientos**: marcador `[To be completed by the authors.]` en "Declarations".
 7. **Dirección del repositorio** en "Data and code availability": marcador en el mismo lugar.
-8. **Bibliografía**: en dos trabajos propios se omitieron campos que no se pudieron confirmar por búsqueda web
-   (ver `BIBLIOGRAFIA_VERIFICADA.md`): página final y DOI de Borgna–Panayotaros–Rial–Sánchez de la Vega,
-   *Nonlinearity* 31(4), 1535 (2018); número de artículo de los mismos autores en *Physica D* 408 (2020).
-   Además, volumen y páginas de Hintermüller–Ito–Kunisch (2002) son los de la cita habitual pero no se
-   reprodujeron en un registro primario.
+8. **Bibliografía** (ver `BIBLIOGRAFIA_VERIFICADA.md`):
+   - Borgna–Panayotaros–Rial–Sánchez de la Vega, *Physica D* (2020), "arbitrary deviation angle model": por
+     búsqueda web encontramos volumen 408 (repositorio UChile, portal MaRDI), pero la referencia [3] de AMOP 2024
+     dice "Physica D 379(30), 1705–1714 (2020)". No lo resolvimos: la entrada lleva solo revista, volumen 408 y
+     año. **Confirmar volumen, número de artículo o páginas y DOI.**
+   - Mismos autores, *Nonlinearity* 31(4), 1535–1559 (2018): el rango de páginas es el de la referencia [4] de
+     AMOP 2024; falta el DOI.
+   - Hintermüller–Ito–Kunisch (2002): volumen y páginas son los de la cita habitual pero no se reprodujeron en un
+     registro primario.
+   - El PDF editorial de AMOP y los cuadernos originales están en la raíz de un repositorio público: revisar los
+     derechos de redistribución del PDF (observación O22 del Grupo 2).
 
 ## Formato
 

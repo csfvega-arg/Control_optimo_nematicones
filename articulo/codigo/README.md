@@ -20,7 +20,7 @@ python run_all.py                              # tests + todos los experimentos 
 python run_all.py --pilot                      # además el piloto (experiments/piloto.py)
 ```
 
-**`--quick` es solo una prueba de humo**: usa N=32, presupuestos de 40–60 gradientes y mallas gruesas, los resultados NO están convergidos y no deben interpretarse (p. ej. E8 da cocientes de pendiente ~0.55 en vez de ~0.99). Tiempo real medido de `python run_all.py --quick --skip-tests --jobs 4`: 432 s en 4 núcleos (secuencial: varias veces más). Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
+**`--quick` es solo una prueba de humo**: usa N=32, presupuestos de 40–60 gradientes y mallas gruesas, los resultados NO están convergidos y no deben interpretarse (p. ej. el cociente |q̇(ζ)|/(Δ|g(ζ)|/2) de E8 sale ~0.23 en vez de ~0.99). Tiempo real medido de `python run_all.py --quick --skip-tests --jobs 4`: 432 s en 4 núcleos (secuencial: varias veces más). Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
 completos; no deben commitearse). Todas las rutas se resuelven con `pathlib` relativas a la raíz del repositorio. Los experimentos aceptan
 `--quick`; `run_all.py` acepta `--skip-tests`, `--only <subcadena>` y `--pilot`.
 
@@ -77,6 +77,22 @@ python experiments/exp_01_gemelo.py --assemble-only                 # tablas y f
 #           exp_06_metodos.py --problem A|B; exp_08_libre.py --cases e1_1e-03,... | refine
 ```
 
+## Parámetros de los optimizadores
+Leídos del código (`optim.py`) y volcados a `articulo/resultados/parametros_optimizadores.json` por `experiments/parametros_optimizadores.py`:
+
+* **Criterio de parada común**: `ρ = 2κ‖Φ(q)−q‖_K ≤ rtol·ρ(q_ini)` (rtol = 1e-6; 1e-3 en E5(v); 1e-9 en E9(b) y 1e-8 en E9(c)) o presupuesto de gradientes.
+* **`spg_H1`**: memoria de la búsqueda no monótona 10; constante de Armijo γ = 1e-4; paso espectral de Barzilai–Borwein
+  `τ = Δqᵀ K Δq / Δqᵀ Δgrad` acotado a `[1e-10, 1e10]` (si `Δqᵀ Δgrad ≤ 0`, `τ = 1e10`); paso inicial `τ₀ = 1/(2κ)`; búsqueda lineal por
+  interpolación cuadrática salvaguardada (`λ_nuevo ∈ [0.1, 0.9] λ`; falla si `λ < 1e-14`).
+* **`lbfgsb`** (scipy, gradiente euclídeo sobre los valores nodales libres, cotas `[m, M]`): `maxcor = 20`, `ftol = 1e-16`, `gtol = 1e-14`;
+  corta por el criterio común vía `StopIteration` en el callback, o por presupuesto (`maxfun`).
+* **`fbsm_armijo`**: constante de Armijo σ = 1e-4; retroceso por mitades; primer ensayo `min(1, 2η_prev)` (`η_prev = 1` al inicio; `warm_start=False`: 1);
+  `η_min = 1e-12`; parada por el criterio común, por dirección de no descenso o por `η < η_min`.
+* **`pg_L2_armijo`**: σ = 1e-4; `α₀ = Δ/(8κ)`, ensayo `2α_prev` y retroceso por mitades.
+* **Presupuestos (gradientes por método)**: E1 1500 (N=64) y 800 (N=128); E2 400; E3 800 (N=128; exploración 250, refinamientos 300); E4 400; E5(iii) 800, (iv) 400, (v) 300; E6 600;
+  E7s 60 iteraciones (400 para κ = 50, 65, 80); E8 400; E9(b) 800 (L-BFGS-B con arranque de la malla anterior), E9(c) 400; E10 1500 por κ.
+  Los valores efectivos de cada corrida están en su `params.json`.
+
 ## Correspondencia artículo <-> script <-> resultados
 
 | Elemento del artículo | Script | Carpeta / archivos |
@@ -94,6 +110,9 @@ python experiments/exp_01_gemelo.py --assemble-only                 # tablas y f
 | E6: comparación de métodos | `exp_06_metodos.py` | `tablas/e6_methods.tex`, `figuras/e6_{J,rho}.pdf` |
 | E7s: barrido puro vs κ | `exp_07_barrido.py` | `tablas/e7_sweep.tex`, `figuras/e7_rho.pdf` |
 | E8: extremo libre | `exp_08_libre.py` | `tablas/e8_{free_end,end_slope}.tex`, `figuras/e8_controls.pdf` |
+| E9: evidencia de regularidad (C¹ en el contacto, ∫g, condición natural con extremo libre) | `exp_09_regularidad.py` | `tablas/e9_*.tex`, `figuras/e9_qdot_contacto.pdf`, `exp_09_regularidad/part_{a,b,c}.json` |
+| E10: continuación en κ del gemelo | `exp_10_continuacion.py` | `tablas/e10_continuacion.tex`, `figuras/e10_controles.pdf` |
+| Parámetros de los optimizadores | `parametros_optimizadores.py` | `resultados/parametros_optimizadores.json` |
 | Piloto (tiempos, escala del seguimiento, resolución, E1 corto, haz gaussiano) | `piloto.py` | `resultados/piloto/`, `figuras/piloto_*.pdf` |
 | Tablas que usa el artículo (versiones cortas, con marcas de convergencia) | `tablas_articulo.py` (sin resolver EDP: lee los JSON/NPZ de `resultados/`) | `resultados/tablas/art_*.tex` |
 

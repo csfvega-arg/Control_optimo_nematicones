@@ -27,7 +27,8 @@ def run(cmd: list[str]) -> int:
 
 # experiments that read the cached results of others (E5 reads the E4 selection; E6/E8 reuse E1/E2 solves)
 DEPS = {"exp_05_convergencia.py": ["exp_04_fisico.py"], "exp_06_metodos.py": ["exp_01_gemelo.py", "exp_02_kappa.py"],
-        "exp_08_libre.py": ["exp_01_gemelo.py", "exp_02_kappa.py"]}
+        "exp_08_libre.py": ["exp_01_gemelo.py", "exp_02_kappa.py"],
+        "exp_09_regularidad.py": ["exp_03_restricciones.py", "exp_08_libre.py"], "exp_10_continuacion.py": ["exp_01_gemelo.py"]}
 
 
 def run_parallel(scripts, jobs, quick):
@@ -76,6 +77,8 @@ def main() -> int:
     if not a.quick and not a.only:
         # short versions of the tables used in the article (reads the saved results; no PDE solves)
         status["tablas_articulo.py"] = run([sys.executable, str(Path("experiments") / "tablas_articulo.py")])
+    if not a.only and not a.quick:
+        status["parametros_optimizadores.py"] = run([sys.executable, str(Path("experiments") / "parametros_optimizadores.py")])
     print("\n==== summary ====")
     for k, v in status.items():
         print(f"{k:35s} {'OK' if v == 0 else f'FAILED (exit {v})'}")

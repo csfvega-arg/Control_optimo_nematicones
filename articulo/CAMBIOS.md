@@ -184,3 +184,33 @@ Erratas de HALLAZGOS §5 y otras detectadas al verificar:
 
 Ver `BIBLIOGRAFIA_VERIFICADA.md`. Solo se citan entradas verificadas; las que no se pudieron verificar se
 quitaron del texto.
+
+## 6. Cambios de v1 a v2 (ronda 1 de revisión)
+
+Detalle punto por punto en `RESPUESTA_REVISION_v1.md`. Resumen de lo que cambia en el manuscrito:
+
+- **Reorganización por extensión (decisión D9 del Coordinador).** Pasan a apéndices, sin cambios de contenido:
+  - Apéndice A: la subsección del borrador "Computation of q" (flujo de gradiente penalizado con Lie–Trotter,
+    antes §6.4), con su tabla y el párrafo de comparación que estaba en §7.2. **El texto que era traducción fiel
+    del borrador sigue en negro**; lo agregado por nosotros sigue en azul. En el cuerpo (§6.3) queda un párrafo
+    azul de resumen.
+  - Apéndice B: la demostración del lema de la función de corte (Lema 4.7), que es traducción fiel del borrador
+    (negro) y estándar.
+  - Apéndice C: tablas secundarias (orden del integrador, problema de obstáculo contra soluciones cerradas,
+    convergencia del control óptimo con la discretización, dependencia de malla), todas nuevas (azul).
+  - Apéndice D (nuevo, azul): parámetros de los métodos de optimización, presupuestos y versiones de software.
+- **Texto negro tocado en v2** (además de lo listado en §3): solo el Corolario 4.3, al que se agregó una
+  aclaración en azul ("with g frozen; …"). Ninguna otra frase negra cambió de sentido.
+- **Teoría (azul):** Remark 3.5 (lista completa de fórmulas de AMOP afectadas y frase sobre `T*`), Remark 3.6
+  (condensado y precisado), Remark 4.11 (alcance de la última frase), Remark 5.4 (condición suficiente, α < 1/2,
+  criterio local μ_max < 2κ marcado como formal), demostración del Lema 5.2 (cotas de AMOP escritas y
+  dependencia de las constantes), §6.3 (ya no se afirma terminación finita del conjunto activo: solo lo
+  observado).
+- **Experimentos (azul):** protocolo §7.3 reescrito (qué cubre el teorema y qué no, parada de L-BFGS-B, regla
+  de las marcas: una fila = un control); limitación del dominio `R = 20` declarada en §7.1 y Conclusiones;
+  evidencia nueva del teorema de regularidad y de la condición natural (§7.6 y §7.8); espectro de
+  Gauss–Newton recalculado; continuación en κ del gemelo; umbral del barrido puro acotado con κ intermedios;
+  explicación del haz gaussiano corregida.
+- **Resumen:** "converges, up to subsequences, to stationary points".
+- **Bibliografía:** atribuciones de la Introducción corregidas; rango de páginas de *Nonlinearity* 31(4)
+  restituido con la lista de referencias de AMOP 2024 como fuente.

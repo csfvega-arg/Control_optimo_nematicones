@@ -1,0 +1,7 @@
+{
+  "T0": {
+    "a": 397.37999264533875,
+    "b": 14.856262367963907
+  },
+  "description": "T(q == 5) = ||u[q==5](zeta) - u1||^2 for each target (N, nz, nc of this experiment)"
+}

@@ -18,7 +18,7 @@
   "budget_gradients": 400,
   "rtol": 1e-06,
   "targets": "a: u[q=7]; b: 0.9 u_sc(0.9 x)",
-  "wall_s": 12.278568437999638,
+  "wall_s": 13.318076738000002,
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
