@@ -1,0 +1,48 @@
+# Pendientes para las autoras (versión v1; se actualiza en cada ronda)
+
+Cosas que no se pudieron o no correspondía resolver sin intervención humana.
+
+## Decisiones
+
+1. **Autoría y afiliaciones.** El bloque de autores de `main.tex` es provisorio (los tres autores de AMOP 2024,
+   con sus afiliaciones de ese artículo); está marcado con `% TODO: confirmar autores y afiliaciones`.
+2. **Caso "principal" para `q(ζ)`.** La teoría está escrita para los dos casos (extremo libre, como en AMOP, y
+   valor final prescrito, como en el borrador). Los experimentos principales usan el valor prescrito y la
+   Sección 7.8 trata el extremo libre. Cambiar cuál se presenta como principal es solo una cuestión de redacción.
+3. **Corrección de AMOP 2024.** En el artículo va como Remark 3.5, sin fe de erratas formal. Decidir si además se
+   envía una corrección a la revista. Afecta a las ecuaciones (38a), (38c), (43a), (43c), (44d), (44f) (y al
+   enunciado de `T*` en la Prop. 4 y a un factor κ en (44g)); el origen es la `i` de más en (39a).
+4. **Título.** Es una propuesta: "Optimal Control of Optical Solitons in Nematic Liquid Crystals: Regularity of
+   the Optimal Control and a Projected Sobolev Gradient Method".
+5. **Longitud.** El manuscrito tiene 40 páginas en clase `article` a 11 pt. Si la revista pide menos, los primeros
+   candidatos a recortar son la Sección 6.4 (flujo penalizado con Lie–Trotter del borrador, que ya no es el método
+   usado) con su tabla y su párrafo de la Sección 7.2, y alguna de las tablas de la Sección 7.9.
+
+## Datos que faltan
+
+6. **Financiamiento y agradecimientos**: marcador `[To be completed by the authors.]` en "Declarations".
+7. **Dirección del repositorio** en "Data and code availability": marcador en el mismo lugar.
+8. **Bibliografía**: en dos trabajos propios se omitieron campos que no se pudieron confirmar por búsqueda web
+   (ver `BIBLIOGRAFIA_VERIFICADA.md`): página final y DOI de Borgna–Panayotaros–Rial–Sánchez de la Vega,
+   *Nonlinearity* 31(4), 1535 (2018); número de artículo de los mismos autores en *Physica D* 408 (2020).
+   Además, volumen y páginas de Hintermüller–Ito–Kunisch (2002) son los de la cita habitual pero no se
+   reprodujeron en un registro primario.
+
+## Formato
+
+9. **Plantilla y normas de JOTA.** No hubo acceso a los sitios de Springer ni a CTAN: el artículo está en clase
+   `article` con una disposición equivalente (resumen, palabras clave, MSC 2020, declaraciones, referencias
+   numéricas). Antes de enviar: pasar el preámbulo a la plantilla oficial `sn-jnl` y confirmar en las
+   "Submission guidelines" el límite de páginas, la longitud del resumen (hoy unas 245 palabras), la cantidad de
+   palabras clave (hoy 6), el estilo de citas y las declaraciones obligatorias. Detalle en `NORMAS_JOTA.md`.
+10. **Códigos MSC 2020** (49K20, 49M05, 35Q55, 35J86, 65K10, 78A60): propuestos, sin verificar contra el catálogo.
+
+## Limitaciones de los resultados numéricos (están dichas en el artículo)
+
+11. La caja periódica `R = 20` (la de los cuadernos originales) no está convergida respecto del tamaño del
+    dominio: el valor óptimo cambia 4.3 % al pasar a `R = 40`. Para resultados cuantitativos del problema en
+    todo el plano habría que repetir los experimentos con `R ≥ 30` (cuesta entre 2 y 4 veces más).
+12. Para `κ ≤ 10⁻⁴` varios problemas no alcanzan la tolerancia con métodos de primer orden (marcados con
+    asteriscos). Un método de segundo orden (Newton semisuave) queda como trabajo futuro.
+13. El experimento del haz gaussiano logra solo 18–36 % del cambio de ancho pedido; un funcional adaptado al
+    ancho, o celdas más largas, serían variantes naturales.
