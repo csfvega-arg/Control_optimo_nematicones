@@ -123,6 +123,34 @@ def contact_runs(q, M, m):
     return sorted(out, key=lambda r: r[1])
 
 
+def solver_report(out, quick, log):
+    """rho/rho0, stop reason and sup norm of the projected nodal gradient of the solutions used in part (a)/(b)."""
+    N = 32 if quick else 64
+    nest = (25, 50) if quick else NCS
+    rep = []
+    for kind, case in (("a", CASE_A), ("b", CASE_B)):
+        for nc in nest:
+            q = load_q(out, kind, nc, quick)
+            if q is None:
+                continue
+            prob = E3.make_case(case, N, nc=nc, nz=4 * nc)
+            _, grad, _ = prob.value_and_grad(q)
+            from nematicon_oc.optim import _phi_direction
+            res = _phi_direction(prob, q, grad)[1]
+            row = dict(case=kind, nc=nc, rho_abs=2 * prob.cfg.kappa * res, pg_inf=C.proj_grad_norm(prob, q, grad))
+            if kind == "b":
+                j = json.loads((out / f"b_nc{nc}.json").read_text())
+                row.update(rho_over_rho0_warm=j["rho"] / j["rho0"], stop=str(j["stop"]), grads=j["n_adjoint"])
+            else:
+                z = np.load(E3DIR() / f"refine_a_k{C.kappa_tag(CASE_A['kappa'])}_nc{nc}.npz")
+                row.update(rho_over_rho0_warm=float(z["rho"] / z["rho0"]), stop="SPG-H1 (E3 refinement)", grads=int(z["n_grad"]))
+            rep.append(row)
+            log(f"E9 solution check case {kind} nc={nc}: rho (absolute) = {row['rho_abs']:.3e}, |projected nodal gradient|_inf = {row['pg_inf']:.3e}, rho/rho0 (vs warm start) = {row['rho_over_rho0_warm']:.2e}, "
+                f"gradients {row['grads']}, stop: {row['stop']}")
+    io.save_json(out / "solver_report.json", rep)
+    return rep
+
+
 def part_a(out, quick, log):
     rows, store = [], {}
     nest = (25, 50) if quick else NCS
@@ -287,6 +315,7 @@ def main(quick=False, stage="all", force=False):
     if stage in ("solve_c2", "all"):
         solve_c(out, "c2", quick, log, force)
     if stage in ("assemble", "all"):
+        solver_report(out, quick, log)
         part_a(out, quick, log)
         part_b(out, quick, log)
         part_c(out, quick, log)

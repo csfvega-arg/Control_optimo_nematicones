@@ -1,0 +1,25 @@
+{
+  "experiment": "exp_10_continuacion",
+  "quick": false,
+  "kappas": [
+    0.0001,
+    1e-05,
+    1e-06,
+    1e-07
+  ],
+  "N": 64,
+  "nz": 400,
+  "nc": 100,
+  "bc": "fixed",
+  "solver": "lbfgsb (maxcor 20, ftol 1e-16, gtol 1e-14)",
+  "budget": 1500,
+  "rtol": 1e-06,
+  "wall_s": 3.664964490999864,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

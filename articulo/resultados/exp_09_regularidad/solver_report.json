@@ -1,0 +1,56 @@
+[
+  {
+    "case": "a",
+    "nc": 100,
+    "rho_abs": 7.566806591300199e-07,
+    "pg_inf": 3.3192253861002996e-06,
+    "rho_over_rho0_warm": 6.646762067356519e-07,
+    "stop": "SPG-H1 (E3 refinement)",
+    "grads": 8
+  },
+  {
+    "case": "a",
+    "nc": 200,
+    "rho_abs": 8.495744335844603e-08,
+    "pg_inf": 4.504213633182985e-07,
+    "rho_over_rho0_warm": 6.77344017519138e-08,
+    "stop": "SPG-H1 (E3 refinement)",
+    "grads": 8
+  },
+  {
+    "case": "a",
+    "nc": 400,
+    "rho_abs": 2.840177587438061e-07,
+    "pg_inf": 1.3648165202440055e-06,
+    "rho_over_rho0_warm": 2.2161165708109733e-07,
+    "stop": "SPG-H1 (E3 refinement)",
+    "grads": 8
+  },
+  {
+    "case": "b",
+    "nc": 100,
+    "rho_abs": 3.3272259433569454e-09,
+    "pg_inf": 2.313216285187991e-09,
+    "rho_over_rho0_warm": 0.9999998964582926,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "grads": 13
+  },
+  {
+    "case": "b",
+    "nc": 200,
+    "rho_abs": 1.5657669799184897e-10,
+    "pg_inf": 3.5367797579510807e-10,
+    "rho_over_rho0_warm": 7.573407521138874e-07,
+    "stop": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "grads": 60
+  },
+  {
+    "case": "b",
+    "nc": 400,
+    "rho_abs": 4.2374602766227655e-09,
+    "pg_inf": 2.5766428990436907e-09,
+    "rho_over_rho0_warm": 6.162784114257756e-05,
+    "stop": "ABNORMAL: ",
+    "grads": 93
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "method": "fbsm_armijo",
+  "J": 14.017017960076162,
+  "T": 13.92986773733132,
+  "reg": 0.087150222744843,
+  "rho": 0.18884222581253993,
+  "res_K": 0.09442111290626996,
+  "rho0": 3.3589491841501258,
+  "n_state": 123,
+  "n_adjoint": 60,
+  "n_increase": 0,
+  "iterations": 59,
+  "time_s": 39.71194680100007,
+  "stop": "max_iter",
+  "params": {
+    "sigma": 0.0001,
+    "max_iter": 59,
+    "tol": 0.0,
+    "rtol": 0.0,
+    "warm_start": true
+  }
+}

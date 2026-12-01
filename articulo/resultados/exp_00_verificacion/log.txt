@@ -51,11 +51,17 @@ cross G2 kappa=0.05: nc= 400 nz= 1600: adjoint dJ=-1.7540460178  FD(Richardson) 
 cross G2 kappa=0.05: nc= 800 nz= 3200: adjoint dJ=-1.7540562281  FD(Richardson) of J_h=-1.7540562281 (own consistency 5.4e-12);  Group-2 value -1.754059631: relative difference 1.94e-06
 cross G2 kappa=0.05: Delta^2-Richardson (nc=400,800) = -1.7540596316, relative difference to Group 2: 3.46e-10
 reference solution nz=3200: mass drift 3.464e-14
+   J_h(nz=100) = 4.1927562767 vs J_h(nz=3200) = 4.1932933572: relative error 1.281e-04
 nz=  100 h=0.05000: mass drift(zeta)=6.866e-08 max_n=9.697e-08 elliptic residual=2.653e-13  rel L2 err u(zeta) vs nz=3200: 4.896e-06
+   J_h(nz=200) = 4.1932596527 vs J_h(nz=3200) = 4.1932933572: relative error 8.038e-06
 nz=  200 h=0.02500: mass drift(zeta)=4.045e-09 max_n=5.936e-09 elliptic residual=2.543e-13  rel L2 err u(zeta) vs nz=3200: 3.072e-07
+   J_h(nz=400) = 4.1932912475 vs J_h(nz=3200) = 4.1932933572: relative error 5.031e-07
 nz=  400 h=0.01250: mass drift(zeta)=2.442e-10 max_n=3.665e-10 elliptic residual=2.476e-13  rel L2 err u(zeta) vs nz=3200: 1.923e-08
+   J_h(nz=800) = 4.1932932257 vs J_h(nz=3200) = 4.1932933572: relative error 3.135e-08
 nz=  800 h=0.00625: mass drift(zeta)=1.495e-11 max_n=2.273e-11 elliptic residual=2.555e-13  rel L2 err u(zeta) vs nz=3200: 1.198e-09
+   J_h(nz=1600) = 4.1932933494 vs J_h(nz=3200) = 4.1932933572: relative error 1.847e-09
 nz= 1600 h=0.00313: mass drift(zeta)=8.982e-13 max_n=1.397e-12 elliptic residual=2.485e-13  rel L2 err u(zeta) vs nz=3200: 7.059e-11
+J_h relative error vs nz_ref: nz=100: 1.28e-04, nz=200: 8.04e-06, nz=400: 5.03e-07, nz=800: 3.14e-08, nz=1600: 1.85e-09
 arrow4 bc=fixed no contact      c=+0.20: L2 errors ['1.13e-14', '6.07e-14', '1.10e-13', '1.63e-13', '2.04e-13', '1.91e-12']  fitted order nan  PDAS its [1, 1, 1, 1, 1, 1]  max KKT 8.9e-16
 arrow4 bc=fixed contact at $M$  c=+2.00: L2 errors ['4.63e-03', '1.14e-03', '3.41e-04', '5.39e-05', '3.18e-05', '6.91e-07']  fitted order 2.33  PDAS its [7, 12, 23, 43, 85, 167]  max KKT 1.8e-15
 arrow4 bc=fixed contact at $m$  c=-1.50: L2 errors ['1.20e-03', '1.29e-03', '1.50e-05', '1.47e-05', '1.46e-05', '1.57e-06']  fitted order 1.92  PDAS its [6, 11, 19, 36, 71, 141]  max KKT 8.9e-16
@@ -88,4 +94,4 @@ LT contact beta=5000 dt=0.004: its=1536 conv=True err vs closed form=2.672e-03 e
 LT contact beta=5000 dt=0.002: its=3046 conv=True err vs closed form=1.135e-03 err vs PDAS=1.097e-03 bound violation=1.816e-07
 LT contact beta=5000 dt=0.001: its=6117 conv=True err vs closed form=5.943e-04 err vs PDAS=5.563e-04 bound violation=1.357e-05
 LT contact beta=5000 dt=0.0005: its=12192 conv=True err vs closed form=2.888e-04 err vs PDAS=2.509e-04 bound violation=8.943e-05
-timings (s): {'directional': 37.3, 'taylor': 58.4, 'state': 17.1, 'arrow4': 0.3, 'lie_trotter': 4.7, 'total': 117.8}
+timings (s): {'directional': 34.4, 'taylor': 56.2, 'state': 24.7, 'arrow4': 0.4, 'lie_trotter': 4.6, 'total': 120.3}

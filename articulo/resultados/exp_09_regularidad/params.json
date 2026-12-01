@@ -1,0 +1,33 @@
+{
+  "experiment": "exp_09_regularidad",
+  "quick": false,
+  "N": 64,
+  "nz": "4 nc",
+  "ncs": [
+    100,
+    200,
+    400
+  ],
+  "case_a": {
+    "kind": "const9",
+    "kappa": 0.03,
+    "m": 4.0,
+    "M": 8.0
+  },
+  "case_b": {
+    "kind": "narrow",
+    "kappa": 0.0001,
+    "m": 4.7,
+    "M": 5.3
+  },
+  "solver_b": "lbfgsb warm-started from the previous mesh (rtol 1e-9, budget 800)",
+  "solver_c": "lbfgsb warm-started (rtol 1e-8, budget 400) unless an E8/E1/E2 solution is reused",
+  "wall_s": 17.22407767000027,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

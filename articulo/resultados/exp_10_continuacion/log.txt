@@ -1,3 +1,9 @@
 === E10 continuation quick=False: N=64, budget 1500 gradients per kappa ===
 [cache] solve_N64_k1e-04: loaded
 E10 kappa=0.0001: J=1.3172e-04 T=2.8017e-05 (T/|u1|^2=3.80e-08) |qdot|=1.0183 e_rel=0.5143 err_inf=0.4696 rho/rho0=9.83e-07 |proj grad|_inf=1.38e-10 grads=512 stop=E1 [E1 saved solution (spg_H1)]
+[cache] kappa_1e-05
+E10 kappa=1e-05: J=2.3163e-05 T=3.5917e-06 (T/|u1|^2=4.88e-09) |qdot|=1.3990 e_rel=0.2460 err_inf=0.2371 rho/rho0=2.15e-03 |proj grad|_inf=3.81e-09 grads=1035 stop=CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH [continuation]
+[cache] kappa_1e-06
+E10 kappa=1e-06: J=2.6619e-06 T=4.3658e-08 (T/|u1|^2=5.93e-11) |qdot|=1.6181 e_rel=0.1116 err_inf=0.1083 rho/rho0=4.85e-03 |proj grad|_inf=1.79e-09 grads=1461 stop=CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH [continuation]
+[cache] kappa_1e-07
+E10 kappa=1e-07: J=2.7195e-07 T=1.6545e-09 (T/|u1|^2=2.25e-12) |qdot|=1.6441 e_rel=0.0744 err_inf=0.0811 rho/rho0=2.41e-01 |proj grad|_inf=1.40e-08 grads=1502 stop=STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT [continuation]

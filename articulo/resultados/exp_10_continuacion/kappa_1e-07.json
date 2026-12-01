@@ -1,0 +1,24 @@
+{
+  "method": "lbfgsb",
+  "J": 2.719461822398064e-07,
+  "T": 1.6544910321012517e-09,
+  "reg": 2.702916912077052e-07,
+  "rho": 2.877951130034636e-07,
+  "res_K": 1.438975565017318,
+  "rho0": 1.1953763310162158e-06,
+  "n_state": 1501,
+  "n_adjoint": 1502,
+  "n_increase": 0,
+  "iterations": 1255,
+  "time_s": 639.0761062939998,
+  "stop": "STOP: TOTAL NO. OF F,G EVALUATIONS EXCEEDS LIMIT",
+  "params": {
+    "max_fun": 1500,
+    "ftol": 1e-16,
+    "gtol": 1e-14,
+    "maxcor": 20,
+    "rtol": 1e-06,
+    "nit": 1255,
+    "nfev": 1501
+  }
+}

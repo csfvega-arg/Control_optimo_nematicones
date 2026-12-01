@@ -211,3 +211,115 @@ Coste por gradiente (nz=400): 0.41 s (N=64), 1.3 s (N=128), 7.4 s (N=256).
 * E3(b): el caso con ambas cotas es una caja angosta [4.7,5.3] (con q_ref, κ=1e-4); no hay caso con `q_osc` y caja [4,8]. La verificación de que `∫g → 0` con Δ (b) y de que |q̇| → 0 con Δ (a) **no se logró con claridad** (ver §4).
 * E5(v) no muestra independencia de malla salvo para L-BFGS-B.
 * E4: la hipótesis "el control actúa sobre todo sobre la fase" no se confirma con las medidas pedidas (fase libre ≈ T_rel).
+
+---
+
+# Fase 3 (ronda 2 de revisión)
+
+Scripts nuevos o modificados: `exp_09_regularidad.py`, `exp_10_continuacion.py`, `exp_01_gemelo.py` (espectro GN), `exp_07_barrido.py`, `exp_00_verificacion.py`,
+`exp_02_kappa.py`, `exp_05_convergencia.py` (parte vi), `parametros_optimizadores.py`, `tests/test_stiffness_phi.py`, `tests/test_gradient.py`. Todas las rutas relativas a `articulo/resultados/`.
+
+## F3.1 E9 Evidencia de regularidad (`exp_09_regularidad/`; `tablas/e9_*.tex`; `figuras/e9_qdot_contacto.pdf`)
+
+N=64, nz=4·nc, nc=100, 200, 400. Caso (a): `u1=u[q≡9]`, κ=3e-2, caja [4,8] (soluciones de `exp_03_restricciones/refine_a_k3e-02_nc*.npz`, SPG-H¹).
+Caso (b): caja [4.7,5.3], objetivo q_ref, κ=1e-4, L-BFGS-B con arranque de la malla anterior interpolada (nc=100 arranca de la solución N=128 de E3), rtol 1e-9, presupuesto 800
+(`b_nc*.{json,npz}`). Control de las soluciones (`solver_report.json`): caso (a) ρ (absoluto) = 7.6e-7, 8.5e-8, 2.8e-7 y ‖gradiente nodal proyectado‖_∞ = 3.3e-6, 4.5e-7, 1.4e-6 (nc=100,200,400);
+caso (b) ρ = 3.3e-9, 1.6e-10, 4.2e-9 y ‖grad. proyectado‖_∞ = 2.3e-9, 3.5e-10, 2.6e-9; L-BFGS-B paró por `ftol` (nc=100, 13 gradientes: arrancó ya estacionario, ρ/ρ0=1; nc=200, 60 gradientes, ρ/ρ0=7.6e-7)
+y por `ABNORMAL` de la búsqueda lineal en nc=400 (93 gradientes, ρ/ρ0=6.2e-5 respecto del arranque; absoluto 4.2e-9).
+
+**(a) C¹ en el contacto** (`part_a.json`, `tablas/e9_contacto_C1.tex`): ajuste lineal por mínimos cuadrados de las pendientes por celda sobre las 3 celdas inactivas adyacentes a cada extremo;
+(i) cruce por cero del ajuste en celdas respecto del nodo de contacto, (ii) |q̇| extrapolado al nodo de contacto (entre paréntesis: cociente con max|q̇|).
+
+| caso | extremo | nc=100: x0 / \|q̇\| | nc=200: x0 / \|q̇\| | nc=400: x0 / \|q̇\| |
+|---|---|---|---|---|
+| (a) M izq. | z≈0.15 | −0.44 / 8.39 (0.21) | +0.11 / 0.934 (0.021) | +0.30 / 1.26 (0.026) |
+| (a) M der. | z≈4.85 | +0.38 / 6.81 (0.17) | −0.28 / 2.28 (0.051) | +0.34 / 1.33 (0.028) |
+| (b) M izq. | z=0.20 | −0.02 / 1.33e-2 | −0.006 / 2.16e-3 | +0.007 / 1.34e-3 |
+| (b) M der. | z=0.90 | −0.17 / 5.00e-2 | −0.15 / 2.47e-2 | −0.25 / 2.13e-2 |
+| (b) m izq. | z≈1.55 | +0.47 / 0.145 | −0.40 / 7.38e-2 | +0.19 / 1.79e-2 |
+| (b) m der. | z≈4.9 | n/a (menos de 3 celdas hasta el borde de Dirichlet) | +0.39 / 0.720 | −0.19 / 0.175 |
+
+* Los 17 extremos disponibles tienen cruce por cero en **[−0.44, +0.47] celdas** (≤ 0.5 en todos): el ajuste de q̇ se anula dentro de una celda del primer nodo de contacto, para las tres mallas y los dos casos.
+* |q̇| extrapolado: caso (b) decrece con nc en 5 de 6 extremos (p. ej. M izq.: 1.3e-2 → 2.2e-3 → 1.3e-3; m izq.: 0.145 → 0.074 → 0.018; m der.: 0.72 → 0.175), el extremo M der. baja lento (5.0e-2 → 2.5e-2 → 2.1e-2).
+  Caso (a): cae de 8.4/6.8 (nc=100) a 0.93/2.3 (nc=200) y 1.26/1.33 (nc=400): **no decrece monótonamente de 200 a 400** (0.93 → 1.26 izquierda). Como en la capa q̈ = −g ≈ −310 (‖g‖Δ = 15.5, 7.8, 3.9 para nc=100, 200, 400),
+  un valor extrapolado ≈ |q̈|·|x0|·Δ es lo que da una q̇ continua con el punto de contacto continuo dentro de la celda; los valores observados (1.3 vs 3.9·0.3 = 1.2 en nc=400) son compatibles con eso, pero con tres mallas y capas de pocas celdas **no es una demostración de O(Δ)** en (a); en (b) la evidencia es más clara.
+  El ajuste lineal tiene residuo grande en (a) a nc=100 (1.1: la capa tiene 3 celdas) y 2e-2 a nc=400.
+* Figura `figuras/e9_qdot_contacto.pdf`: pendientes por celda en ±0.5 en z (±10 celdas de nc=100) alrededor del primer nodo de contacto: caso (a) (cota M, izquierda) y caso (b) (cota m, derecha), tres mallas y recta de ajuste.
+
+**(b) ∫g en el intervalo inactivo interior del caso (b)** (M → m; `part_b.json`, `tablas/e9_int_g.tex`; Simpson por celda, la misma cuadratura que la carga):
+
+| nc | intervalo | ∫g dz | ∫\|g\| dz | cota Δ(\|g_izq\|+\|g_der\|) | \|∫g\|/cota |
+|---|---|---|---|---|---|
+| 100 | [0.900, 1.550] | +0.0837 | 2.634 | 0.741 | 0.11 |
+| 200 | [0.900, 1.575] | −0.1000 | 2.816 | 0.378 | 0.27 |
+| 400 | [0.900, 1.562] | −0.0038 | 2.715 | 0.186 | 0.020 |
+
+  (g en los extremos: +7.08/−7.74, +7.05/−8.06, +7.05/−7.87.) |∫g| queda por debajo de la cota de resolución en las tres mallas, pero cambia de signo y no decrece monótonamente (0.084, 0.100, 0.004); con nc=400 es el 0.14 % de ∫|g|.
+  La cota que uso es la suma Δ(|g_l|+|g_r|), el doble de lo que sería con un solo extremo: por eso el cociente 0.27 de nc=200 no es "ruido de resolución" estricto; con el criterio de un solo extremo (Δ|g|≈0.20) el cociente sería 0.5.
+
+**(c) Condición natural con extremo libre** (`part_c.json`, `tablas/e9_extremo_libre.tex`): q̇(ζ) extrapolado con SOLO las 4 celdas anteriores a la última (celdas nc−5…nc−2; ajuste lineal y cuadrático; sin usar g ni la última celda).
+Soluciones de E8 (nc=100, 200; SPG-H¹/producción) y, nuevas, nc=400 libre del gemelo y las soluciones con extremo fijo en nc=200, 400 (L-BFGS-B con arranque interpolado; `c1_*`, `c2_*`):
+
+| problema | extremo | nc=100 lin / cuad | nc=200 lin / cuad | nc=400 lin / cuad | max\|q̇\| |
+|---|---|---|---|---|---|
+| gemelo κ=1e-3 | libre | −1.27e-3 / +3.5e-5 | −3.13e-4 / +6.0e-6 | −7.75e-5 / +1.2e-6 | 0.32–0.33 |
+| gemelo κ=1e-3 | fijo | +1.083 / +1.084 | +1.084 / +1.084 | +1.084 / +1.084 | 1.06–1.08 |
+| objetivo (a) κ=1e-2 | libre | −3.18e-3 / +5.5e-5 | −7.89e-4 / +1.1e-5 | −1.96e-4 / +2.5e-6 | 2.50–2.54 |
+| objetivo (a) κ=1e-2 | fijo | −2.973 / −2.990 | −2.985 / −2.990 | −2.989 / −2.990 | 2.93–2.98 |
+
+  Libre: el valor extrapolado cae con razón ≈ 4.0 (lineal) y ≈ 5–6 (cuadrático) al duplicar nc, es 0.4–0.001 % de max|q̇|. Fijo: tiende a una constante no nula (+1.084 y −2.990), del orden de max|q̇|: **el test discrimina**.
+  (La concordancia 0.99 de E8 con Δ|g(ζ)|/2 queda como verificación de la condición discreta; esta es la evidencia independiente.)
+
+## F3.2 Espectro de Gauss–Newton del gemelo (`exp_01_gemelo/gn_spectrum.{json,csv}`, `tablas/e1_gn_modes.tex`, `figuras/e1_gn_spectrum.pdf`)
+
+Hessiano de T en q_ref, métrica K, restringido a los 30 primeros modos seno (K-ortonormales; por lo tanto son valores de Ritz de esa base, cotas inferiores de los autovalores del operador completo salvo los primeros).
+Productos hessiano-vector por diferencias centradas del gradiente adjunto con ε = 1e-3, 5e-4, 2.5e-4 (todas las estimaciones en `mu_by_eps`); Richardson R1 (1e-3, 5e-4) y R2 (5e-4, 2.5e-4); **fiable** = R1 y R2 coinciden dentro del 10 % para todo k' ≤ k;
+piso de redondeo estimado (discrepancia R1–R2 en la cola) 3.1e-16. Resultado: **15 autovalores fiables** (k=1…15; R1 y R2 coinciden a 3e-11 (k=1) … 1e-2 (k=15); k ≥ 16 discrepan 22–240 %).
+μ (R2): 153.39, 2.412e-2, 1.796e-4, 4.135e-5, 1.978e-7, 1.077e-7, 2.182e-9, 4.548e-10, 1.389e-10, 5.40e-12, 3.24e-12, 4.79e-13, 8.3e-14, 3.8e-14, 6.2e-15.
+Comparación con ε=2e-3 sin Richardson (publicado en v1; `mu_old_eps2e-3`): μ₁…μ₃ iguales, μ₄ 4.22e-5 vs 4.14e-5, μ₅ 2.31e-7 vs 1.98e-7, μ₇ 1.19e-8 vs 2.18e-9, μ₁₀ 1.83e-9 vs 5.4e-12: la cola publicada estaba sobreestimada 1–3 órdenes, como señaló la revisión.
+Conteo de modos con μ_k > 2κ (fiables): 2 para κ=1e-2, 1e-3, 1e-4 y 4 para κ=1e-5 (sin cambios). **μ_k/(2κ)**: κ=1e-4: 7.7e5, 120.6, **0.898**, 0.207 (caso frontera: μ₃ = 0.90·2κ); κ=1e-5: 7.7e6, 1206, 8.98, 2.07; κ=1e-3: 7.7e4, 12.06, 0.090, 0.021; κ=1e-2: 7.7e3, 1.206, 0.0090, 0.0020.
+
+## F3.3 E7s Barrido puro, umbral (`exp_07_barrido/summary.json`, `tablas/e7_sweep.tex`)
+
+κ = 80, 65, 50 con hasta 400 iteraciones (y Armijo simple y con arranque en caliente, 60 iteraciones cada uno). Claves nuevas en `summary.json`: `n_iterations`, `eta_median_plain`, `eta_median_warm`, `eta_min_warm`, `J_warm_last`, `warm_n_state`, `plain_n_state`.
+* κ=80: **converge** (ρ ≤ 1e-6ρ0 en 72 iteraciones; ρ final 9e-12; 1 subida de J en 399 actualizaciones); factor de contracción observado 0.8239, factor×2κ = 131.8.
+* κ=65: **no converge** en 400 iteraciones (2-ciclo: ρ_400/ρ_0 = 13.1; 213 subidas de J en 399); factor×2κ = 130.0 (contracción ≈ 1.000).
+* κ=50: no converge (ρ_400/ρ_0 = 22.1; 205 subidas); contracción 1.000.
+* Umbral observado: **entre 65 y 80**, coherente con μ_max/2 ≈ 65.9 (μ_max ≈ 131.8 del producto factor×2κ en κ=80, 100, 300, 1000: 131.8, 131.3, 129.5, 128.5).
+* Mediana de η aceptado (iteraciones con ρ > 1e-5ρ0): Armijo simple y con arranque en caliente **coinciden en todos los κ** (κ=1000…100: 1; κ=80: 1; κ=65: 0.75; κ=50: 0.5; κ=30: 0.5; κ=10: 0.25; κ=3: 0.0625; κ=1: 0.03125; κ=0.3: 0.0156); la diferencia entre variantes está solo en el costo (estados por gradiente: p. ej. κ=100: 109 estados en 60 gradientes con arranque en caliente).
+
+## F3.4 E10 Continuación en κ del gemelo (`exp_10_continuacion/summary.json`, `tablas/e10_continuacion.tex`, `figuras/e10_controles.pdf`)
+
+N=64, nz=400, nc=100, bc fijo, L-BFGS-B; κ=1e-4 es la solución guardada de E1 (SPG, 512 gradientes), cada κ posterior arranca del anterior (hasta 1500 gradientes):
+
+| κ | J | T | T/‖u1‖² | ‖q̇‖ (q_ref: 1.675) | e_rel | ‖q−q_ref‖_∞ | ρ/ρ0 (vs arranque) | ‖grad proy.‖_∞ | gradientes | parada |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1e-4 | 1.317e-4 | 2.80e-5 | 3.8e-8 | 1.018 | 0.514 | 0.470 | 9.8e-7 | 1.4e-10 | 512 | (E1) |
+| 1e-5 | 2.316e-5 | 3.59e-6 | 4.9e-9 | 1.399 | 0.246 | 0.237 | 2.2e-3 | 3.8e-9 | 1035 | ftol |
+| 1e-6 | 2.662e-6 | 4.37e-8 | 5.9e-11 | 1.618 | 0.112 | 0.108 | 4.8e-3 | 1.8e-9 | 1461 | ftol |
+| 1e-7 | 2.720e-7 | 1.65e-9 | 2.3e-12 | 1.644 | 0.074 | 0.081 | 0.24 | 1.4e-8 | 1502 | presupuesto (1500) |
+
+El error relativo baja 0.51 → 0.25 → 0.11 → 0.074 con T → 1.7e-9 y ‖q̇‖ → 1.64 (cerca de ‖q̇_ref‖=1.675): el dato sí contiene la información a costa de κ→0. κ=1e-5 y 1e-6 pararon por `ftol` de L-BFGS-B (no por el criterio ρ; ρ/ρ0 relativo al arranque 2e-3 y 5e-3);
+κ=1e-7 agotó el presupuesto y no está converged (la norma del gradiente proyectado, 1.4e-8, es absoluta; J ya casi estacionaria). Los números de κ=1e-5 coinciden con los de E1 (J=2.3163e-5, e_rel=0.246).
+
+## F3.5 Tests nuevos (`tests/test_stiffness_phi.py`, `tests/test_gradient.py`): **54 passed en 33 s**
+
+(i) `Φ(q)` = solución lineal `K_FF p = b/κ − K_FD q_D` (carga `b` del código, rigidez ensamblada elemento a elemento), κ=1e4, cotas inactivas, ambos `bc`, tolerancia 1e-12; (ii) `sobolev_gradient` contra `solve` denso, ambos `bc`;
+(iii) las dos copias de la rigidez (`grid.py`, `obstacle.py`: matvec, banda completa, banda de los nodos libres por `bc`, seminorma) contra el ensamblado denso; (iv) en `test_gradient_vs_finite_differences` el umbral 1e-6 está justificado en el docstring (error medido 3.3e-8 para todas las combinaciones, margen ~30×) y se agregó
+`test_gradient_rough_control` (q rugoso, saltos ~0.5 entre nodos): error medido 2.2e-4 (fijo) y 3.1e-4 (libre), tolerancia documentada 1e-3. **Comprobé que las dos mutaciones matan a los tests nuevos**: paso `1/κ` en `phi_step` → fallan los 2 tests de (i); esquina de rigidez 1/Δ → 2/Δ en `grid.py` → fallan (ii) free y (iii) free y fixed.
+
+## F3.6 Salidas chicas
+
+* **T0** (`exp_02_kappa/summary.json` (clave nueva `T0`, `T0_rel` en cada fila), `T0.json`, `log.txt`): T(q≡5) = **397.37999** (objetivo (a), T0/‖u1‖² = 0.5395) y **14.85626** (objetivo (b), 0.020168); ‖u1‖² = 736.6176.
+* **Error de J_h vs nz** (`exp_00_verificacion/J_vs_nz.json`, log): q = interpolante P1 de q_ref en nc=25, objetivo u[q≡5](ζ) a nz=3200, κ=0, N=128; error relativo de J_h respecto de nz=3200: nz=100: 1.28e-4; 200: 8.0e-6; 400: **5.0e-7**; 800: 3.1e-8; 1600: 1.9e-9 (orden 4).
+  (Es otro control y otro objetivo que los de la observación del revisor: nz=400 da 5e-7 aquí.)
+* **Ancho RMS del haz gaussiano de E4 (ν=20, a=1.9916) vs R** (`exp_05_convergencia/part_vi.json`, log; N=64, 96, 128 con Δx=0.625): w_RMS(ζ) = 2.0508629 (q=4.2), 2.1213221 (q=5), 2.2609319 (q=7), **idénticos a ≤ 2.2e-8 relativo entre R=20, 30, 40** (picos: 5.563132, 5.175775, 4.485847, diferencias ≤ 5e-8).
+* **Parámetros de los optimizadores**: `resultados/parametros_optimizadores.json` y apartado en el README.
+
+## F3.7 Lo que no quedó / reservas
+
+* E9(a): la evidencia de O(Δ) del extrapolado en el caso (a) no es concluyente (ver arriba); en (b) sí es consistente con C¹. No se probó con mallas más finas que nc=400 ni con capas más gruesas (κ mayor).
+* E9(b): ∫g cambia de signo; solo se puede afirmar |∫g| < cota de resolución en las tres mallas.
+* E10: κ=1e-7 no terminó por criterio de convergencia (presupuesto); κ=1e-5, 1e-6 pararon por `ftol` de L-BFGS-B, con ρ/ρ0 relativo al arranque de 2e-3 y 5e-3.
+* P2: los autovalores son valores de Ritz en 30 modos seno; la regla de fiabilidad pedida (acuerdo R1–R2) controla la truncación de las diferencias finitas y el redondeo, no la truncación de la base.
+* No se repitieron E1–E8 con R=40 (no pedido).

@@ -104,3 +104,12 @@ Desvíos respecto de `ESPECIFICACION.md`, dudas y hallazgos. Los números citado
   una malla de control adaptada (o un caso con capas más gruesas: κ mayor, p. ej. 1).
 - **E5(v):** salvo L-BFGS-B, ningún método llega al criterio en un número de gradientes independiente de nc dentro del presupuesto de 300.
 - Las corridas `--quick` guardan en `resultados/_quick/` y `figuras/_quick/` (se pueden borrar).
+
+# Fase 3 (ronda 2 de revisión)
+- Nuevos: `exp_09_regularidad.py`, `exp_10_continuacion.py`, `parametros_optimizadores.py`, `tests/test_stiffness_phi.py`; modificados `exp_01_gemelo.py` (espectro GN con Richardson y máscara de fiables),
+  `exp_07_barrido.py` (κ=50,65,80 con 400 iteraciones; mediana de η con Armijo simple y en caliente), `exp_00_verificacion.py` (error de J_h vs nz), `exp_02_kappa.py` (T0), `exp_05_convergencia.py` (parte vi),
+  `run_all.py` (`exp_09`/`exp_10` con dependencias; escribe `parametros_optimizadores.json`), `README.md` (humo `--quick`, tiempos, parámetros). `summary.json` existentes: solo se agregaron claves
+  (`exp_02_kappa`: `T0`, `T0_rel` por fila; `exp_07_barrido`: `n_iterations`, `eta_median_plain`, `eta_median_warm`, ...; el orden de las filas de E7 ahora es por κ decreciente). `gn_spectrum.json`: `mu` pasó a ser la estimación Richardson R2 (antes ε=2e-3, guardada en `mu_old_eps2e-3`).
+- El `ρ/ρ0` de las corridas con arranque en caliente (E9(b), E10) es relativo al arranque, no a q≡5; por eso se guarda también el ρ absoluto y la norma del gradiente nodal proyectado.
+- L-BFGS-B en E9(b) nc=400 terminó con `ABNORMAL` (búsqueda lineal) con ρ absoluto 4e-9; en E10 κ=1e-5 y 1e-6 por `ftol`.
+- Los valores de μ_k son Ritz de los primeros 30 modos seno (ver RESUMEN, F3.2).

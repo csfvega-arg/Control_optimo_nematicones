@@ -84,6 +84,15 @@
     },
     "exp_08_libre": {
       "production": "spg_H1+lbfgsb budget 400 rtol 1e-6"
+    },
+    "exp_09_regularidad": {
+      "solver_b": "lbfgsb warm-started from the previous mesh (rtol 1e-9, budget 800)",
+      "solver_c": "lbfgsb warm-started (rtol 1e-8, budget 400) unless an E8/E1/E2 solution is reused"
+    },
+    "exp_10_continuacion": {
+      "solver": "lbfgsb (maxcor 20, ftol 1e-16, gtol 1e-14)",
+      "budget": 1500,
+      "rtol": 1e-06
     }
   },
   "environment": {
