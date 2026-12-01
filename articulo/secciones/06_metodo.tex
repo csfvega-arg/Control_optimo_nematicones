@@ -224,7 +224,7 @@ We solve this system with the primal--dual active set method \cite{BergouniouxIt
 }
 \end{algorithm}
 
-\subsection{Computation of $q$\nuevo{: sine expansion and penalized gradient flow}}
+\subsection{\texorpdfstring{Computation of $q$\nuevo{: sine expansion and penalized gradient flow}}{Computation of q: sine expansion and penalized gradient flow}}
 \label{sec:penalty-flow}
 
 Given $\nuevo{y}$ and $\theta$ obtained from arrows (1) and (2) in Figure \ref{fig: 4flechas}, the computation of $g$ in arrow (3) is straightforward and can be carried out using a standard quadrature rule.
@@ -324,5 +324,5 @@ The nonlinear problem \eqref{eq: nonlinear} can be solved explicitly. For each $
 \end{align*}
 
 \begin{nuevobloque}
-One step of size $\delta t$ of the Lie--Trotter scheme consists of the exact flow of \eqref{eq: linear} followed by the exact flow of \eqref{eq: nonlinear}; for $\beta\,\delta t\to\infty$ the second substep reduces to the pointwise projection onto $[m,M]$. The scheme converges, as $t\to\infty$, to a stationary state that approximates $q^{*}$, but it has two drawbacks with respect to Algorithm~\ref{alg:pdas}. First, the stationary state of the split scheme carries an error that depends on $\delta t$ and $\beta$, whereas the slowest mode of \eqref{eq:heat-modes} relaxes at the rate $\lambda_{1}^{2}=\pi^{2}/\zeta^{2}$, so that of the order of $\zeta^{2}/(\pi^{2}\delta t)$ steps are needed per unit of accuracy gained. Second, a stopping test based on the increment between consecutive iterates, $\max_{z}|q^{(n+1)}-q^{(n)}|\le\mathrm{tol}$, only guarantees a residual of the order of $\mathrm{tol}/\delta t$ and may stop the iteration prematurely; the increment must be divided by $\delta t$. Both effects are illustrated in Section~\ref{sec:exp-verification}. By contrast, Algorithm~\ref{alg:pdas} returns the exact solution of the discrete problem \eqref{eq:qp} after a few tridiagonal solves.
+One step of size $\delta t$ of the Lie--Trotter scheme consists of the exact flow of \eqref{eq: linear} followed by the exact flow of \eqref{eq: nonlinear}; for $\beta\,\delta t\to\infty$ the second substep reduces to the pointwise projection onto $[m,M]$. The scheme converges, as $t\to\infty$, to a stationary state that approximates $q^{*}$, but it has two drawbacks with respect to Algorithm~\ref{alg:pdas}. First, the stationary state of the split scheme carries an error that depends on $\delta t$ and $\beta$, whereas the slowest mode of \eqref{eq:heat-modes} relaxes at the rate $\lambda_{1}^{2}=\pi^{2}/\zeta^{2}$, so that of the order of $\zeta^{2}/(\pi^{2}\delta t)$ steps are needed to reduce the error by a factor $e$. Second, a stopping test based on the increment between consecutive iterates, $\max_{z}|q^{(n+1)}-q^{(n)}|\le\mathrm{tol}$, only guarantees a residual of the order of $\mathrm{tol}/\delta t$ and may stop the iteration prematurely; the increment must be divided by $\delta t$. Both effects are illustrated in Section~\ref{sec:exp-verification}. By contrast, Algorithm~\ref{alg:pdas} returns the exact solution of the discrete problem \eqref{eq:qp} after a few tridiagonal solves.
 \end{nuevobloque}
