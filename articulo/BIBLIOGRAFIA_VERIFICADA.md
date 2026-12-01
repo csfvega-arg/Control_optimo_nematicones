@@ -21,7 +21,7 @@ campos que no se pudieron confirmar se quitaron de la entrada y se anotan abajo 
 | AssantoSmythXia2012 | 2012 | 10.1142/S0218863512500336 | VERIFICADA | Repositorio Edinburgh (vol. 21, n. 3, art. 1250033) |  |
 | PanayotarosMarchant2014 | 2014 |  | VERIFICADA | Repositorio UOW (Physica D 268, 106-117) |  |
 | MacNeilSmythAssanto2014 | 2014 | 10.1016/j.physd.2014.06.005 | VERIFICADA (Etapa 2) | PDF publicado (ref. 9); repositorios UOW y TUNI (Physica D 284, 1-15) | DOI tal como figura en la lista de referencias del PDF de AMOP 2024 (ref. [9]). |
-| BorgnaPanayotarosRialSanchez2018 | 2018 |  | VERIFICADA (campos incluidos) | registro de la Biblioteca Digital (bdu.siu.edu.ar, paper_09517715_v31_n4_p1535) | Confirmados: Nonlinearity 31(4), página inicial 1535, 2018. Página final y DOI NO confirmados: se quitaron del .bib; completar por las autoras (es un trabajo propio). |
+| BorgnaPanayotarosRialSanchez2018 | 2018 |  | VERIFICADA (campos incluidos) | registro de la Biblioteca Digital (bdu.siu.edu.ar, paper_09517715_v31_n4_p1535); lista de referencias de AMOP 2024 | Confirmados: Nonlinearity 31(4), 1535–1559 (2018); el rango de páginas es el de la referencia [4] del PDF publicado de AMOP 2024. DOI NO confirmado: no se incluye; completar por las autoras. |
 | BorgnaPanayotarosRialSanchez2020 | 2020 |  | VERIFICADA (campos incluidos) | repositorio UChile; portal MaRDI; PDF en IIMAS-UNAM | Confirmados: Physica D, vol. 408, 2020. El número de artículo NO se confirmó: se quitó del .bib; completar por las autoras. La lista de referencias de AMOP 2024 da otros datos (379(30), 1705–1714), que no corresponden a esta revista. |
 | SanchezBorgnaRial2024 | 2024 | 10.1007/s00245-024-10173-y | VERIFICADA (Etapa 2) | PDF publicado; registro BVB (AMO 90, art. 31) | DOI, volumen y número de artículo leídos en la primera página del PDF publicado (`Paper AMOP publicado.pdf`). |
 | BaudouinKavianPuel2005 | 2005 | 10.1016/j.jde.2005.04.006 | VERIFICADA | Registro zbMATH 1109.35094; HAL |  |
@@ -46,9 +46,9 @@ campos que no se pudieron confirmar se quitaron de la entrada y se anotan abajo 
 | Trefethen2000 | 2000 | 978-0-89871-465-4 | VERIFICADA | MathWorks (academia); pagina de Trefethen |  |
 | KassamTrefethen2005 | 2005 |  | VERIFICADA | PDF de Oxford (Trefethen); libmast |  |
 | BergouniouxItoKunisch1999 | 1999 |  | VERIFICADA | Academia.edu; HAL hal-00023011; ACNP |  |
-| Trotter1959 | 1959 | 10.1090/S0002-9939-1959-0108732-6 | VERIFICADA (Etapa 2) | AMS (DOI); JSTOR (10.2307/2033649, mencionado) | Se quitó el campo `number` (no verificado). |
-| McLachlanQuispel2002 | 2002 | 10.1017/S0962492902000053 | VERIFICADA | Cambridge (PDF y pagina del articulo) |  |
 | Harris2020 | 2020 | 10.1038/s41586-020-2649-2 | VERIFICADA | PubMed; PMC; arXiv 2006.10256 |  |
 | Virtanen2020 | 2020 | 10.1038/s41592-019-0686-2 | VERIFICADA | PubMed; PMC; arXiv 1907.10121 |  |
+| Trotter1959 | 1959 | 10.1090/S0002-9939-1959-0108732-6 | VERIFICADA (Etapa 2) | AMS (DOI); JSTOR (10.2307/2033649, mencionado) | Se quitó el campo `number` (no verificado). |
+| McLachlanQuispel2002 | 2002 | 10.1017/S0962492902000053 | VERIFICADA | Cambridge (PDF y pagina del articulo) |  |
 
 Total de referencias citadas: 41.

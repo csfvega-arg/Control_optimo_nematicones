@@ -219,6 +219,21 @@ No los movimos porque no estaban en D9.
   `art_free_slope.tex`; `run_all.py` incluye `exp_09`, `exp_10` y este script.
 - `compilar.sh` y README: `lmodern` agregado a los requisitos (pedido del Coordinador).
 
+## Pasada de estilo de v2
+
+Informe del agente de estilo en `INFORME_ESTILO_v2.md` (31 hallazgos). Se aplicaron los que eran errores o
+ambigüedades reales: el rango de la razón del ajuste cuadrático en §7.8 (4.6–5.8, no "5–6"); la frase del
+Apéndice A sobre la violación de la cota (la tabla muestra que crece al bajar δt hacia el valor g/β del problema
+penalizado sin splitting, no que lo alcance); la redacción de la fila (b), κ = 10⁻⁵ de la tabla de κ (sin marca
+porque los dos controles difieren menos que el umbral, aunque L-BFGS-B no llegó a la tolerancia); el
+multiplicador continuo del Remark 4.5 pasó de μ a λ para no chocar con los autovalores μ_k; `x₀` → `δ₀` en la
+tabla de regularidad; división de un párrafo largo de §7.6; detalles de inglés. No se aplicaron: el reparo al
+Lema 4.7 (el enunciado es correcto: el soporte de η es un compacto contenido en (a₋, b₊), también si a₋ = 0 o
+b₊ = ζ), dos hallazgos que ya estaban resueltos en v1 (símbolo del espacio de variaciones; constantes α, γ), y
+los renombres de `R` y `λ` del texto del borrador. Las cifras del texto que no están en una tabla del artículo
+(hallazgos 6–11 de ese informe) salen de las salidas guardadas en `resultados/`, que se distribuyen con el
+artículo.
+
 ## Lo que no se hizo
 
 - **Extensión:** 34 páginas de cuerpo en lugar de ≈ 32 (ver arriba).

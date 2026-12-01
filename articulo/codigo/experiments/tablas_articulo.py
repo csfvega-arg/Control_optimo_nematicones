@@ -148,7 +148,7 @@ def table_regularity():
     n_a = len([e for e in common if e[0] == "a"])
     n_b = len([e for e in common if e[0] == "b"])
     io.write_latex_table(TAB / "art_regularity.tex",
-                         ["$n_{c}$", "(a): $\\max|x_{0}|$", "(a): $\\max|\\dot q_{\\rm fit}|$", "(b): $\\max|x_{0}|$",
+                         ["$n_{c}$", "(a): $\\max|\\delta_{0}|$", "(a): $\\max|\\dot q_{\\rm fit}|$", "(b): $\\max|\\delta_{0}|$",
                           "(b): $\\max|\\dot q_{\\rm fit}|$", "(b): $\\int g$", "(b): $\\Delta(|g_{\\rm l}|+|g_{\\rm r}|)$"],
                          rows, align="rrrrrrr",
                          comment=f"Regularity at the contact sets under refinement (from exp_09_regularidad); maxima over the {n_a} ends of case (a) "
