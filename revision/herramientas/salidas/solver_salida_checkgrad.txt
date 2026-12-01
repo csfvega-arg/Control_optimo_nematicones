@@ -1,0 +1,21 @@
+solver_independiente.py -- --caso checkgrad
+
+=== CASO checkgrad: scipy.optimize.check_grad (gradiente discreto vs dif. finitas del J discreto) ===
+  nz=12, N=16, kappa=0.05, q RUGOSO (seno + ruido de semilla fija); epsilon FD = 1e-6 (adelantada).
+  El gradiente es el del adjunto CONTINUO discretizado: difiere del J discreto por O((h/sub)^p) (p=4 rk4, p=2 strang);
+  se muestra como decrece al subir 'sub'. (El piso ~2e-6 con interp=linear es el error de la dif. finita adelantada.)
+  esquema  interp   sub  |g_adj-g_FD|_2    |g|_2       rel
+  rk4      linear     2        6.73e-05    0.951   7.1e-05
+  rk4      linear     4        4.89e-06    0.951   5.1e-06
+  rk4      linear     8        2.43e-06    0.951   2.6e-06
+  rk4      cubic      2        2.78e-03    0.991   2.8e-03
+  rk4      cubic      4        2.23e-04    0.991   2.3e-04
+  rk4      cubic      8        1.53e-05    0.991   1.5e-05
+  strang   linear     8        1.91e-04    0.951   2.0e-04
+  strang   linear    16        4.81e-05    0.951   5.1e-05
+  strang   linear    32        1.26e-05    0.951   1.3e-05
+  strang   cubic      8        1.68e-03    0.991   1.7e-03
+  strang   cubic     16        4.19e-04    0.991   4.2e-04
+  strang   cubic     32        1.04e-04    0.991   1.1e-04
+
+tiempo total: 5.4 s
