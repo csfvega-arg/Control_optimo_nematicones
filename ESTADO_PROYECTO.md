@@ -1,8 +1,8 @@
 # Estado del proyecto (lo mantiene el Coordinador)
 
-ronda_de_revision: 0 de 3
-fase: RONDA_1_REDACCION (el Grupo 1 prepara v1; el Grupo 2 prepara sus herramientas de revisión)
-actualizado: 2026-12-01T18:55Z
+ronda_de_revision: 1 de 3
+fase: RONDA_1_REVISION (el Grupo 2 revisa v1; el Grupo 1 espera el informe)
+actualizado: 2026-12-01T22:05Z
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -107,11 +107,15 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 - 2026-12-01 18:50Z — Informe de avance del Grupo 1: secciones 1–6 redactadas y compilando; Prop. 1.5.1 confirmada y demostrada, con algoritmo Armijo y teorema de convergencia. Dos hallazgos nuevos suyos: (1) el Teo. C¹+C² del borrador es **falso** si el valor prescrito en un extremo está sobre una cota (contraejemplo: g≡0, q₀<q_ζ=M da una recta con pendiente no nula en ζ); se agrega la hipótesis m<q₀<M (y m<q_ζ<M) y un Remark; (2) regularidad ampliada q*∈W^{2,∞}, q̈*=−g·χ_A, con signo de g en el conjunto de contacto. Acepté ambos como dirección de trabajo; quedan sujetos a la verificación del Grupo 2.
 - Puntos que el Grupo 2 debe mirar con especial cuidado en v1: (i) el teorema de convergencia del gradiente proyectado con Armijo (tasa O(k^{-1/2}), hipótesis u₀∈H²): ¿está demostrada la continuidad Lipschitz de J' que usa?; (ii) el lema de la condición natural q̇*(ζ)=0 con extremo libre cuando q*(ζ) está sobre una cota; (iii) el contraejemplo y las hipótesis nuevas del Teo. C¹+C²; (iv) la regularidad W^{2,∞}.
 
+- 2026-12-01 18:56Z — Grupo 2: herramientas independientes completas (`revision/herramientas/`). Su solver muestra que el gemelo (S3) no recupera q_ref punto a punto (problema inverso mal condicionado). **Ajuste del plan:** S3 reporta J, residuo de optimalidad y ‖q−q_ref‖ por separado y no afirma recuperación del control si no ocurre.
+- 2026-12-01 22:05Z — **v1 LISTA_PARA_REVISION** (commit `2bf6ad8`). Verificado por el Coordinador: pusheada; `./compilar.sh v1` compila desde cero los dos PDFs (40 pp. cada uno, sin referencias ni citas indefinidas). Nota de entorno: hace falta además el paquete apt `lmodern`. Simulaciones S1–S8 presentes según el Grupo 1. Avisé al Grupo 2 con prioridades de revisión: matemática nueva (teorema de convergencia, condición natural, hipótesis del Teo. C¹+C², W^{2,∞}), Remark de AMOP, reproducción de S1/gemelo/caja, honestidad de los experimentos con resultados no favorables, bibliografía y extensión.
+- Resultados no favorables declarados por el Grupo 1 en v1 (a evaluar en la revisión): gemelo sin recuperación de q_ref; Algoritmo 1 monótono pero lento y casos sin convergencia para κ ≤ 1e-4; barrido puro convergente solo para κ ≳ 65; haz gaussiano con 18–36 % del cambio de ancho; dominio R=20 no convergido (J* varía 4.3 % con R=40); caja activa caso (b) con un solo método convergido; sin independencia de malla en sentido fuerte.
+
 ## 5. Pendientes
 
-- Grupo 1: v1 completa según 1.2–1.5 (prioridad: código corregido + S1 antes de escribir resultados).
-- Grupo 2: preparar verificación independiente del adjunto (deducción + código propio) y un guion de revisión, mientras espera v1.
-- Coordinador: verificar compilación y push de v1 y avisar al Grupo 2.
+- Grupo 2: informe `revision/revision_v1.md` con veredicto.
+- Grupo 1: en espera del informe; mientras tanto puede adelantar lo listado en `articulo/PENDIENTES.md` que no dependa de la revisión.
+- Coordinador: leer el informe y decidir (otra ronda o versión final); evaluar recorte de extensión (40 pp.).
 
 ## 6. Pendientes para la autora
 
