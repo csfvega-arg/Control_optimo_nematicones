@@ -6,3 +6,43 @@ N=64 workers=4: state solve 0.25 s (store 0.23 s), full gradient (state+adjoint)
 N=128 workers=1: state solve 0.97 s (store 0.93 s), full gradient (state+adjoint) 1.30 s
 N=128 workers=4: state solve 0.86 s (store 1.02 s), full gradient (state+adjoint) 1.45 s
 N=256 workers=1: state solve 3.87 s (store 3.94 s), full gradient (state+adjoint) 7.40 s
+N=256 workers=4: state solve 4.90 s (store 4.83 s), full gradient (state+adjoint) 7.79 s
+(section 1 took 108 s)
+
+===== section 2: sec2_tracking_scale =====
+u0 mass ||u0||^2 = 736.61757;  ||u1||^2 = 736.61757; N=128
+q=5                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=4.21984e+00   ||u[q](zeta)||^2=736.61757   T/||u1||^2=5.7287e-03   regulariser int qdot^2=0.0000
+q=4.2                    T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=8.61865e+01   ||u[q](zeta)||^2=736.61757   T/||u1||^2=1.1700e-01   regulariser int qdot^2=0.0000
+q=6                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=1.74743e+02   ||u[q](zeta)||^2=736.61757   T/||u1||^2=2.3722e-01   regulariser int qdot^2=0.0000
+q=7                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=4.76128e+02   ||u[q](zeta)||^2=736.61757   T/||u1||^2=6.4637e-01   regulariser int qdot^2=0.0000
+q=8                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=8.12441e+02   ||u[q](zeta)||^2=736.61757   T/||u1||^2=1.1029e+00   regulariser int qdot^2=0.0000
+q=9                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=1.13846e+03   ||u[q](zeta)||^2=736.61757   T/||u1||^2=1.5455e+00   regulariser int qdot^2=0.0000
+q=5+sin(2 pi z/zeta)     T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=1.76854e+00   ||u[q](zeta)||^2=736.61757   T/||u1||^2=2.4009e-03   regulariser int qdot^2=3.9465
+q_ref                    T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=0.00000e+00   ||u[q](zeta)||^2=736.61757   T/||u1||^2=0.0000e+00   regulariser int qdot^2=2.8060
+(section 2 took 9 s)
+
+===== section 3: sec3_resolution =====
+[q_ref] nz=400: rel L2 diff u(zeta), N=64 vs N=256: 3.945e-09
+[q_ref] nz=400: rel L2 diff u(zeta), N=128 vs N=256: 1.577e-14
+[q=7] nz=400: rel L2 diff u(zeta), N=64 vs N=256: 1.918e-09
+[q=7] nz=400: rel L2 diff u(zeta), N=128 vs N=256: 1.575e-14
+[q_ref] N=128, nc=50: rel L2 diff u(zeta), nz=200 vs nz=800: 3.061e-07
+[q_ref] N=128, nc=50: rel L2 diff u(zeta), nz=400 vs nz=800: 1.804e-08
+[q=7] N=128, nc=50: rel L2 diff u(zeta), nz=200 vs nz=800: 1.273e-07
+[q=7] N=128, nc=50: rel L2 diff u(zeta), nz=400 vs nz=800: 7.501e-09
+(section 3 took 18 s)
+
+===== section 4: sec4_E1_short =====
+E1 short run: N=64, kappa=0.001, bc=free, start q=5: J(start)=4.21984e+00; J(q_ref)=2.80605e-03 (tracking 0, regulariser 2.80605e-03)
+fbsm eta=1   : J_final=1.54566e+02 (track 1.545e+02, reg 2.000e-02) residual=1.789e+01 ||q-q_ref||_L2=2.232 inf=1.645 state/adjoint solves=60/60 J-increases=30 iters=59 time=24s
+    J history (first 12): 4.220e+00, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02
+    J history (last 5): 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02
+fbsm eta=0.1 : J_final=1.54085e+01 (track 1.540e+01, reg 5.265e-03) residual=3.016e+00 ||q-q_ref||_L2=1.286 inf=1.120 state/adjoint solves=60/60 J-increases=15 iters=59 time=23s
+    J history (first 12): 4.220e+00, 6.029e-01, 1.813e-01, 1.337e+01, 5.092e+00, 9.261e-01, 6.841e-02, 1.437e+01, 5.672e+00, 1.162e+00, 2.878e-02, 1.501e+01
+    J history (last 5): 1.541e+01, 6.287e+00, 1.431e+00, 1.880e-02, 1.541e+01
+fbsm Armijo  : J_final=7.75712e-03 (track 7.348e-03, reg 4.090e-04) residual=5.187e+00 ||q-q_ref||_L2=1.041 inf=0.766 state/adjoint solves=701/60 J-increases=0 iters=59 time=174s
+    J history (first 12): 4.220e+00, 1.495e+00, 2.894e-02, 1.182e-02, 1.033e-02, 1.029e-02, 9.946e-03, 9.220e-03, 8.405e-03, 8.306e-03, 8.299e-03, 8.283e-03
+    J history (last 5): 7.800e-03, 7.795e-03, 7.778e-03, 7.774e-03, 7.757e-03
+SPG-H1       : J_final=3.26171e-04 (track 4.092e-05, reg 2.852e-04) residual=3.471e-01 ||q-q_ref||_L2=0.890 inf=0.689 state/adjoint solves=95/60 J-increases=12 iters=59 time=32s
+    J history (first 12): 4.220e+00, 1.707e-01, 2.300e-01, 1.094e-02, 9.648e-03, 9.646e-03, 9.640e-03, 3.604e-02, 3.833e-02, 9.067e-03, 5.773e-04, 5.768e-04
+    J history (last 5): 3.287e-04, 3.308e-04, 3.274e-04, 3.274e-04, 3.262e-04

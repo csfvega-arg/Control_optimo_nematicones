@@ -54,3 +54,18 @@ def test_stationarity_residual_vanishes_when_g_zero(make_problem):
     qc = np.full(26, 5.0)
     P2 = ControlProblem(P.cfg, P.u0, make_target(P.cfg, P.grid, P.u0, qc), grid=P.grid)
     assert stationarity_residual(P2, qc) < 1e-10
+
+
+@pytest.mark.parametrize("bc", ["free", "fixed"])
+def test_phi_is_descent_direction(make_problem, bc):
+    """d = Phi(q) - q satisfies J'(q)[d] <= -2 kappa ||d||_K^2 (also with active constraints)."""
+    from nematicon_oc.optim import _phi_direction
+
+    P = make_problem(N=32, nz=100, nc=25, bc=bc, kappa=1e-3)
+    rng = np.random.default_rng(2)
+    for scale in (0.2, 1.0, 3.0):
+        q = P.enforce_bc(5.0 + scale * np.cumsum(rng.standard_normal(26)) / 5.0)
+        q[P.free] = np.clip(q[P.free], P.cfg.m, P.cfg.M)
+        J, grad, _ = P.value_and_grad(q)
+        d, res, _ = _phi_direction(P, q, grad)
+        assert float(grad @ d) <= -2 * P.cfg.kappa * res**2 * (1 - 1e-9) - 0.0 or res < 1e-12
