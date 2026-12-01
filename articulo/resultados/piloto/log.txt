@@ -4,3 +4,37 @@ Pilot (quick=True), sections (1, 2, 3, 4, 5)
 N=64 workers=1: state solve 0.22 s (store 0.23 s), full gradient (state+adjoint) 0.43 s
 N=64 workers=4: state solve 0.23 s (store 0.24 s), full gradient (state+adjoint) 0.37 s
 N=128 workers=1: state solve 0.89 s (store 0.95 s), full gradient (state+adjoint) 1.45 s
+N=128 workers=4: state solve 1.06 s (store 0.99 s), full gradient (state+adjoint) 1.65 s
+(section 1 took 23 s)
+
+===== section 2: sec2_tracking_scale =====
+u0 mass ||u0||^2 = 736.61757;  ||u1||^2 = 736.61757; N=64
+q=5                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=4.21984e+00   ||u[q](zeta)||^2=736.61757   T/||u1||^2=5.7287e-03   regulariser int qdot^2=0.0000
+q=4.2                    T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=8.61865e+01   ||u[q](zeta)||^2=736.61757   T/||u1||^2=1.1700e-01   regulariser int qdot^2=0.0000
+q=6                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=1.74743e+02   ||u[q](zeta)||^2=736.61757   T/||u1||^2=2.3722e-01   regulariser int qdot^2=0.0000
+q=7                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=4.76128e+02   ||u[q](zeta)||^2=736.61757   T/||u1||^2=6.4637e-01   regulariser int qdot^2=0.0000
+q=8                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=8.12441e+02   ||u[q](zeta)||^2=736.61757   T/||u1||^2=1.1029e+00   regulariser int qdot^2=0.0000
+q=9                      T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=1.13846e+03   ||u[q](zeta)||^2=736.61757   T/||u1||^2=1.5455e+00   regulariser int qdot^2=0.0000
+q=5+sin(2 pi z/zeta)     T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=1.76854e+00   ||u[q](zeta)||^2=736.61757   T/||u1||^2=2.4009e-03   regulariser int qdot^2=3.9465
+q_ref                    T(q)=||u[q](zeta)-u[q_ref](zeta)||^2=0.00000e+00   ||u[q](zeta)||^2=736.61757   T/||u1||^2=0.0000e+00   regulariser int qdot^2=2.8060
+(section 2 took 2 s)
+
+===== section 3: sec3_resolution =====
+[q_ref] nz=400: rel L2 diff u(zeta), N=32 vs N=128: 5.401e-04
+[q_ref] nz=400: rel L2 diff u(zeta), N=64 vs N=128: 3.945e-09
+[q=7] nz=400: rel L2 diff u(zeta), N=32 vs N=128: 4.365e-04
+[q=7] nz=400: rel L2 diff u(zeta), N=64 vs N=128: 1.918e-09
+[q_ref] N=64, nc=50: rel L2 diff u(zeta), nz=200 vs nz=800: 3.061e-07
+[q_ref] N=64, nc=50: rel L2 diff u(zeta), nz=400 vs nz=800: 1.804e-08
+[q=7] N=64, nc=50: rel L2 diff u(zeta), nz=200 vs nz=800: 1.273e-07
+[q=7] N=64, nc=50: rel L2 diff u(zeta), nz=400 vs nz=800: 7.501e-09
+(section 3 took 4 s)
+
+===== section 4: sec4_E1_short =====
+E1 short run: N=32, kappa=0.001, bc=free, start q=5: J(start)=4.21984e+00; J(q_ref)=2.80605e-03 (tracking 0, regulariser 2.80605e-03)
+fbsm eta=1   : J_final=8.06293e+02 (track 8.061e+02, reg 1.800e-01) residual=1.789e+01 ||q-q_ref||_L2=7.069 inf=3.957 state/adjoint solves=21/21 J-increases=11 iters=20 time=4s
+    J history (first 12): 4.220e+00, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02
+    J history (last 5): 8.063e+02, 1.546e+02, 8.063e+02, 1.546e+02, 8.063e+02
+fbsm eta=0.1 : J_final=6.28779e+00 (track 6.285e+00, reg 2.409e-03) residual=3.385e+00 ||q-q_ref||_L2=1.170 inf=0.999 state/adjoint solves=21/21 J-increases=5 iters=20 time=3s
+    J history (first 12): 4.220e+00, 6.029e-01, 1.813e-01, 1.337e+01, 5.092e+00, 9.261e-01, 6.840e-02, 1.437e+01, 5.672e+00, 1.162e+00, 2.877e-02, 1.501e+01
+    J history (last 5): 6.239e+00, 1.405e+00, 1.400e-02, 1.542e+01, 6.288e+00

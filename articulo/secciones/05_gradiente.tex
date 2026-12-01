@@ -35,6 +35,8 @@ Let $u_{0},u_{1}\in H^{1}(\R^{2})$, $q\in\Qg$, and let $w[q]:=w_{g[q]}$ be defin
 \]
 \end{proof}
 
+We stress that Corollary~\ref{co: q*_optimo_variacional} gives uniqueness of $\Phi(q)$ for a \emph{frozen} $g=g[q]$ only. The reduced cost $\J$ is not convex, so problem \eqref{probl_var} may have several solutions, and a fixed point of $\Phi$ is a stationary point of $\J$ on $\Qg$, not necessarily a global minimizer.
+
 Thus the relaxed sweep $q_{k+1}=q_{k}+\eta_{k}\,(\Phi(q_{k})-q_{k})$, $\eta_{k}\in(0,1]$, is the gradient projection method of Goldstein and Levitin--Polyak \cite{Goldstein1964,LevitinPolyak1966,Bertsekas1976} in the Hilbert space $(\Vz,a)$, in its feasible-direction form: the direction $d_{k}=\Phi(q_{k})-q_{k}$ is a descent direction, $\|d_{k}\|_{a}$ is a measure of stationarity, and the iterates remain admissible because $\Qg$ is convex. We choose $\eta_{k}$ by backtracking (Armijo rule), which leads to Algorithm~\ref{alg:psg}.
 
 \begin{algorithm}[t]
