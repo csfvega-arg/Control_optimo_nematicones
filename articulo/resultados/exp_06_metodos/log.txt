@@ -65,3 +65,55 @@ E6 problem B pg_L2: J=2.814606e-03 (J-Jmin=1.86e-03) rho/rho0=7.62e-01 solves=12
 [cache] B_fbsm_armijo_plain
 [cache] B_fbsm_armijo
 E6 warm vs plain Armijo (problem B): plain 99 iterations: J=9.820052e-03, state/adjoint solves 1211/100 (12.1 state solves per gradient); warm at iteration 99: J=9.820052e-03, solves 209/100 (2.1 per gradient)
+=== E6 quick=False problem=None ===
+[cache] A_fbsm_eta1
+[cache] A_fbsm_eta01
+[cache] A_fbsm_armijo
+[cache] A_spg_H1
+[cache] A_lbfgsb
+[cache] A_pg_L2
+[cache] B_fbsm_eta1
+[cache] B_fbsm_eta01
+[cache] B_fbsm_armijo
+[cache] B_spg_H1
+[cache] B_lbfgsb
+[cache] B_pg_L2
+[cache] A_fbsm_eta1
+[cache] A_fbsm_eta01
+[cache] A_fbsm_armijo
+[cache] A_spg_H1
+[cache] A_lbfgsb
+[cache] A_pg_L2
+[cache] B_fbsm_eta1
+[cache] B_fbsm_eta01
+[cache] B_fbsm_armijo
+[cache] B_spg_H1
+[cache] B_lbfgsb
+[cache] B_pg_L2
+[cache] A_fbsm_eta1
+[cache] A_fbsm_eta01
+[cache] A_fbsm_armijo
+[cache] A_spg_H1
+[cache] A_lbfgsb
+[cache] A_pg_L2
+E6 problem A fbsm_eta1: J=1.921450e+02 (J-Jmin=1.81e+02) rho/rho0=4.90e+00 solves=600+600 J-increases=300 |dq|_inf vs best(spg_H1)=4.00e+00
+E6 problem A fbsm_eta01: J=1.618757e+01 (J-Jmin=4.60e+00) rho/rho0=1.05e+00 solves=600+600 J-increases=299 |dq|_inf vs best(spg_H1)=2.95e+00
+E6 problem A fbsm_armijo: J=1.158902e+01 (J-Jmin=3.03e-05) rho/rho0=1.02e-02 solves=1203+600 J-increases=0 |dq|_inf vs best(spg_H1)=4.44e-03
+E6 problem A spg_H1: J=1.158899e+01 (J-Jmin=0.00e+00) rho/rho0=3.42e-08 solves=401+305 J-increases=50 |dq|_inf vs best(spg_H1)=0.00e+00
+E6 problem A lbfgsb: J=1.158899e+01 (J-Jmin=1.42e-14) rho/rho0=1.61e-06 solves=85+86 J-increases=0 |dq|_inf vs best(spg_H1)=1.42e-06
+E6 problem A pg_L2: J=1.158899e+01 (J-Jmin=1.03e-09) rho/rho0=6.45e-05 solves=1198+600 J-increases=0 |dq|_inf vs best(spg_H1)=5.37e-05
+[cache] B_fbsm_eta1
+[cache] B_fbsm_eta01
+[cache] B_fbsm_armijo
+[cache] B_spg_H1
+[cache] B_lbfgsb
+[cache] B_pg_L2
+E6 problem B fbsm_eta1: J=1.527368e+02 (J-Jmin=1.53e+02) rho/rho0=4.00e+00 solves=600+600 J-increases=300 |dq|_inf vs best(lbfgsb)=1.27e+00
+E6 problem B fbsm_eta01: J=1.495541e+01 (J-Jmin=1.50e+01) rho/rho0=7.47e-01 solves=600+600 J-increases=150 |dq|_inf vs best(lbfgsb)=7.63e-01
+E6 problem B fbsm_armijo: J=5.866857e-03 (J-Jmin=4.92e-03) rho/rho0=7.55e-01 solves=1209+600 J-increases=0 |dq|_inf vs best(lbfgsb)=3.31e-01
+E6 problem B spg_H1: J=9.514160e-04 (J-Jmin=2.07e-14) rho/rho0=7.83e-07 solves=265+175 J-increases=43 |dq|_inf vs best(lbfgsb)=1.14e-06
+E6 problem B lbfgsb: J=9.514160e-04 (J-Jmin=0.00e+00) rho/rho0=8.68e-07 solves=227+228 J-increases=0 |dq|_inf vs best(lbfgsb)=0.00e+00
+E6 problem B pg_L2: J=2.814606e-03 (J-Jmin=1.86e-03) rho/rho0=7.62e-01 solves=1200+600 J-increases=0 |dq|_inf vs best(lbfgsb)=2.75e-01
+[cache] B_fbsm_armijo_plain
+[cache] B_fbsm_armijo
+E6 warm vs plain Armijo (problem B): plain 99 iterations: J=9.820052e-03, state/adjoint solves 1211/100 (12.1 state solves per gradient); warm at iteration 99: J=9.820052e-03, solves 209/100 (2.1 per gradient)

@@ -47,3 +47,45 @@ v_fbsm_armijo_nc25: J=1.250632e+01 T=1.238e+01 rho=8.253e-02 (rho/rho0=1.30e+00)
 v_pg_L2_nc50: J=1.159611e+01 T=1.115e+01 rho=8.782e-05 (rho/rho0=9.82e-04) solves=571/286 increases=0 time=381s stop=tol
 v_spg_H1_nc25: J=1.162670e+01 T=1.123e+01 rho=4.043e-02 (rho/rho0=6.39e-01) solves=410/300 increases=44 time=295s stop=max_iter
 v_lbfgsb_nc25: J=1.162438e+01 T=1.121e+01 rho=1.364e-05 (rho/rho0=2.16e-04) solves=47/48 increases=0 time=38s stop=`callback` raised `StopIteration`.
+v_pg_L2_nc25: J=1.162438e+01 T=1.121e+01 rho=5.148e-05 (rho/rho0=8.14e-04) solves=524/262 increases=0 time=333s stop=tol
+=== E5 part=assemble item=None quick=False ===
+[cache] iii_0
+[cache] iii_1
+[cache] iii_2
+[cache] iii_3
+[cache] iii_4
+[cache] iii_5
+[cache] iii_6
+E5(iii) (N,nz,nc)=(64,400,100): J*=9.51415988e-04 (J*-J*_fine=-9.84e-09); |q*-q*_fine|_inf=3.243e-04, K-norm 1.651e-02; rho/rho0=7.8e-07; gradients 175
+E5(iii) (N,nz,nc)=(128,400,100): J*=9.51415988e-04 (J*-J*_fine=-9.84e-09); |q*-q*_fine|_inf=3.247e-04, K-norm 1.651e-02; rho/rho0=9.0e-07; gradients 168
+E5(iii) (N,nz,nc)=(64,800,100): J*=9.51415979e-04 (J*-J*_fine=-9.84e-09); |q*-q*_fine|_inf=3.246e-04, K-norm 1.651e-02; rho/rho0=9.8e-07; gradients 150
+E5(iii) (N,nz,nc)=(64,800,200): J*=9.51425823e-04 (J*-J*_fine=+0.00e+00); |q*-q*_fine|_inf=0.000e+00, K-norm 0.000e+00; rho/rho0=4.1e-07; gradients 206
+E5(iii) (N,nz,nc)=(64,400,50): J*=9.51382956e-04 (J*-J*_fine=-4.29e-08); |q*-q*_fine|_inf=1.270e-03, K-norm 3.692e-02; rho/rho0=5.4e-07; gradients 117
+E5(iii) (N,nz,nc)=(64,200,50): J*=9.51383095e-04 (J*-J*_fine=-4.27e-08); |q*-q*_fine|_inf=1.270e-03, K-norm 3.692e-02; rho/rho0=5.9e-07; gradients 134
+E5(iii) (N,nz,nc)=(64,100,25): J*=9.51353701e-04 (J*-J*_fine=-7.21e-08); |q*-q*_fine|_inf=4.887e-03, K-norm 7.576e-02; rho/rho0=1.9e-07; gradients 159
+[cache] iv_R20
+[cache] iv_R30
+[cache] iv_R40
+E5(iv) R=20: J*=9.51415988e-04 (relative difference vs R=40: 4.32e-02); |q*-q*_R40|_inf=9.205e-03; rho/rho0=7.8e-07
+E5(iv) R=30: J*=9.15083881e-04 (relative difference vs R=40: 3.38e-03); |q*-q*_R40|_inf=7.688e-04; rho/rho0=2.5e-07
+E5(iv) R=40: J*=9.12002014e-04 (relative difference vs R=40: 0.00e+00); |q*-q*_R40|_inf=0.000e+00; rho/rho0=9.7e-07
+[cache] v_fbsm_armijo_nc25
+[cache] v_fbsm_armijo_nc50
+[cache] v_fbsm_armijo_nc100
+[cache] v_fbsm_armijo_nc200
+[cache] v_spg_H1_nc25
+[cache] v_spg_H1_nc50
+[cache] v_spg_H1_nc100
+[cache] v_spg_H1_nc200
+[cache] v_lbfgsb_nc25
+[cache] v_lbfgsb_nc50
+[cache] v_lbfgsb_nc100
+[cache] v_lbfgsb_nc200
+[cache] v_pg_L2_nc25
+[cache] v_pg_L2_nc50
+[cache] v_pg_L2_nc100
+[cache] v_pg_L2_nc200
+E5(v) fbsm_armijo: nc=25: 300 grads / 904 solves (NOT reached, rho/rho0=1.3e+00); nc=50: 300 grads / 904 solves (NOT reached, rho/rho0=9.0e-01); nc=100: 300 grads / 905 solves (NOT reached, rho/rho0=4.6e-01); nc=200: 300 grads / 905 solves (NOT reached, rho/rho0=4.4e-01)
+E5(v) spg_H1: nc=25: 300 grads / 710 solves (NOT reached, rho/rho0=6.4e-01); nc=50: 222 grads / 520 solves; nc=100: 300 grads / 702 solves (NOT reached, rho/rho0=4.6e-02); nc=200: 288 grads / 656 solves
+E5(v) lbfgsb: nc=25: 48 grads / 95 solves; nc=50: 49 grads / 97 solves; nc=100: 52 grads / 103 solves; nc=200: 89 grads / 177 solves
+E5(v) pg_L2: nc=25: 262 grads / 786 solves; nc=50: 286 grads / 857 solves; nc=100: 300 grads / 898 solves (NOT reached, rho/rho0=2.8e-02); nc=200: 300 grads / 898 solves (NOT reached, rho/rho0=5.9e-01)

@@ -1,0 +1,30 @@
+{
+  "experiment": "exp_08_libre",
+  "quick": false,
+  "N": 64,
+  "nz": "4 nc",
+  "bc": "free",
+  "cases": [
+    [
+      "e1",
+      0.001
+    ],
+    [
+      "e2a",
+      0.01
+    ],
+    [
+      "e2a",
+      0.001
+    ]
+  ],
+  "production": "spg_H1+lbfgsb budget 400 rtol 1e-6",
+  "wall_s": 11.215073318999202,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}

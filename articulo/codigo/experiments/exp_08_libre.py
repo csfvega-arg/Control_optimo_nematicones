@@ -85,7 +85,7 @@ def main(quick=False, cases=None, assemble_only=False, force=False):
                 ax.plot(Z, df["q"], label="fixed", **pl.style(1))
             Z = np.linspace(0, 5, len(q))
             ax.plot(Z, q, label="free", **pl.style(0))
-            ax.set_title({"e1": "E1", "e2a": "E2(a)"}[t] + rf", $\kappa={k:g}$", fontsize=8); ax.set_xlabel(r"$z$")
+            ax.set_title({"e1": "twin", "e2a": "target (a)"}[t] + rf", $\kappa={k:g}$", fontsize=8); ax.set_xlabel(r"$z$")
             rows[cid(t, k)] = row
             log(f"E8 {t} kappa={k:g}: free: J={s['J']:.4e} T={s['T']:.4e} q(zeta)={q[-1]:.4f} |qdot(zeta)|={sl:.3e} (Delta|g(zeta)|/2 = {pred:.3e}, g(zeta)={gz:.3e}) "
                 f"| fixed: " + (f"J={row['J_fixed']:.4e} T={row['T_fixed']:.4e}" if "J_fixed" in row else "n/a"))

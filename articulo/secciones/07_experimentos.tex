@@ -160,9 +160,55 @@ so that $w(0)=w_{0}/\sqrt2\approx2.121$. The amplitude $a=1.992$ is chosen so th
 Table~\ref{tab:physical} and Figure~\ref{fig:physical} summarize the results. The optimal controls reduce the tracking term by $21\%$ to $44\%$ with respect to the uncontrolled propagation, and they move the output width in the desired direction: the controls that widen the beam first raise the bias field, which weakens the nonlinear response and lets the beam spread, and the controls that narrow it do the opposite. However, only a fraction of the desired change of width is achieved, between $22\%$ and $36\%$ for the targets at $\pm3\%$ and less than $20\%$ for the target at $+10\%$, for which the control reaches the bounds. Two reasons explain this. On the one hand, the functional measures the $L^{2}$ distance to the target field, including its phase, and not the width. On the other hand, with the bounds $4\le q\le8$, the prescribed values at both ends and a single cell length $\zeta=5$, the bias field has a limited authority over the beam: even the constant controls $q\equiv4.2$ and $q\equiv7$ change the output width only by $-3.3\%$ and $+6.6\%$. We report this experiment as an honest indication of what can and cannot be achieved with this control mechanism in the regime considered; a functional adapted to the width, or longer cells, are natural variants.
 
 \subsection{Free terminal value}\label{sec:exp-free}
-Pending.
+
+We now solve the twin problem of Section~\ref{sec:exp-twin} ($\kappa=10^{-3}$) and the problem with target (a) of Section~\ref{sec:exp-kappa} ($\kappa=10^{-2}$ and $10^{-3}$) in the admissible set $\Qad$, in which the terminal value $q(\zeta)$ is free, with $N=64$. Table~\ref{tab:free} and Figure~\ref{fig:free} compare the results with those obtained with the prescribed value $q(\zeta)=5$. As it must be, since $\Qadz\subset\Qad$, the optimal cost is lower when the terminal value is free, by a factor between $1.9$ and $3.6$ in these examples; the gain comes from the regularization term, because the control is no longer forced to return to the value $5$ at the end of the cell. In the twin problem the optimal control ends at $q(\zeta)=4.39$, and for target (a) it ends at $7.09$ and $6.70$, close to the value $7$ of the control that generates the target. In the three cases both methods converged to the same control.
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Optimal controls with a free and with a prescribed terminal value ($N=64$, $n_{z}=400$, $n_{c}=100$).}}\label{tab:free}
+\input{resultados/tablas/art_free}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{e8_controls}
+\caption{\nuevo{Optimal controls with a free terminal value (solid lines) and with the prescribed terminal value $q(\zeta)=5$ (dashed lines), for the twin problem and for target (a) of Section~\ref{sec:exp-kappa}.}}\label{fig:free}
+\end{figure}
+
+According to Theorem~\ref{th: C1+C2}, with a free terminal value the optimal control satisfies the natural condition $\dot q^{*}(\zeta)=0$. For a piecewise linear control this condition cannot hold exactly; since $\ddot q^{*}=-g$ near $z=\zeta$, the slope in the last cell must be $\dot q_{\Delta}(\zeta^{-})\approx\Delta\,g(\zeta)/2$, that is, the derivative at the midpoint of that cell. Table~\ref{tab:free-slope} shows that the computed slopes agree with this prediction within $1.3\%$, and that they are halved when $\Delta$ is halved, which confirms the natural condition.
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Free terminal value: slope of the computed optimal control in the last cell, compared with the value $\Delta|g(\zeta)|/2$ implied by the natural condition $\dot q^{*}(\zeta)=0$ ($N=64$, $n_{z}=4n_{c}$).}}\label{tab:free-slope}
+\input{resultados/tablas/art_free_slope}
+\end{table}
 \subsection{Convergence with respect to the discretization}\label{sec:exp-convergence}
-Pending.
+
+\paragraph{State and gradient.} For the control $q_{\rm ref}$ of Section~\ref{sec:exp-twin}, the relative $L^{2}$ difference between $u(\zeta)$ computed with $N$ and with $256$ Fourier modes per direction is $5.4\cdot10^{-4}$, $3.9\cdot10^{-9}$ and $1.6\cdot10^{-14}$ for $N=32$, $64$ and $128$ (vortex beam), and $1.3\cdot10^{-3}$, $1.7\cdot10^{-8}$ and $8.8\cdot10^{-16}$ for the Gaussian beam of Section~\ref{sec:exp-physical}; this is the spectral accuracy expected for smooth solutions, and $N=64$ is sufficient for the box $R=20$. Concerning the gradient, the relative difference between the directional derivative computed with \eqref{eq:discrete-gradient} and the derivative of the discrete cost $\J_{h}$ (Richardson extrapolation of centered differences) is $2.4\cdot10^{-7}$, $1.2\cdot10^{-7}$, $1.1\cdot10^{-8}$ and $8.3\cdot10^{-10}$ for $n_{z}=100$, $200$, $400$ and $800$; the observed orders in the last two refinements are $3.4$ and $3.8$, consistent with the fourth-order consistency claimed in Section~\ref{sec:discretization}.
+
+\paragraph{Optimal control.} Table~\ref{tab:conv} shows the optimal value and the optimal control of the twin problem ($\kappa=10^{-3}$, prescribed terminal value) for several discretizations, compared with the finest one. Doubling $N$ or $n_{z}$ has no visible effect. The error is dominated by the control mesh, and it is of second order in $\Delta$: the distance to the reference control is divided by $3.9$ each time $n_{c}$ is doubled. For the default discretization the relative error of the optimal value is $10^{-5}$ and the error of the control is $3\cdot10^{-4}$.
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Twin problem ($\kappa=10^{-3}$, prescribed terminal value): optimal value $J^{*}_{h}$ and optimal control $q^{*}$ for several discretizations, compared with the finest one $(N,n_{z},n_{c})=(64,800,200)$; the last columns are the stationarity measure attained and the number of gradient evaluations of SPG-$H^{1}$.}}\label{tab:conv}
+\resizebox{\textwidth}{!}{\input{resultados/tablas/e5_configs}}
+\end{table}
+
+\paragraph{Size of the computational box.} The problem is posed in $\R^{2}$ and computed in a periodic box, so that the radiation shed by the beam re-enters the domain. Table~\ref{tab:box} repeats the twin problem in the boxes $R=20$, $30$ and $40$ with the same mesh size. The effect of the box is not negligible for $R=20$: the output field for $q\equiv5$ changes by $2.5\%$ in the common region when passing to $R=40$, the optimal value by $4.3\%$, and the optimal control by $9\cdot10^{-3}$ in the sup norm; for $R=30$ these figures drop to $0.08\%$, $0.3\%$ and $8\cdot10^{-4}$. Hence the values reported in the previous sections, computed with $R=20$, are converged with respect to $N$, $n_{z}$ and $n_{c}$ as solutions of the periodic problem in that box, but they approximate the problem in the whole plane only within a few percent. None of the qualitative conclusions depends on this, but a larger box, or absorbing boundary layers, should be used when quantitative predictions for the unbounded problem are needed.
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Influence of the computational box $[-R,R)^{2}$ (same mesh size $2R/N=0.625$) on the twin problem with $\kappa=10^{-3}$: relative differences with respect to $R=40$ of the uncontrolled output (on the common region $[-20,20)^{2}$), of $T(q\equiv5)$ and of the optimal value, and distance between the optimal controls.}}\label{tab:box}
+\resizebox{\textwidth}{!}{\input{resultados/tablas/e5_box}}
+\end{table}
+
+\paragraph{Dependence of the iterations on the control mesh.} Since Algorithm~\ref{alg:psg} is formulated in the function space $\Vz$, its behavior should not depend on the mesh. Table~\ref{tab:mesh} confirms this for problem A of Section~\ref{sec:exp-methods} (target (b) of Section~\ref{sec:exp-kappa}, $\kappa=10^{-2}$, with $n_{z}=800$): the cost after $200$ iterations varies by less than $0.1\%$ between $n_{c}=25$ and $n_{c}=200$, and the median accepted relaxation parameter is the same on the four meshes ($\eta_{k}=1/64$). In contrast, the projected gradient method in the $L^{2}$ metric slows down on the finest mesh, and the number of gradient evaluations that L-BFGS-B needs to reach $\rho\le10^{-3}\rho_{0}$ grows from $48$ to $89$. For SPG-$H^{1}$ the number of evaluations needed to reach that tolerance is erratic (it exceeds the budget of $300$ on two of the four meshes), as can be expected from a non-monotone method with spectral steps, and no conclusion can be drawn from these runs. Algorithm~\ref{alg:psg} itself does not reach the tolerance within the budget on any mesh, in line with the slow convergence discussed in Section~\ref{sec:exp-methods}.
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Dependence on the control mesh for problem A ($N=64$, $n_{z}=800$, at most 300 gradient evaluations). Upper block: cost after 200 iterations. Lower block: number of gradient evaluations needed to reach $\rho\le10^{-3}\rho_{0}$.}}\label{tab:mesh}
+\input{resultados/tablas/art_mesh}
+\end{table}
 
 \subsection{Comparison of methods}\label{sec:exp-methods}
 

@@ -78,7 +78,7 @@ def assemble(out, quick, log):
                 ns = np.maximum(h["n_state"] + h["n_adjoint"], 1)
                 y = np.maximum(h["J"] - Jmin, 1e-16) if ykey == "J" else np.maximum(h["rho"], 1e-16)
                 ax.loglog(ns, y, label=METHODS[m][0], **pl.style(i))
-            ax.set_title("Problem " + name + (" (E2b, $\\kappa=10^{-2}$)" if name == "A" else " (E1, $\\kappa=10^{-3}$)"), fontsize=8)
+            ax.set_title("Problem " + name + (" ($\\kappa=10^{-2}$)" if name == "A" else " ($\\kappa=10^{-3}$)"), fontsize=8)
             ax.set_xlabel("PDE solves (state + adjoint)")
             ax.set_ylabel(r"$J-J_{\min}$" if ykey == "J" else r"$\rho$")
             if ykey == "J":
