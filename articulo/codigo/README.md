@@ -20,7 +20,7 @@ python run_all.py                              # tests + todos los experimentos 
 python run_all.py --pilot                      # además el piloto (experiments/piloto.py)
 ```
 
-**`--quick` es solo una prueba de humo**: usa N=32, presupuestos de 40–60 gradientes y mallas gruesas, los resultados NO están convergidos y no deben interpretarse (p. ej. el cociente |q̇(ζ)|/(Δ|g(ζ)|/2) de E8 sale ~0.23 en vez de ~0.99). Tiempo real medido de `python run_all.py --quick --skip-tests --jobs 4`: 432 s en 4 núcleos (secuencial: varias veces más). Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
+**`--quick` es solo una prueba de humo**: usa N=32, presupuestos de 40–60 gradientes y mallas gruesas, los resultados NO están convergidos y no deben interpretarse (p. ej. el cociente |q̇(ζ)|/(Δ|g(ζ)|/2) de E8 sale ~0.23 en vez de ~0.99). Tiempo real medido de `python run_all.py --quick --skip-tests --jobs 4`: 432 s en 4 núcleos (secuencial: varias veces más); repetida después de los cambios de la ronda 2 (con `exp_09` y `exp_10`): los 11 scripts terminan OK en 406 s. Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
 completos; no deben commitearse). Todas las rutas se resuelven con `pathlib` relativas a la raíz del repositorio. Los experimentos aceptan
 `--quick`; `run_all.py` acepta `--skip-tests`, `--only <subcadena>` y `--pilot`.
 
