@@ -121,6 +121,12 @@ def sci(x: float, digits: int = 2) -> str:
     return f"${mant:.{digits}f}\\cdot 10^{{{e}}}$" if e != 0 else f"${mant:.{digits}f}$"
 
 
+def sci_plain(x: float, digits: int = 1) -> str:
+    """Like ``sci`` but without the surrounding ``$`` (to embed several numbers in one math expression)."""
+    r = sci(x, digits)
+    return r.strip("$") if r not in ("--",) else r
+
+
 def fixed(x: float, digits: int = 4, signed: bool = False) -> str:
     if x is None or not np.isfinite(x):
         return "--"

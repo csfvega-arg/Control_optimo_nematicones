@@ -272,7 +272,7 @@ def assemble(out, quick, log):
             log(f"   contact at {ct['bound']}: z in [{ct['z0']:.3f}, {ct['z1']:.3f}] (len {ct['length']:.3f}); |qdot| outside: left {ct['slope_left']:.3e}, "
                 f"right {ct['slope_right']:.3e}; |qdot|/(max|g_inactive| Delta) = {ct['ratio_left']:.3f} / {ct['ratio_right']:.3f}; g in [{ct['g_min']:.3e}, {ct['g_max']:.3e}]; lambda in [{ct['lam_min']:.3e}, {ct['lam_max']:.3e}]; sign ok: {ct['sign_ok']}")
             tex_rows.append([group, f"${ct['bound']}$", f"$[{ct['z0']:.2f},{ct['z1']:.2f}]$", io.sci(ct["slope_left"], 1), io.sci(ct["slope_right"], 1),
-                             "$\\geq 0$" if ct["bound"] == "M" else "$\\leq 0$", f"$[{ct['g_min']:.1e},{ct['g_max']:.1e}]$".replace("e+0", "e").replace("e-0", "e-"),
+                             "$\\geq 0$" if ct["bound"] == "M" else "$\\leq 0$", f"$[{io.sci_plain(ct['g_min'])},\\,{io.sci_plain(ct['g_max'])}]$",
                              "yes" if ct["sign_ok"] else "no"])
         for it in a["interior"]:
             log(f"   interior inactive interval [{it['z0']:.3f}, {it['z1']:.3f}] (between {it['bounds']}): int g = {it['int_g']:.3e} (int |g| over cells {it['int_abs_g']:.3e})")

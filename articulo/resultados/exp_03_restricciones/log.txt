@@ -105,3 +105,18 @@ refine a kappa=0.03 nc=400: contact [0.125,4.863] |qdot| outside left 3.375e+00 
 refine a kappa=0.01 nc=100: contact [0.100,4.900] |qdot| outside left 2.793e+00 right 4.315e+00 (bound ||g||_inf,inactive*Delta = 4.992e+01) (max|qdot|=57.207); J=4.831383e+01; rho/rho0 1.5e-07
 refine a kappa=0.01 nc=200: contact [0.075,4.925] |qdot| outside left 1.226e+01 right 1.386e+01 (bound ||g||_inf,inactive*Delta = 3.011e+01) (max|qdot|=69.450); J=4.797888e+01; rho/rho0 1.0e-07
 refine a kappa=0.01 nc=400: contact [0.075,4.925] |qdot| outside left 6.313e+00 right 8.292e+00 (bound ||g||_inf,inactive*Delta = 1.743e+01) (max|qdot|=78.008); J=4.790088e+01; rho/rho0 1.3e-07
+=== E3 stage=assemble quick=False ===
+[cache] solve_a_N128: loaded
+E3 case a const9_k0.03_m4_M8 (N=128): J=5.29352e+01 T=4.7297e+01 rho=6.74e-07; nodes at M/m: 95/0; lambda sign violation 0.00e+00; PDAS its at q: 3; solvers differ by 2.17e-06 (inf)
+   contact at M: z in [0.150, 4.850] (len 4.700); |qdot| outside: left 1.630e+00, right 2.668e+00; |qdot|/(max|g_inactive| Delta) = 0.083 / 0.135; g in [3.100e+02, 3.323e+02]; lambda in [1.292e+01, 1.659e+01]; sign ok: True
+[cache] solve_b_N128: loaded
+E3 case b narrow_k0.0001_m4.7_M5.3 (N=128): J=1.77836e-03 T=1.5291e-03 rho=3.33e-09; nodes at M/m: 15/68; lambda sign violation 0.00e+00; PDAS its at q: 8; solvers differ by 3.38e-01 (inf)
+   contact at M: z in [0.200, 0.900] (len 0.700); |qdot| outside: left 3.663e-01, right 1.925e-01; |qdot|/(max|g_inactive| Delta) = 0.098 / 0.051; g in [7.084e+00, 1.478e+01]; lambda in [1.611e-01, 7.139e-01]; sign ok: True
+   contact at m: z in [1.550, 4.900] (len 3.350); |qdot| outside: left 2.903e-01, right 1.141e+00; |qdot|/(max|g_inactive| Delta) = 0.077 / 0.304; g in [-7.498e+01, -7.740e+00]; lambda in [-3.691e+00, -9.525e-02]; sign ok: True
+   interior inactive interval [0.900, 1.550] (between Mm): int g = 8.366e-02 (int |g| over cells 2.630e+00)
+refine a kappa=0.03 nc=100: contact [0.150,4.850] |qdot| outside left 1.630e+00 right 2.668e+00 (bound ||g||_inf,inactive*Delta = 1.974e+01) (max|qdot|=39.480); J=5.293525e+01; rho/rho0 6.6e-07
+refine a kappa=0.03 nc=200: contact [0.125,4.875] |qdot| outside left 5.408e+00 right 6.488e+00 (bound ||g||_inf,inactive*Delta = 1.158e+01) (max|qdot|=44.728); J=5.273434e+01; rho/rho0 6.8e-08
+refine a kappa=0.03 nc=400: contact [0.125,4.863] |qdot| outside left 3.375e+00 right 6.239e-01 (bound ||g||_inf,inactive*Delta = 6.456e+00) (max|qdot|=47.901); J=5.268830e+01; rho/rho0 2.2e-07
+refine a kappa=0.01 nc=100: contact [0.100,4.900] |qdot| outside left 2.793e+00 right 4.315e+00 (bound ||g||_inf,inactive*Delta = 4.992e+01) (max|qdot|=57.207); J=4.831383e+01; rho/rho0 1.5e-07
+refine a kappa=0.01 nc=200: contact [0.075,4.925] |qdot| outside left 1.226e+01 right 1.386e+01 (bound ||g||_inf,inactive*Delta = 3.011e+01) (max|qdot|=69.450); J=4.797888e+01; rho/rho0 1.0e-07
+refine a kappa=0.01 nc=400: contact [0.075,4.925] |qdot| outside left 6.313e+00 right 8.292e+00 (bound ||g||_inf,inactive*Delta = 1.743e+01) (max|qdot|=78.008); J=4.790088e+01; rho/rho0 1.3e-07
