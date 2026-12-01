@@ -1,0 +1,148 @@
+% ===================== Apendices =====================
+\appendix
+
+\section{\texorpdfstring{Computation of $q$\nuevo{: Sine Expansion and Penalized Gradient Flow}}{Computation of q: Sine Expansion and Penalized Gradient Flow}}
+\label{app:penalty}\label{sec:penalty-flow}
+
+Given $\nuevo{y}$ and $\theta$ obtained from arrows (1) and (2) in Figure \ref{fig: 4flechas}, the computation of $g$ in arrow (3) is straightforward and can be carried out using a standard quadrature rule.
+
+To compute $q$, defined through the distributional inequality \eqref{eq: q*_optimo}, we use the equivalence established in Corollary \ref{co: q*_optimo_variacional} and  compute the unique solution of the variational inequality \eqref{eq: variacional}.
+\nuevo{Besides the active set method of Algorithm~\ref{alg:pdas}, which is the one used in the experiments, we describe an alternative based on a penalized gradient flow, which we used in a preliminary stage of this work and which is compared with Algorithm~\ref{alg:pdas} at the end of this appendix. For simplicity we consider $\Qg=\Qadz$.}
+
+To this end, we employ a \nuevo{penalty} method, in which violations of the constraints defining the admissible set for $q$ are penalized. We consider the penalized variational problem
+
+\begin{align*}
+	\inf_{q \in H^{1}([0,\zeta])} \mathcal{V}_{\beta}(q) = \int_{0}^{\zeta} \left(\frac{1}{2} \dot{q}^{2}(z) - g(z) q(z) + \beta \, \Phi_{\nuevo{\mathrm{pen}}}(q)\right) \, dz,
+\end{align*}
+where $\beta > 0$ and
+\begin{align*}
+	\Phi_{\nuevo{\mathrm{pen}}}(q) =
+	\begin{cases}
+		\frac12 \, (q - M)^{2} & \text{ if }\, q > M, \\
+		\quad \ 0 & \text{ if }\, m \le q \le M, \\
+		\frac12 \, (m - q)^{2} & \text{ if }\, q < m.
+	\end{cases}
+\end{align*}
+
+The term $\Phi_{\nuevo{\mathrm{pen}}}(q)$ can be regarded as a penalty term that becomes active whenever $q$ lies outside the interval $[m,M]$. Thus, for sufficiently large values of $\beta$, the minimizer of the functional $\mathcal{V}_{\beta}$ is expected to be close to $q^{*}$, the solution of the variational inequality \eqref{eq: variacional}.
+\nuevo{Note that this is a quadratic exterior penalty (the penalized minimizer is in general not admissible), not a barrier.}
+
+To solve this problem, we consider the following gradient descent method:
+
+\begin{equation}
+	\label{eq: grad}
+		\begin{cases}
+			q_{t} = -\mathcal{V}_{\beta}'(q) = \ddot{q} + g - \beta \, \Phi_{\nuevo{\mathrm{pen}}}'(q) \\[4pt]
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta}.
+		\end{cases}
+	\end{equation}
+
+We decompose problem \eqref{eq: grad} into the following two subproblems:
+
+\begin{minipage}{0.45\linewidth}
+	\begin{align}
+		\label{eq: linear}
+		\tag{A}
+		\begin{cases}
+			q_{t} = \ddot{q} + g, \\
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta},
+		\end{cases}
+	\end{align}
+\end{minipage}
+\begin{minipage}{0.45\linewidth}
+	\begin{align}
+		\label{eq: nonlinear}
+		\tag{B}
+		\begin{cases}
+			q_{t} = - \beta \, \Phi_{\nuevo{\mathrm{pen}}}'(q), \\
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta}.
+		\end{cases}
+	\end{align}
+\end{minipage}
+\bigskip
+
+We will solve each subproblem separately, allowing us to apply time-splitting methods like Lie--Trotter \nuevo{\cite{Trotter1959,McLachlanQuispel2002}}.
+Let us define the linear function
+\begin{align*}
+	\nuevo{\ell}(z) = \left(1 - z/\zeta \right) \, q_{0} + z/\zeta \, q_{\zeta}
+\end{align*}
+and set $\nuevo{\varpi = q - \ell}$. Then $q$ solves \eqref{eq: linear} if and only if $\nuevo{\varpi}$ satisfies
+\begin{align*}
+	\begin{cases}
+		\nuevo{\varpi}_{t} = \ddot{\nuevo{\varpi}} + g, \\
+		\nuevo{\varpi}(0) = 0, \ \nuevo{\varpi}(\zeta) = 0.
+	\end{cases}
+\end{align*}
+Expanding $g$ and $\nuevo{\varpi}$ in Fourier sine series,
+\begin{align*}
+	g(z) & = \sum_{k = 1}^{\infty} \hat{g}_{k}\, \sin(\lambda_{k} \, z), \\
+	\nuevo{\varpi}(z,t) & = \sum_{k = 1}^{\infty} \hat{\nuevo{\varpi}}_{k}(t) \, \sin(\lambda_{k} \, z)
+\end{align*}
+where $\lambda_{k} = k \, \pi /\zeta$, we obtain
+\begin{align}\label{eq:heat-modes}
+	\hat{\nuevo{\varpi}}_{k}(t) = e^{-\lambda_{k}^{2} \, t} \, \hat{\nuevo{\varpi}}_{k}(0) + \lambda_{k}^{-2}\left(1 - e^{-\lambda_{k}^{2} \, t}\right) \, \hat{g}_{k},
+\end{align}
+from where we obtain $q$.
+\nuevo{The artificial time evolution is started from the current control, $q(\cdot,0)=q_{k}$. Letting $t\to\infty$ in \eqref{eq:heat-modes} gives the solution of the unconstrained problem in closed form,
+\begin{equation}\label{eq:sine-solution}
+   w_{g}(z)=\ell(z)+\sum_{k=1}^{\infty}\lambda_{k}^{-2}\,\hat g_{k}\,\sin(\lambda_{k}z),
+\end{equation}
+which can be evaluated with the discrete sine transform; for $\Qg=\Qad$ the same formula holds with $\ell\equiv q_{0}$ and $\lambda_{k}=(k-\frac12)\pi/\zeta$. Hence no artificial time stepping is needed when the bounds are inactive.}
+\medskip
+
+The nonlinear problem \eqref{eq: nonlinear} can be solved explicitly. For each $z$, its solution is given by
+\begin{align*}
+	q(z,t) =
+	\begin{cases}
+		e^{-\beta \, t} \, q(z,0) + \left(1 -  e^{-\beta \, t}\right) \, M & \text{ if } q(z,0) > M, \\[2pt]
+		q(z,0) & \text{ if } m \le q(z,0) \le M, \\[2pt]
+		e^{-\beta \, t} \, q(z,0) + \left(1 -  e^{-\beta \, t}\right) \, m & \text{ if } q(z,0) < m.
+	\end{cases}
+\end{align*}
+
+\begin{nuevobloque}
+One step of size $\delta t$ of the Lie--Trotter scheme consists of the exact flow of \eqref{eq: linear} followed by the exact flow of \eqref{eq: nonlinear}; for $\beta\,\delta t\to\infty$ the second substep reduces to the pointwise projection onto $[m,M]$. The scheme converges, as $t\to\infty$, to a stationary state that approximates $q^{*}$, but it has two drawbacks with respect to Algorithm~\ref{alg:pdas}. First, the stationary state of the split scheme carries an error that depends on $\delta t$ and $\beta$, whereas the slowest mode of \eqref{eq:heat-modes} relaxes at the rate $\lambda_{1}^{2}=\pi^{2}/\zeta^{2}$, so that of the order of $\zeta^{2}/(\pi^{2}\delta t)$ steps are needed to reduce the error by a factor $e$. Second, a stopping test based on the increment between consecutive iterates, $\max_{z}|q^{(n+1)}-q^{(n)}|\le\mathrm{tol}$, only guarantees a residual of the order of $\mathrm{tol}/\delta t$ and may stop the iteration prematurely; the increment must be divided by $\delta t$. Both effects are illustrated below. By contrast, Algorithm~\ref{alg:pdas} returns the exact solution of the discrete problem \eqref{eq:qp} after finitely many tridiagonal solves.
+\end{nuevobloque}
+
+\begin{nuevobloque}
+\paragraph{Numerical comparison.} We solved the test problems with constant $g$ of Appendix~\ref{app:tables} with the penalized gradient flow and Lie--Trotter splitting. Two observations support the discussion above. First, for a problem without contact ($g\equiv0.3$, $n_{c}=256$) and the stopping test $\max|q^{(n+1)}-q^{(n)}|\le\mathrm{tol}=10^{-4}$, the iteration stops with a residual $\max|\ddot q+g|$ equal to $\mathrm{tol}/\delta t$, i.e.\ $0.05$, $0.1$ and $0.2$ for $\delta t=0.002$, $0.001$ and $0.0005$, and with errors between $0.13$ and $0.51$ in the control; with the test $\max|q^{(n+1)}-q^{(n)}|/\delta t\le\mathrm{tol}$ the residual is $10^{-4}$, at the price of $10^{4}$ to $4\cdot10^{4}$ iterations. Second, for a problem with contact ($g\equiv2$), Table~\ref{tab:penalty} shows that the error of the penalized flow combines the violation of the bound, which tends to $g/\beta$ as $\delta t\to0$ (that is, $10^{-2}$, $2\cdot10^{-3}$ and $4\cdot10^{-4}$ for the three values of $\beta$), and the splitting error, which decreases with $\delta t$ and increases with $\beta$. The most accurate combination in the table ($\beta=5000$, $\delta t=5\cdot10^{-4}$, more than $12000$ iterations) has an error $7.5$ times larger than that of the active set method, which needs $55$ iterations; the other combinations are between $15$ and $250$ times less accurate.
+\end{nuevobloque}
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Penalized gradient flow with Lie--Trotter splitting versus the active set method of Algorithm~\ref{alg:pdas} for $g\equiv2$ (contact with $M=8$), $n_{c}=256$, fixed terminal value: errors with respect to the closed-form solution and to the active set solution $q_{\rm AS}$, violation of the upper bound, and number of iterations.}}\label{tab:penalty}
+\input{resultados/tablas/e0_lie_trotter_error}
+\end{table}
+
+\section{\tnuevo{Additional Tables for the Numerical Experiments}}\label{app:tables}
+\begin{nuevobloque}
+This appendix collects the tables that support statements made in Sections~\ref{sec:exp-verification} and~\ref{sec:exp-convergence}.
+
+\begin{table}[ht]
+\centering\colornuevo\small
+\caption{\nuevo{State solver: convergence with respect to the step $h=\zeta/n_{z}$ ($N=128$; reference $n_{z}=3200$).}}\label{tab:state}
+\input{resultados/tablas/e0_mass_residual}
+\end{table}
+
+\paragraph{Obstacle problem: closed-form solutions.} For $g\equiv c$ constant the solution of \eqref{eq: variacional} is explicit. Without contact it is the parabola $q_{0}+c\,z(\zeta-z)/2$ (fixed terminal value $q_{\zeta}=q_{0}$) or $q_{0}+c\,(\zeta z-z^{2}/2)$ (free terminal value). If $c>0$ is large enough the upper bound becomes active: $q^{*}(z)=M-c\,(z-a)^{2}/2$ on $[0,a]$ with $a=(2(M-q_{0})/c)^{1/2}$, and $q^{*}=M$ on $[a,\zeta]$ (free terminal value) or on $[a,\zeta-a]$, with the symmetric parabola on $[\zeta-a,\zeta]$ (fixed terminal value); in agreement with Theorem~\ref{th: C1+C2}, $\dot q^{*}$ vanishes at the contact points while $\ddot q^{*}$ jumps from $-c$ to $0$. Table~\ref{tab:obstacle} shows the error of the solution computed with Algorithm~\ref{alg:pdas}. Without contact the piecewise linear solution is nodally exact; with contact the error is of second order in $\Delta$ on average, with oscillations that depend on the position of the free boundary relative to the grid. The discrete complementarity system is satisfied up to round-off in all cases. The number of iterations of Algorithm~\ref{alg:pdas} grows proportionally to the number of nodes in the contact set (for instance, 55 iterations for $n_{c}=256$ in the example of Table~\ref{tab:penalty}), but each iteration is a tridiagonal solve and the total cost is negligible.
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Algorithm~\ref{alg:pdas}: discrete $L^{2}$ error with respect to the closed-form solution for $g\equiv c$ ($q_{0}=5$, $m=4$, $M=8$, $\zeta=5$), fitted order, and maximal residual of the discrete complementarity system (last column). The first column is the type of terminal condition.}}\label{tab:obstacle}
+\resizebox{\textwidth}{!}{\input{resultados/tablas/e0_arrow4_closed_form}}
+\end{table}
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Twin problem ($\kappa=10^{-3}$, prescribed terminal value): optimal value $J^{*}_{h}$ and optimal control $q^{*}$ for several discretizations, compared with the finest one $(N,n_{z},n_{c})=(64,800,200)$; the last columns are the stationarity measure attained and the number of gradient evaluations of SPG-$H^{1}$.}}\label{tab:conv}
+\resizebox{\textwidth}{!}{\input{resultados/tablas/e5_configs}}
+\end{table}
+
+\paragraph{Dependence of the iterations on the control mesh.} Since Algorithm~\ref{alg:psg} is formulated in the function space $\Vz$, its behavior should not depend on the mesh. Table~\ref{tab:mesh} confirms this for problem A of Section~\ref{sec:exp-methods} (target (b) of Section~\ref{sec:exp-kappa}, $\kappa=10^{-2}$, with $n_{z}=800$): the cost after $200$ iterations varies by less than $0.1\%$ between $n_{c}=25$ and $n_{c}=200$, and the median accepted relaxation parameter is the same on the four meshes ($\eta_{k}=1/64$). In contrast, the projected gradient method in the $L^{2}$ metric slows down on the finest mesh, and the number of gradient evaluations that L-BFGS-B needs to reach $\rho\le10^{-3}\rho_{0}$ grows from $48$ to $89$. For SPG-$H^{1}$ the number of evaluations needed to reach that tolerance is erratic (it exceeds the budget of $300$ on two of the four meshes), as can be expected from a non-monotone method with spectral steps, and no conclusion can be drawn from these runs. Algorithm~\ref{alg:psg} itself does not reach the tolerance within the budget on any mesh, in line with the slow convergence discussed in Section~\ref{sec:exp-methods}.
+
+\begin{table}[ht]
+\centering\colornuevo\footnotesize
+\caption{\nuevo{Dependence on the control mesh for problem A ($N=64$, $n_{z}=800$, at most 300 gradient evaluations). Upper block: cost after 200 iterations. Lower block: number of gradient evaluations needed to reach $\rho\le10^{-3}\rho_{0}$.}}\label{tab:mesh}
+\input{resultados/tablas/art_mesh}
+\end{table}
+\end{nuevobloque}

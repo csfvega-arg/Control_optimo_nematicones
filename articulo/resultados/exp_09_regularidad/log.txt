@@ -1,0 +1,10 @@
+=== E9 stage=solve_c1 quick=False ===
+[reuse] free e1 nc=100: solve_e1_1e-03
+[reuse] free e1 nc=200: refine_e1_1e-03_nc200
+=== E9 stage=solve_c2 quick=False ===
+[reuse] free e2a nc=100: solve_e2a_1e-02
+[reuse] free e2a nc=200: refine_e2a_1e-02_nc200
+[reuse] free e2a nc=400: refine_e2a_1e-02_nc400
+[reuse] fixed e2a nc=100: solve_a_1e-02
+=== E9 stage=solve_b quick=False ===
+b_nc100: J=1.778359e-03 T=1.529e-03 rho=3.327e-09 (rho/rho0=1.00e+00) solves=12/13 increases=0 time=5s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 

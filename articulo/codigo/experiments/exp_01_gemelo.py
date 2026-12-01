@@ -39,7 +39,11 @@ def run_case(out, N, kappa, quick, log, force=False):
 
 
 def gn_spectrum(out, log, quick, nk=30):
-    """Hessian of the tracking term T at q_ref in the K metric, on the first ``nk`` sine modes (K-orthonormal)."""
+    """Hessian of the tracking term T at q_ref in the K metric, on the first ``nk`` sine modes (K-orthonormal).
+
+    Hessian-vector products by centred differences of the (adjoint) gradient with step eps; Richardson extrapolation of pairs
+    (eps, eps/2): R1 from (1e-3, 5e-4), R2 from (5e-4, 2.5e-4). An eigenvalue is *reliable* when R1 and R2 agree within 10 %.
+    """
     N = 32 if quick else 64
     prob = C.vortex_problem(N=N, kappa=0.0, bc="fixed")
     cfg = prob.cfg
@@ -48,23 +52,41 @@ def gn_spectrum(out, log, quick, nk=30):
     j = np.arange(nc + 1)
     Phi = np.array([np.sin(k * np.pi * j / nc) for k in range(1, nk + 1)])
     Phi /= np.sqrt([prob.mesh.seminorm2(p) for p in Phi])[:, None]  # K-orthonormal (sines diagonalise K_FF)
-    eps = 2e-3
-    HP = np.empty((nk, nc + 1))
+    eps_list = (1e-3, 5e-4, 2.5e-4)
     _, g0, _ = prob.value_and_grad(qref)
-    log(f"GN spectrum: N={N}; gradient of T at q_ref: ||g||_inf = {np.max(np.abs(g0)):.2e} (T(q_ref)=0)")
-    for k in range(nk):
-        _, gp, _ = prob.value_and_grad(qref + eps * Phi[k])
-        _, gm, _ = prob.value_and_grad(qref - eps * Phi[k])
-        HP[k] = (gp - gm) / (2 * eps)
-    Hb = Phi @ HP.T  # H_ik = phi_i^T H phi_k
-    asym = np.max(np.abs(Hb - Hb.T)) / np.max(np.abs(Hb))
-    Hb = 0.5 * (Hb + Hb.T)
-    mu = np.sort(np.linalg.eigvalsh(Hb))[::-1]
-    log(f"GN spectrum: symmetry defect {asym:.2e}; largest eigenvalues (K-metric): " + ", ".join(f"{m:.3e}" for m in mu[:8]))
-    log("             eigenvalues 9..30: " + ", ".join(f"{m:.2e}" for m in mu[8:]))
-    io.save_csv(out / "gn_spectrum.csv", ["index", "mu"], [(i + 1, m) for i, m in enumerate(mu)])
-    io.save_json(out / "gn_spectrum.json", dict(N=N, nk=nk, eps=eps, symmetry_defect=asym, mu=mu))
-    return mu
+    log(f"GN spectrum: N={N}; gradient of T at q_ref: ||g||_inf = {np.max(np.abs(g0)):.2e} (T(q_ref)=0); eps = {eps_list}")
+    Hb = {}
+    for eps in eps_list:
+        HP = np.empty((nk, nc + 1))
+        for k in range(nk):
+            _, gp, _ = prob.value_and_grad(qref + eps * Phi[k])
+            _, gm, _ = prob.value_and_grad(qref - eps * Phi[k])
+            HP[k] = (gp - gm) / (2 * eps)
+        H = Phi @ HP.T
+        Hb[eps] = 0.5 * (H + H.T)
+        log(f"  eps={eps:g}: symmetry defect {np.max(np.abs(H - H.T)) / np.max(np.abs(H)):.2e}")
+    R1 = (4 * Hb[5e-4] - Hb[1e-3]) / 3.0
+    R2 = (4 * Hb[2.5e-4] - Hb[5e-4]) / 3.0
+    ev = lambda H: np.sort(np.linalg.eigvalsh(H))[::-1]
+    mu_eps = {f"{e:g}": ev(Hb[e]) for e in eps_list}
+    mu1, mu2 = ev(R1), ev(R2)
+    rel = np.abs(mu1 - mu2) / np.maximum(np.abs(mu2), 1e-300)
+    floor = float(np.max(np.abs(mu1 - mu2)[nk // 2:]))  # tail disagreement = noise level (the true tail is far smaller)
+    reliable = (rel <= 0.10) & (mu2 > 0)
+    # reliable = initial run of agreeing eigenvalues (no isolated coincidences in the noise)
+    first_bad = int(np.argmin(reliable)) if not reliable.all() else nk
+    reliable[first_bad:] = False
+    log("GN spectrum (R2 = Richardson of 5e-4, 2.5e-4): " + ", ".join(f"{m:.3e}" for m in mu2[:10]))
+    log("GN spectrum: R1 vs R2 relative difference (first 10): " + ", ".join(f"{r:.1e}" for r in rel[:10]))
+    log(f"GN spectrum: reliable eigenvalues (R1, R2 agree within 10 %): k = 1..{int(reliable.sum())}; noise level estimate (tail |R1-R2|) = {floor:.2e}")
+    io.save_csv(out / "gn_spectrum.csv", ["index", "mu_R2", "mu_R1", "rel_diff_R1_R2", "reliable"], [(i + 1, mu2[i], mu1[i], rel[i], bool(reliable[i])) for i in range(nk)])
+    old = out / "gn_spectrum.json"
+    old_mu = json.loads(old.read_text()).get("mu_old_eps2e-3", json.loads(old.read_text())["mu"]) if old.exists() else None
+    io.save_json(out / "gn_spectrum.json", dict(N=N, nk=nk, eps=list(eps_list), eps_old=2e-3, symmetry_defect=None, mu=mu2, mu_R2=mu2, mu_R1=mu1, mu_by_eps=mu_eps,
+                                                 rel_diff_R1_R2=rel, reliable=[bool(x) for x in reliable], n_reliable=int(reliable.sum()), noise_floor=floor,
+                                                 rule="reliable iff |R1-R2| <= 10 % of R2 for all k' <= k (R1: eps 1e-3/5e-4; R2: 5e-4/2.5e-4)",
+                                                 **({"mu_old_eps2e-3": old_mu} if old_mu is not None else {})))
+    return mu2
 
 
 def assemble(out, quick, log):
@@ -155,25 +177,30 @@ def assemble(out, quick, log):
 
 
 def gn_outputs(out, quick, log):
-    """Figure + table of the Gauss-Newton spectrum and the number of modes with mu_k > 2 kappa."""
+    """Figure + table of the reliable part of the Gauss-Newton spectrum and of mu_k/(2 kappa) (k <= 4)."""
     p = out / "gn_spectrum.json"
     if not p.exists():
         return
-    mu = np.array(json.loads(p.read_text())["mu"])
+    d = json.loads(p.read_text())
+    mu = np.array(d["mu_R2"])
+    rel = np.array(d["reliable"], dtype=bool)
+    nrel = int(rel.sum())
     fig, ax = pl.new_fig(aspect=0.66)
-    k = np.arange(1, len(mu) + 1)
-    ax.semilogy(k, np.maximum(mu, 1e-300), label=r"$\mu_k$ (Hessian of $T$ at $q_{\rm ref}$, $K$-metric)", **pl.style(0, True))
+    k = np.arange(1, nrel + 1)
+    ax.semilogy(k, mu[:nrel], label=r"$\mu_k$ (Hessian of $T$ at $q_{\rm ref}$, $K$-metric; Richardson, $\varepsilon=5\cdot10^{-4},2.5\cdot10^{-4}$)", **pl.style(0, True))
     for i, kap in enumerate(KAPPAS):
         ax.axhline(2 * kap, color=pl.COLORS[(i + 1) % 8], ls=pl.LINESTYLES[(i + 1) % 8], lw=0.9, label=rf"$2\kappa={2 * kap:g}$")
-    ax.set_xlabel(r"mode index $k$"); ax.set_ylabel(r"eigenvalue"); ax.legend(fontsize=6)
+    ax.set_xlabel(r"mode index $k$ (reliable eigenvalues only)"); ax.set_ylabel(r"eigenvalue"); ax.legend(fontsize=6)
+    ax.set_xticks(range(1, max(nrel, 1) + 1))
     pl.save_fig(fig, "e1_gn_spectrum", io.FIGURES)
     rows = []
     for kap in KAPPAS:
-        n = int(np.sum(mu > 2 * kap))
-        rows.append([io.sci(kap, 0), io.sci(2 * kap, 1), f"${n}$"])
-        log(f"E1 GN: kappa={kap:g}: number of modes with mu_k > 2 kappa (resolved by the data): {n}")
-    io.write_latex_table(io.TABLES / "e1_gn_modes.tex", ["$\\kappa$", "$2\\kappa$", "number of $k$ with $\\mu_k>2\\kappa$"], rows, align="rrr",
-                         comment="E1: modes of q resolved by the tracking term (Hessian of T at q_ref, K metric, first 30 sine modes). Generated by exp_01_gemelo.py")
+        n = int(np.sum(mu[:nrel] > 2 * kap))
+        ratios = [f"${mu[i] / (2 * kap):.2f}$" if i < nrel else "--" for i in range(4)]
+        rows.append([io.sci(kap, 0), io.sci(2 * kap, 1), f"${n}$"] + ratios)
+        log(f"E1 GN: kappa={kap:g}: reliable modes with mu_k > 2 kappa: {n} (of {nrel} reliable); mu_k/(2 kappa), k<=4: " + ", ".join(f"{mu[i] / (2 * kap):.3f}" for i in range(min(4, nrel))))
+    io.write_latex_table(io.TABLES / "e1_gn_modes.tex", ["$\\kappa$", "$2\\kappa$", "number of reliable $k$ with $\\mu_k>2\\kappa$", "$\\mu_1/2\\kappa$", "$\\mu_2/2\\kappa$", "$\\mu_3/2\\kappa$", "$\\mu_4/2\\kappa$"], rows, align="rrrrrrr",
+                         comment=f"E1: modes of q resolved by the tracking term (Hessian of T at q_ref, K metric, first 30 sine modes, Richardson-extrapolated finite differences; only the {nrel} reliable eigenvalues are used). Generated by exp_01_gemelo.py")
 
 
 def main(quick=False, cases=None, assemble_only=False, force=False):
@@ -193,7 +220,7 @@ def main(quick=False, cases=None, assemble_only=False, force=False):
             for N, k in todo:
                 run_case(out, N, k, quick, log, force)
         if (not cases) or assemble_only:
-            if not (out / "gn_spectrum.json").exists() or force:
+            if "mu_R2" not in (json.loads((out / "gn_spectrum.json").read_text()) if (out / "gn_spectrum.json").exists() else {}) or force:
                 gn_spectrum(out, log, quick)
             assemble(out, quick, log)
             gn_outputs(out, quick, log)

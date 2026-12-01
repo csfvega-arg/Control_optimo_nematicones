@@ -61,3 +61,5 @@ E1 GN: kappa=0.01: number of modes with mu_k > 2 kappa (resolved by the data): 2
 E1 GN: kappa=0.001: number of modes with mu_k > 2 kappa (resolved by the data): 2
 E1 GN: kappa=0.0001: number of modes with mu_k > 2 kappa (resolved by the data): 2
 E1 GN: kappa=1e-05: number of modes with mu_k > 2 kappa (resolved by the data): 4
+=== E1 (quick=False, cases=None, assemble_only=True) ===
+GN spectrum: N=64; gradient of T at q_ref: ||g||_inf = 0.00e+00 (T(q_ref)=0); eps = (0.001, 0.0005, 0.00025)

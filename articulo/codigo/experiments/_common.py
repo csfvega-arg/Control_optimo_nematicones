@@ -140,3 +140,12 @@ def cached_opt(base: Path, runner, log, force=False) -> dict:
     log(f"{base.name}: J={r.J:.6e} T={r.tracking:.3e} rho={r.rho:.3e} (rho/rho0={r.rho / max(r.history['rho'][0], 1e-300):.2e}) "
         f"solves={r.counters['state']}/{r.counters['adjoint']} increases={row['n_increase']} time={r.time:.0f}s stop={str(r.stop_reason)[:40]}")
     return dict(q=r.q, hist=r.history, row=row)
+
+
+def proj_grad_norm(prob: ControlProblem, q: np.ndarray, grad: np.ndarray | None = None) -> float:
+    """Sup norm of the Euclidean projected nodal gradient ``q - P_[m,M](q - grad)`` on the free nodes."""
+    if grad is None:
+        _, grad, _ = prob.value_and_grad(q)
+    cfg = prob.cfg
+    sl = prob.free
+    return float(np.max(np.abs(q[sl] - np.clip(q[sl] - grad[sl], cfg.m, cfg.M))))

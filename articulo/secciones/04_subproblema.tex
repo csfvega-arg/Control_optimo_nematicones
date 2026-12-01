@@ -80,7 +80,7 @@ We will show that given \nuevo{$g\in C([0,\zeta])$, for instance} $g(z)=\frac{1}
 	which proves \eqref{it: minimo}.
 \end{proof}
 \begin{corollary} \label{co: q*_optimo_variacional}
-	Given $g\in C([0,\zeta])$, there exists a unique $q^{*} \in \Qg$ satisfying \eqref{eq: Tq le 0} and therefore the variational inequality \eqref{eq: q*_optimo}.
+	Given $g\in C([0,\zeta])$, there exists a unique $q^{*} \in \Qg$ satisfying \eqref{eq: Tq le 0} and therefore the variational inequality \eqref{eq: q*_optimo} \nuevo{with $g$ frozen; an optimal control corresponds to a fixed point, $g=g[q^{*}]$}.
 \end{corollary}
 
 \begin{nuevobloque}
@@ -338,6 +338,6 @@ Hence $q^{*}\in W^{2,\infty}(0,\zeta)$. We have $\ddot q^{*}=-g$ on $\mathcal{A}
 \end{proof}
 
 \begin{remark}[Boundary values on the bounds]\label{rem:endpoints-on-bounds}
-Hypothesis \eqref{hyp:interior} cannot be dropped in (ii)--(iii): the variations in \eqref{eq: Tq le 0} vanish at the points where the control is prescribed, so no information on $\dot q^{*}$ is obtained there. For instance, for $\Qg=\Qadz$, $g\equiv0$ and $q_{0}<q_{\zeta}=M$, the solution is the affine function $q^{*}(z)=q_{0}+(M-q_{0})z/\zeta$, which reaches the bound at $z=\zeta$ with $\dot q^{*}(\zeta)\neq0$. In general, if $q_{0}\in\{m,M\}$ (or $q_{\zeta}\in\{m,M\}$) the proofs above show that all the statements of Theorem~\ref{th: C1+C2} remain valid on compact subsets of $(0,\zeta]$ (respectively, of $[0,\zeta)$).
+Hypothesis \eqref{hyp:interior} cannot be dropped in (ii)--(iii): the variations in \eqref{eq: Tq le 0} vanish at the points where the control is prescribed, so no information on $\dot q^{*}$ is obtained there. For instance, for $\Qg=\Qadz$, $g\equiv0$ and $q_{0}<q_{\zeta}=M$, the solution is the affine function $q^{*}(z)=q_{0}+(M-q_{0})z/\zeta$, which reaches the bound at $z=\zeta$ with $\dot q^{*}(\zeta)\neq0$. In general, if $q_{0}\in\{m,M\}$ (or $q_{\zeta}\in\{m,M\}$), the proofs above apply verbatim away from that endpoint: Lemma~\ref{le: ddq} is local, and Lemmas~\ref{le: dotq = 0}--\ref{le:C1}, applied to contact points $a_{i}>0$ (respectively $b_{i}<\zeta$), only use variations supported away from that endpoint. Hence the statements of Theorem~\ref{th: C1+C2} remain valid on compact subsets of $(0,\zeta]$ (respectively, of $[0,\zeta)$).
 \end{remark}
 \end{nuevobloque}
