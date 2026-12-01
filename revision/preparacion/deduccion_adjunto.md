@@ -89,3 +89,23 @@ P(0) = conj(u(ζ)−u₁)
 ## 7. Verificación numérica propia
 
 `chequeo_adjunto_1D.py` (1D transversal, factor integrante + RK4, paso de estado h/2, adjunto h, N=256, κ=0): error relativo del adjunto derivado respecto de diferencias finitas centradas 6·10⁻⁹; AMOP (38) 1.2; AMOP (43) 14; variante con Re en lugar de Im 186. Ver `chequeo_adjunto_1D_salida.txt`. **Conclusión: la deducción de HALLAZGOS §1 queda verificada de forma independiente.**
+
+## 8. Comparación con HALLAZGOS §1 y con la publicación (a pedido del Coordinador)
+
+Coincidencias: mismo adjunto, mismo gradiente −2⟨y,θ⟩ (+ término de κ), mismo origen del error ((39a)), misma inconsistencia (38a) `−2uy` vs (43a) `+2uy`. Diferencias/precisiones propias:
+
+1. **Factor κ en (44g) de AMOP.** En la p. 18, `D_qJ(q)(δq) = −2(⟨y,θ⟩ + κ d/dz q̇)(δq)` (con κ), pero la desigualdad (44g) está escrita `(⟨y,θ⟩ + d/dz q̇)(q−q*) ≤ 0`, **sin κ**. Correcto: `(⟨y,θ⟩ + κ q̈*)(q−q*) ≤ 0` (⇔ `(g + q̈*)(q−q*) ≤ 0` con g=⟨y,θ⟩/κ, que es lo que usa el borrador en (q*_optimo)). Confirmado en el PDF.
+2. **Término de borde con q(ζ) libre.** J'(q)[δq] = −2∫(⟨y,θ⟩ + κq̈)δq + 2κ q̇(ζ)δq(ζ) (δq(0)=0). AMOP trabaja con q(ζ) libre y omite el término (la fórmula con `⟨q̇,δq̇⟩` sí lo contiene, pero al integrar por partes en sentido distribucional en H⁻¹×H¹ se pierde el valor de borde). Con q(ζ) fijo no aparece.
+3. El adjunto es el del producto interno **real**: explica por qué aparece Im(ūp) y no Re(ūp) ni un conjugado complejo del operador; la variante con Re falla con error O(10²) (ver salida 1D).
+
+## 9. Verificación de 1.5.1 del plan (barrido = gradiente proyectado en H¹₀ con paso 1/(2κ))
+
+Extremos fijos. Sea q̃ := lift + (−∂²)⁻¹ g (g = ⟨y,θ⟩/κ), es decir −q̃̈ = g, q̃(0)=q₀, q̃(ζ)=q_ζ. Para δq ∈ H¹₀: ∫q̃̇ δq̇ = ∫ g δq. Luego
+
+ J'(q)[δq] = −2κ∫gδq + 2κ∫q̇δq̇ = 2κ∫(q̇ − q̃̇)δq̇ = ⟨2κ(q − q̃), δq⟩_{H¹₀},
+
+con ⟨a,b⟩_{H¹₀} = ∫ȧḃ. El gradiente de Riesz es G = 2κ(q−q̃) y q − G/(2κ) = q̃ (la “flecha 4” sin caja). Con caja: la solución de la VI de V(q)=∫(½q̇²−gq) en K=Q_ad es argmin_{K} ½‖q̇−q̃̇‖²_{L²} (pues ∫½q̇² − q̇q̃̇ = ∫½q̇² − gq + cte), o sea la **proyección H¹₀ de q̃ sobre K**. Por lo tanto la iteración q_{n+1} = S(g[q_n]) = P_K^{H¹}(q_n − G(q_n)/(2κ)): gradiente proyectado con paso fijo 1/(2κ). ✔ **El enunciado del plan 1.5.1 es correcto.** Observación adicional: dado que el Hessiano del término terminal en la dirección δq es de orden ‖∂_q u(ζ)‖² (no pequeño), el paso fijo 1/(2κ) es “seguro” solo si 2κ ≳ L (L= constante de Lipschitz del gradiente del término terminal en H¹₀); para κ pequeño se espera oscilación/divergencia → globalización (Armijo o subrelajación). Esto debe verse en S7.
+
+## 10. Ítem (iv) del Teorema C¹+C² (plan 1.5.5)
+
+Para (a_i,b_i) con a_i>0 y b_i<ζ: q̇(a_i⁺)=q̇(b_i⁻)=0 (ítem ii) y q̈=−g ⇒ ∫_{a_i}^{b_i} g = 0. Si g≡0 en el intervalo, q lineal con q̇=0 en los bordes ⇒ q constante = cota (contradice q∈(m,M) adentro). Luego g ≢ 0, con integral nula ⇒ g cambia de signo (en el sentido: toma valores >0 y <0). Para intervalos con a_i=0 (o b_i=ζ) falla: contraejemplo, g≡1, q₀∈(m,M), q_ζ = M con ζ chico: q(z)=q₀+... la solución sin contacto tiene q̇(0)≠0 y g no cambia de signo. ✔ coincide con el plan.

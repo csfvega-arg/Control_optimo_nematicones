@@ -7,7 +7,7 @@ revisores: matemático revisor (líder) y programador revisor
 ## Veredicto
 APROBADO | CAMBIOS_MENORES | CAMBIOS_REQUERIDOS — una frase de justificación.
 
-## Resumen para el Coordinador (5 líneas)
+## Resumen para el Coordinador (5 líneas; cantidad de observaciones por categoría)
 
 ## Seguimiento de la revisión anterior (desde v2)
 | Obs. anterior | Resuelta (sí/parcial/no) | Comentario / evidencia |
@@ -15,7 +15,7 @@ APROBADO | CAMBIOS_MENORES | CAMBIOS_REQUERIDOS — una frase de justificación.
 
 ## Revisión matemática
 ### Observaciones
-**M1 [CRÍTICO|IMPORTANTE|MENOR]** — ubicación (sección/ecuación/línea). Descripción. *Corrección sugerida.*
+**M1 [BLOQUEANTE|MAYOR|MENOR]** — ubicación (sección/ecuación/línea). Descripción. *Corrección sugerida.*
 
 ## Revisión de código y reproducibilidad
 (entorno, comandos ejecutados, qué se reprodujo, discrepancias, tabla de contraste con la implementación independiente)

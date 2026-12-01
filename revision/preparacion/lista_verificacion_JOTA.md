@@ -1,5 +1,7 @@
 # Lista de verificación de revisión (referí de JOTA)
 
+**Etiquetas (indicación del Coordinador): [BLOQUEANTE] (=crítico), [MAYOR] (=importante), [MENOR].** Más abajo, 'crítico/importante' se leen así.
+
 Cada punto se marca en el informe como OK / [CRÍTICO] / [IMPORTANTE] / [MENOR]. Criterio de severidad:
 - **[CRÍTICO]**: error matemático o numérico que invalida un teorema, un algoritmo, un resultado o una conclusión; resultados no reproducibles; bibliografía inventada; cambio de sentido sin marcar.
 - **[IMPORTANTE]**: laguna de demostración, hipótesis faltante, experimento que no permite distinguir si el método funciona, afirmación no respaldada, inconsistencia entre teorema y algoritmo.
@@ -67,3 +69,14 @@ Cada punto se marca en el informe como OK / [CRÍTICO] / [IMPORTANTE] / [MENOR].
 3. Figuras legibles (ejes rotulados, unidades, leyendas), tablas con encabezados.
 4. Notas rojas del borrador (“poner cita”, “ver si dejamos el duhamel”, “seguir desde acá”) resueltas.
 5. Separar errores reales de preferencias de estilo en el informe.
+
+## I. Criterios de aceptación de ESTADO_PROYECTO.md §2 (checklist final)
+1. Matemática: demostración completa o cita verificada para cada enunciado; adjunto/gradiente = verificación independiente; sin notas rojas ni TODO (salvo autoría).
+2. Corrección de AMOP: ecuaciones (38a),(38c),(43a),(43c),(44d),(44f) (+(39a) origen, (40),(41)); no afecta buena postura/diferenciabilidad/existencia ni forma de (44g); factor κ faltante en (44g); tono sobrio, 'we'.
+3. Reproducibilidad: re-ejecutar S1, S3 y un caso de caja activa; mismos números (tolerancia declarada).
+4. S1–S7 presentes con análisis (S8 opcional); S1 con dos direcciones, dos pares (q,u₁), κ>0 y comparación con las variantes de AMOP.
+5. Bibliografía: cada entrada verificada (DOI/fuente) en `articulo/BIBLIOGRAFIA_VERIFICADA.md`; incluye control bilineal de Schrödinger/NLS/GPE; ninguna de relleno.
+6. Formato: NORMAS_JOTA.md con fuente; dos PDFs (marcado y limpio) que compilan sin errores ni refs rotas.
+7. Trazabilidad: CAMBIOS.md y RESPUESTA_REVISION_vN.md.
+8. Autoría provisoria con TODO.
+9. Verificar D2 (extremos fijos) explícita en §2 y la proposición 1.5.1 (gradiente proyectado) enunciada y demostrada; g continua (1.5.2); buena postura del adjunto (1.5.3); (iv) con hipótesis a_i>0,b_i<ζ (1.5.5).
