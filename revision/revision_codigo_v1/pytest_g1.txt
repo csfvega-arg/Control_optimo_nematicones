@@ -1,0 +1,13 @@
+..............................................                           [100%]
+============================= slowest 10 durations =============================
+3.31s call     tests/test_optim.py::test_armijo_warm_start_is_default_and_cheaper
+2.63s call     tests/test_optim.py::test_rho_and_relative_stopping_rule
+2.52s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-fixed]
+2.35s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.01-free]
+2.34s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.01-fixed]
+2.28s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]
+2.10s call     tests/test_gradient.py::test_taylor_slope_two
+2.06s call     tests/test_state.py::test_mass_conservation_default_params
+1.99s call     tests/test_obstacle.py::test_lie_trotter_stopping_criterion
+1.93s call     tests/test_gradient.py::test_taylor_slope_one_for_amop44
+46 passed in 34.19s
