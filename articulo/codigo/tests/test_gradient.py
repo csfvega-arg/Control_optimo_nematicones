@@ -31,7 +31,13 @@ def _fd(P, q, d, eps=1e-4):
 @pytest.mark.parametrize("bc", ["free", "fixed"])
 @pytest.mark.parametrize("kappa", [0.0, 1e-2])
 def test_gradient_vs_finite_differences(make_problem, bc, kappa):
-    """Relative error of J'(q)[dq] (corrected adjoint) vs centred differences of J_h < 1e-6."""
+    """Relative error of J'(q)[dq] (corrected adjoint) vs centred differences of J_h < 1e-6.
+
+    Threshold justification: with this smooth q the measured worst error over the 3 directions is 3.3e-8 for every
+    (bc, kappa) combination (N=64, nz=400, nc=100), i.e. a ~30x margin; the error is the O(h^4) time-discretisation difference
+    between the discrete adjoint used here (continuous adjoint integrated with step 2h) and the exact gradient of J_h, plus the
+    O(eps^2) = 1e-8 error of the centred finite difference (eps = 1e-4). Round-off in the FD is ~1e-11.
+    """
     P = make_problem(N=64, nz=400, nc=100, bc=bc, kappa=kappa)
     rng = np.random.default_rng(7)
     q = P.enforce_bc(5.0 + 0.8 * np.sin(2 * np.pi * np.linspace(0, 1, 101)) * np.linspace(0, 1, 101))
@@ -42,6 +48,20 @@ def test_gradient_vs_finite_differences(make_problem, bc, kappa):
         ad = float(grad @ d)
         worst = max(worst, abs(ad - fd) / abs(fd))
     assert worst < 1e-6, worst
+
+
+@pytest.mark.parametrize("bc", ["free", "fixed"])
+def test_gradient_rough_control(make_problem, bc):
+    """Rough nodal control (jumps of ~0.5 between neighbouring nodes): the P1 kinks make the adjoint integrand
+    much less smooth, so the O(h^4) constant grows. Measured worst relative error: 2.2e-4 (fixed), 3.1e-4 (free), so the
+    documented tolerance is 1e-3 (~3x margin); the smooth-control test above keeps the sharp 1e-6 threshold."""
+    P = make_problem(N=64, nz=400, nc=100, bc=bc, kappa=1e-2)
+    rng = np.random.default_rng(11)
+    q = P.enforce_bc(np.clip(5.0 + 0.5 * rng.standard_normal(101), 4.2, 6.0))
+    _, grad, _ = P.value_and_grad(q)
+    for d in _directions(100, bc, rng):
+        fd = _fd(P, q, d)
+        assert abs(float(grad @ d) - fd) / abs(fd) < 1e-3
 
 
 def test_taylor_slope_two(default_problem):

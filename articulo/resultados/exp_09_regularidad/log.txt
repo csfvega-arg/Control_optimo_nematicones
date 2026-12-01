@@ -8,3 +8,4 @@
 [reuse] fixed e2a nc=100: solve_a_1e-02
 === E9 stage=solve_b quick=False ===
 b_nc100: J=1.778359e-03 T=1.529e-03 rho=3.327e-09 (rho/rho0=1.00e+00) solves=12/13 increases=0 time=5s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 
+b_nc200: J=1.770281e-03 T=1.512e-03 rho=1.566e-10 (rho/rho0=7.57e-07) solves=59/60 increases=0 time=66s stop=CONVERGENCE: RELATIVE REDUCTION OF F <= 

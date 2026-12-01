@@ -57,7 +57,7 @@ $q_{0}\leftarrow q_{0}^{\mathrm{ini}}$\;
 }
 \end{algorithm}
 
-In Algorithm~\ref{alg:psg} the first trial value of $\eta_{k}$ is the previously accepted step enlarged by the factor $1/\gamma$ (and at most $1$), which avoids repeating many rejected trials when the full step $\eta=1$ is far too long; starting always from $\eta_{k}=1$ is also covered by the analysis below. Moreover, $\J'(q_{k})[d_{k}]=2\kappa\,(a(q_{k},d_{k})-\int_{0}^{\zeta}g_{k}d_{k}\dd z)$ is available at no extra cost, and each trial step requires one additional solution of the state system. The convergence analysis relies on the following stability property of the reduced gradient.
+In Algorithm~\ref{alg:psg} the first trial value of $\eta_{k}$ is the previously accepted step enlarged by the factor $1/\gamma$ (and at most $1$), which avoids repeating many rejected trials when the full step $\eta=1$ is far too long; starting always from $\eta_{k}=1$ is also covered by the analysis below. The values of $\alpha$, $\gamma$ and $\varepsilon$ used in the experiments are given in Appendix~\ref{app:params}. Moreover, $\J'(q_{k})[d_{k}]=2\kappa\,(a(q_{k},d_{k})-\int_{0}^{\zeta}g_{k}d_{k}\dd z)$ is available at no extra cost, and each trial step requires one additional solution of the state system. The convergence analysis relies on the following stability property of the reduced gradient.
 
 \begin{lemma}\label{le:lipschitz-g}
 Let $u_{0}\in H^{2}(\R^{2})$ and $u_{1}\in H^{1}(\R^{2})$. For every $R>0$ there exists $L_{R}>0$ such that

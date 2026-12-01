@@ -11,7 +11,7 @@
   "start": "q=5",
   "solvers": "spg_H1 + lbfgsb, stop rho<=1e-6 rho0 or budget (1500 grads at N=64, 800 at N=128)",
   "resolution": "nz=400, nc=100",
-  "wall_s": 9.018209821999335,
+  "wall_s": 91.263806423,
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",

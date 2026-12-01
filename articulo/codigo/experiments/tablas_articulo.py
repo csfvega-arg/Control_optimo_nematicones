@@ -30,22 +30,35 @@ def kap(k):
     return io.sci(k, 0).replace("1\\cdot ", "")
 
 
-def report(rel):
-    """Stationarity and cross-check of a production solve (``rel``: its JSON file relative to ``resultados``).
+def shown(rel, method=None):
+    """Control displayed in the article for a production solve (``rel``: its JSON file relative to ``resultados``).
 
-    Returns ``(rho_rel, mark)``: ``rho_rel`` is the smallest rho/rho0 among the solvers whose final cost is within a
-    relative 1e-6 of the lowest one, and ``mark`` is
-    ""   : rho_rel <= CONV and the controls of the two solvers differ by less than DIFF in the sup norm;
-    "*"  : rho_rel <= CONV but the other solver did not converge within its budget (no cross-check);
-    "**" : rho_rel > CONV (the tolerance was not reached within the budget by any solver).
+    The displayed control is, among the solvers whose final cost is within a relative 1e-6 of the lowest one, the one
+    with the smallest rho/rho0. Returns its method, J, T, reg, rho/rho0, nodal values ``q`` and the mark
+    ""   : rho/rho0 <= CONV and the controls of the two solvers differ by less than DIFF in the sup norm;
+    "*"  : rho/rho0 <= CONV but the other solver did not converge to the same control (no cross-check);
+    "**" : rho/rho0 > CONV (the tolerance was not reached within the budget; best control found).
+    All the quantities of a table row refer to this control. If ``method`` is given, that solver's control is used
+    instead (for the experiments whose derived quantities were computed for a specific control).
     """
+    import numpy as np
+
     d = load(rel)
     s = d["summary"]
     jmin = min(s[m]["J"] for m in s)
-    rho_rel = min(s[m]["rho"] / s[m]["rho0"] for m in s if s[m]["J"] <= jmin * (1 + 1e-6))
-    if rho_rel > CONV:
-        return rho_rel, "$^{**}$"
-    return rho_rel, ("" if d["diff_inf"] <= DIFF else "$^{*}$")
+    m = method or min((k for k in s if s[k]["J"] <= jmin * (1 + 1e-6)), key=lambda k: s[k]["rho"] / s[k]["rho0"])
+    rho_rel = s[m]["rho"] / s[m]["rho0"]
+    mark = "$^{**}$" if rho_rel > CONV else ("" if d["diff_inf"] <= DIFF else "$^{*}$")
+    q = np.load(RES / rel.replace(".json", ".npz"))["q_" + m]
+    return dict(method=m, J=s[m]["J"], T=s[m]["T"], reg=s[m]["reg"], rho_rel=rho_rel, q=q, mark=mark, diff_inf=d["diff_inf"],
+                kappa=d["config"]["kappa"], stop=s[m]["stop"])
+
+
+def l2_P1(v, Delta):
+    import numpy as np
+
+    a, b = v[:-1], v[1:]
+    return float(np.sqrt(Delta / 3.0 * np.sum(a * a + a * b + b * b)))
 
 
 def klabel(k):
@@ -53,15 +66,22 @@ def klabel(k):
 
 
 def table_twin():
-    main, solv = load("exp_01_gemelo/summary_main.json"), load("exp_01_gemelo/summary_solvers.json")
+    import numpy as np
+    from nematicon_oc.problems import q_ref_E1
+
+    main = load("exp_01_gemelo/summary_main.json")
     if not main:
         return
     rows = []
-    for m, s in zip(main, solv):
-        assert m["N"] == s["N"] and m["kappa"] == s["kappa"]
-        rr, mk = report(f"exp_01_gemelo/solve_N{m['N']}_k{klabel(m['kappa']).replace('e-', 'e-0')}.json")
-        rows.append([f"${m['N']}$", kap(m["kappa"]) + mk, io.sci(m["J"]), io.sci(m["T"]), io.sci(m["reg"]), io.sci(m["J_ref"]),
-                     io.sci(rr, 1), f"${m['rel_err_L2']:.2f}$", io.sci(s["diff_inf"], 1)])
+    for m in main:
+        c = shown(f"exp_01_gemelo/solve_N{m['N']}_k{klabel(m['kappa']).replace('e-', 'e-0')}.json")
+        z = np.linspace(0.0, 5.0, len(c["q"]))
+        qref, Delta = q_ref_E1(z), z[1] - z[0]
+        e_rel = l2_P1(c["q"] - qref, Delta) / l2_P1(qref - 5.0, Delta)
+        if c["J"] == m["J"]:  # same control as the one summarised by exp_01_gemelo: the two computations must agree
+            assert abs(e_rel - m["rel_err_L2"]) < 1e-10
+        rows.append([f"${m['N']}$", kap(m["kappa"]) + c["mark"], io.sci(c["J"]), io.sci(c["T"]), io.sci(c["reg"]), io.sci(m["J_ref"]),
+                     io.sci(c["rho_rel"], 1), f"${e_rel:.2f}$", io.sci(c["diff_inf"], 1)])
     io.write_latex_table(TAB / "art_twin.tex",
                          ["$N$", "$\\kappa$", "$\\mathcal{J}(q)$", "$T(q)$", "$\\kappa\\|\\dot q\\|^{2}$", "$\\mathcal{J}(q_{\\rm ref})$",
                           "$\\rho/\\rho_{0}$", "$e_{\\rm rel}$", "$\\|q_{\\rm SPG}-q_{\\rm LB}\\|_{\\infty}$"],
@@ -75,10 +95,11 @@ def table_kappa():
     rows = []
     for t, name in (("a", "(a)"), ("b", "(b)")):
         for i, r in enumerate(d[t]):
-            rr, mk = report(f"exp_02_kappa/solve_{t}_{klabel(r['kappa']).replace('e-', 'e-0')}.json")
-            rows.append([name if i == 0 else "", kap(r["kappa"]) + mk, io.sci(r["T"]), io.sci(r["T_rel"]),
-                         io.sci(r["qdot2"]), io.sci(r["J"]), f"${r['qmin']:.2f}$", f"${r['qmax']:.2f}$", io.sci(rr, 1),
-                         io.sci(r["diff_inf"], 1)])
+            c = shown(f"exp_02_kappa/solve_{t}_{klabel(r['kappa']).replace('e-', 'e-0')}.json")
+            u1norm2 = r["T"] / r["T_rel"]
+            rows.append([name if i == 0 else "", kap(r["kappa"]) + c["mark"], io.sci(c["T"]), io.sci(c["T"] / u1norm2),
+                         io.sci(c["reg"] / r["kappa"]), io.sci(c["J"]), f"${c['q'].min():.2f}$", f"${c['q'].max():.2f}$",
+                         io.sci(c["rho_rel"], 1), io.sci(c["diff_inf"], 1)])
         if t == "a":
             rows.append("MIDRULE")
     io.write_latex_table(TAB / "art_kappa.tex",
@@ -119,7 +140,9 @@ def table_physical():
     rows = []
     for r in d["rows"]:
         frac = (r["w_ctrl"] - r["w_unc"]) / (r["w_target"] - r["w_unc"])
-        rr, mk = report(f"exp_04_fisico/solve_{r['target']}_{klabel(r['kappa']).replace('e-', 'e-0')}.json")
+        c = shown(f"exp_04_fisico/solve_{r['target']}_{klabel(r['kappa']).replace('e-', 'e-0')}.json", method=r["best"])
+        rr, mk = c["rho_rel"], c["mark"]
+        assert abs(c["J"] - r["J"]) <= 1e-12 * abs(r["J"])  # widths etc. in summary.json were computed for this control
         rows.append([names[r["target"]], kap(r["kappa"]) + mk,
                      f"${r['w_target']:.3f}$", f"${r['w_ctrl']:.3f}$", f"${100 * frac:.0f}\\%$",
                      io.sci(r["T_rel_uncontrolled"]), io.sci(r["T_rel"]), f"${r['qmin']:.2f}$", f"${r['qmax']:.2f}$", io.sci(rr, 1),
