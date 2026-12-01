@@ -1,0 +1,328 @@
+% ===================== 6. Metodo numerico =====================
+\section{Numerical solutions}
+\label{sec:method}
+
+\nuevo{In what follows we describe the discretization of each of the four steps of Algorithm~\ref{alg:psg}, represented by the four arrows of Figure~\ref{fig: 4flechas}: a Fourier pseudo-spectral method in the transverse variables combined with a fourth-order integrating factor Runge--Kutta scheme in $z$ for the state and costate systems (arrows 1 and 2), a quadrature rule for $g$ (arrow 3), and a finite element discretization of the obstacle problem \eqref{eq: variacional} solved by a primal--dual active set method (arrow 4).}
+
+To solve this problem numerically we use an indirect method of Forward Backward Sweep type based on equations \eqref{eq: cond_1er_orden_directo}-\eqref{eq: q*_optimo}. That is, starting from an admissible seed control, we look for a new control iteratively by solving each of the four arrows of the diagram \ref{fig: 4flechas}.
+In what follows we will describe the numerical method to solve each step of the iterative process.
+\bigskip
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}%[>=Stealth]
+
+	% Definir nodos q y u,theta
+	\node (q) at (-0.5,0) [draw, circle] {$q$};
+	\node (u) at (3.5,2) [draw, circle] {$u,\theta$};
+	% Flecha y ecuaciones
+	\draw[-latex] (q) -- node[below]{1} (u);
+	\node at (0,2) [above]{\small $ i u_{z}+\frac{1}{2}\nabla^{2} u=-2u \theta$};
+	\node at (0,1.5) [above]{$\nu\nabla^{2}\theta-q\theta=-|u|^{2}$};
+	\node at (0,1) [above]{\hspace{0.5cm}$u(0)=u_0$};
+
+	% Nodo p,y
+	\node (p) at (7.5,0) [draw, circle] {$p,y$};
+	% Flecha y ecuaciones
+	\draw[-latex] (u) -- node[below]{2} (p);
+	\node at (7,2) [above]{$i p_z+ \frac12 \nabla^{2} p=\nuevo{-2 p \theta -2i uy}$};
+	\node at (7,1.5)  [above]{$ \nu\nabla^{2}\ y -q y=\nuevo{-2\mathrm{Im}(\bar{u}p)}$};
+	\node at (7,1)  [above]{\hspace{1.4cm}$ p(\zeta)=u(\zeta)-u_1$};
+
+	%Nodo g
+	\node (g) at (3.5,-2) [draw, circle] {$g$};
+	% Flechas y ecuaciones
+	\draw[-latex] (p) -- node[above]{3} (g);
+	\node at (7,-2) {$g= \frac{1}{\kappa}\langle y, \theta \rangle_{L^2(\mathbb{R}^2)}$};
+
+	% Ultima flecha
+	\draw[-latex] (g) -- node[above]{4} (q) ;
+	\node at (1,-2) {$\inf_{q \in \Qg} \mathcal{V}(q) $};
+
+\end{tikzpicture}
+\caption{Iterative diagram \nuevo{of the forward--backward sweep: (1) state system, (2) costate system, (3) reduced gradient, (4) obstacle problem for the control.} \label{fig: 4flechas}}
+\end{figure}
+
+
+\subsection{Spectral Runge-Kutta for the nonhomogeneous problem}
+\label{sec:spectral-rk}
+
+Next we give a numerical method to solve in general form equations \eqref{eq: u*} and \eqref{eq: p}. We consider the equation
+\[
+ i \, v_{z} + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} v = f
+\]
+where $v(\boldsymbol{x}, z) \in \mathbb{C}$ and $f(\boldsymbol{x}, z) \in \mathbb{C}$,
+with $\boldsymbol{x} \in \mathbb{R}^{2}$ and $z \in [0,\zeta]$.
+
+In spectral terms we obtain
+\begin{align}
+\label{eq: v espectral}
+ i \, \hat{v}_{z}(\xi, z) - \frac{1}{2} \, \sigma(\xi) \, \hat{v}(\xi, z) = \hat{f}(\xi, z),
+\end{align}
+where $\sigma(\xi)=4\pi^2|\xi|^2$ is the multiplier associated with the operator $-\nabla_{\boldsymbol{x}}^{2}$.
+
+If we define $w(\xi, z) \in \mathbb{C}$ as
+\begin{align} \label{eq: def_w}
+ w(\xi, z) = e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{v}(\xi, z)
+\end{align}
+multiplying equation \eqref{eq: v espectral} by $\nuevo{e^{\tfrac{i}{2} z \sigma(\xi)}}$
+\begin{align}
+\label{eq: RK}
+\begin{split}
+ i \, \frac{\partial}{\partial z}\left(w(\xi, z)\right)
+ & = i \, e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{v}_{z}(\xi, z)
+ - \tfrac{1}{2} \, \sigma(\xi) \, e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{v}(\xi, z) \\
+ & = e^{\tfrac{i}{2} z \sigma(\xi)} \, \hat{f}(\xi, z).
+\end{split}
+\end{align}
+\nuevo{The change of variables \eqref{eq: def_w} is the classical integrating factor (Lawson) transformation \cite{Lawson1967,Trefethen2000,KassamTrefethen2005}: it removes the stiff linear term exactly, so that \eqref{eq: RK} can be integrated with an explicit Runge--Kutta method with a step size dictated by accuracy only.}
+
+In what follows we will derive a numerical method to solve the elliptic equations \eqref{eq: theta*} and \eqref{eq: y}. We consider the general equation:
+
+\begin{align*}
+	\nu \, \nabla_{\boldsymbol{x}}^{2}\psi - q(z) \, \psi & = \nuevo{\varrho},
+\end{align*}
+where  $\psi(\boldsymbol{x}, z) \in \mathbb{R}$ and $\nuevo{\varrho}(\boldsymbol{x}, z) \in \mathbb{R}$,
+with $\boldsymbol{x} \in \mathbb{R}^{2}$ and $z \in [0,\zeta]$.
+Applying Fourier's transform
+\begin{align*}
+-\nu \, \sigma(\xi) \, \hat{\psi}(\xi, z) - q(z) \, \hat{\psi}(\xi, z) & = \hat{\nuevo{\varrho}}(\xi, z)
+\end{align*}
+from where we obtain
+\begin{align} \label{eq: psi_trans}
+	\hat{\psi}(\xi, z)= - \frac{\hat{\nuevo{\varrho}}(\xi, z)}{\nu \sigma(\xi) +q(z)}.
+\end{align}
+
+\subsection{Coupled systems}
+
+We now want to solve numerically coupled Schr\"odinger--Poisson systems of the type \eqref{eq: cond_1er_orden_directo} and \eqref{eq: cond_1er_orden_adjunto}. We consider the general form
+\begin{align} \label{eq: acoplado_general}
+ i \, v_{z} + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} v & = \Gamma(z,v,\psi), \\
+ \nu \, \nabla_{\boldsymbol{x}}^{2}\psi - q \, \psi & = \Omega(z,v), \nuevo{\label{eq: acoplado_general_b}}
+\end{align}
+where $\nu > 0$, $q\in \Qg$, $v(\boldsymbol{x}, z) \in \mathbb{C}$ and $\psi(\boldsymbol{x}, z) \in \mathbb{R}$,
+with $\boldsymbol{x} \in \mathbb{R}^{2}$ and $z \in [0,\zeta]$.
+
+Using \eqref{eq: def_w} and \eqref{eq: psi_trans} for $\nuevo{\varrho}(\boldsymbol{x},z)=\Omega(z,v(\boldsymbol{x},z))$ we obtain
+
+\begin{align} \label{eq: psi_hat}
+		\hat{\psi}(\xi,z) & = - \frac{\tilde{\Omega}(z,w(\xi,z))}{\nu \sigma(\xi) +q(z)}
+\end{align}
+where
+\begin{align*}
+	\tilde{\Omega}(z,w) & = \mathcal{F}\left(\Omega\left(z, \mathcal{F}^{-1}\left(we^{-\tfrac{i}{2} z \sigma(\xi)}\right)\right)\right).
+\end{align*}
+
+Moreover, applying the inverse of Fourier transform to equations \eqref{eq: def_w} and \eqref{eq: psi_hat}, we can define
+\begin{align*}
+	R(\xi,z,w)=  e^{\frac{i}{2} \, z \, \sigma(\xi)} \, \mathcal{F} \left(\Gamma(z,v,\psi) \right)
+\end{align*}
+obtaining from \eqref{eq: RK}
+\begin{align} \label{eq: ode_w}
+	iw_{z} & = R(\xi,z, w).
+\end{align}
+
+Thus, setting $\Gamma(z,v,\psi)=-2v\psi$ and $\Omega(z,v)=-|v|^2$, solving \eqref{eq: ode_w} with $w(0)=\hat{u}_0$, and using \eqref{eq: psi_hat}, we can solve the forward state system \eqref{eq: cond_1er_orden_directo}, as indicated by arrow (1) in Figure \ref{fig: 4flechas}.
+
+For the backward costate system \eqref{eq: cond_1er_orden_adjunto}, \nuevo{which is of the form \eqref{eq: acoplado_general}--\eqref{eq: acoplado_general_b} with
+\begin{equation}\label{eq:gamma-omega-adjoint}
+   \Gamma(z,p,y)=-2\,\theta(z)\,p-2i\,u(z)\,y,\qquad \Omega(z,p)=-2\im\big(\overline{u(z)}\,p\big),
+\end{equation}
+}in order to transform the system in a forward problem like \eqref{eq: acoplado_general},  we consider the following change of variables:
+\begin{align*}
+	V(\boldsymbol{x},z) = \bar{v}(\boldsymbol{x},\zeta - z) \, , \Psi(\boldsymbol{x},z) = \psi(\boldsymbol{x},\zeta - z),
+\end{align*}
+where $\bar{v}$ is the conjugate.
+Thus
+\begin{align*}
+ i \, V_{z}(z) + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} V(z)
+ & = -i \, \bar{v}_{z}(\zeta - z) + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} \bar{v}(\zeta - z) \\
+ & = \bar{\Gamma}(\zeta - z, v(\zeta - z), \psi(\zeta - z)) = \bar{\Gamma}(\zeta - z, \bar{V}(z), \Psi(z)) \\
+ & = \tilde{\Gamma}(z, V(z), \Psi(z)),
+\end{align*}
+where $\tilde{\Gamma}(z, V, \Psi) = \bar{\Gamma}(\zeta - z, \bar{V}, \Psi)$. Moreover,
+\begin{align*}
+\nu \nabla_{\boldsymbol{x}}^{2}\Psi(z) - q(\zeta - z) \, \Psi(z)
+ & = \nu \nabla_{\boldsymbol{x}}^{2}\psi(\zeta - z) - q(\zeta - z) \, \psi(\zeta - z) \\
+ & = \Omega(\zeta - z, v(\zeta - z)) = \Omega(\zeta - z, \bar{V}(z)).
+\end{align*}
+Defining $\tilde{q}(z) = q(\zeta - z)$ and $\tilde{\Omega}(z, V) = \Omega(\zeta - z, \bar{V})$, we obtain
+\begin{align*}
+\nu  \nabla_{\boldsymbol{x}}^{2}\Psi(z) - \tilde{q}(z) \, \Psi(z) & = \tilde{\Omega}(z, V(z)).
+\end{align*}
+Using the same technique as for the forward system, we solve the system for the variables $V$ and $\Psi$, with initial condition $V(0)=\bar{v}(\zeta)$. This yields the solution of the backward costate system \eqref{eq: cond_1er_orden_adjunto}, corresponding to arrow (2) in Figure \ref{fig: 4flechas}.
+\nuevo{For the costate system \eqref{eq:gamma-omega-adjoint} the transformed nonlinearities are
+\[
+  \tilde\Gamma(z,V,\Psi)=-2\,\theta(\zeta-z)\,V+2i\,\overline{u(\zeta-z)}\,\Psi,\qquad \tilde\Omega(z,V)=2\im\big(u(\zeta-z)\,V\big).
+\]
+Equivalently, one may integrate \eqref{eq: ode_w} directly with a negative step; both procedures give the same discrete scheme.}
+
+\begin{nuevobloque}
+\subsection{Discretization and consistent evaluation of the gradient}
+\label{sec:discretization}
+
+\paragraph{Transverse discretization.} The plane $\R^{2}$ is replaced by the periodic box $[-R,R)^{2}$ with a uniform grid of $N\times N$ points, mesh size $\Delta x=2R/N$; the Fourier transform $\F$ is replaced by the discrete Fourier transform, computed with the FFT, and $\sigma$ by the corresponding discrete symbol $\sigma_{jk}=(\pi/R)^{2}(j^{2}+k^{2})$, $-N/2\le j,k<N/2$. Integrals over $\R^{2}$ are approximated by the rectangle rule $\Delta x^{2}\sum$, which is spectrally accurate for smooth periodic functions \cite{Trefethen2000}. The box must be large compared with the beam width and with the nonlocality length $(\nu/q)^{1/2}$ of the elliptic equation.
+
+\paragraph{Discretization in $z$ and control space.} We use three nested uniform grids in $[0,\zeta]$: a control grid with $n_{c}$ cells of width $\Delta=\zeta/n_{c}$ and nodes $Z_{j}=j\Delta$; a grid of step $h=\Delta/(4r)$ for the state, with $n_{z}=4rn_{c}$ steps ($r\ge1$ an integer); and the grid of step $2h$ for the costate. The control is discretized by continuous piecewise linear functions on the control grid,
+\[
+   q_{\Delta}(z)=\sum_{j=0}^{n_{c}}q_{j}\,\varphi_{j}(z),
+\]
+where $\varphi_{j}$ are the hat functions; $q_{0}$ is prescribed (and $q_{n_{c}}=q_{\zeta}$ if $\Qg=\Qadz$). For such functions the pointwise bounds $m\le q_{\Delta}\le M$ are equivalent to the nodal bounds $m\le q_{j}\le M$, and
+\[
+   \|\dot q_{\Delta}\|_{L^{2}}^{2}=\mathbf{q}^{\top}K\mathbf{q},\qquad K=\frac{1}{\Delta}\,\mathrm{tridiag}(-1,2,-1)\ \text{(with corner entries } 1/\Delta\text{)},
+\]
+is the stiffness matrix of the hat functions, which represents the inner product \eqref{def:a}.
+
+\paragraph{State (arrow 1).} With $\Gamma$ and $\Omega$ as above, \eqref{eq: ode_w} is integrated with the classical fourth-order Runge--Kutta method with fixed step $h$. Writing $\hat u_{n}\approx\hat u(z_{n})$, $z_{n}=nh$, $E=e^{-i\sigma h/4}$ (the free propagator over half a step) and $\mathcal{N}(\hat u,z)=\F\big(2i\,u\,\theta\big)$ with $\theta=\F^{-1}\big(\F(|u|^{2})/(\nu\sigma+q_{\Delta}(z))\big)$, one step reads
+\begin{align*}
+  k_{1}&=\mathcal{N}(\hat u_{n},z_{n}), &
+  k_{2}&=\mathcal{N}\big(E(\hat u_{n}+\tfrac h2k_{1}),z_{n}+\tfrac h2\big),\\
+  k_{3}&=\mathcal{N}\big(E\hat u_{n}+\tfrac h2k_{2},z_{n}+\tfrac h2\big), &
+  k_{4}&=\mathcal{N}\big(E^{2}\hat u_{n}+hEk_{3},z_{n}+h\big),
+\end{align*}
+\[
+   \hat u_{n+1}=E^{2}\hat u_{n}+\frac h6\big(E^{2}k_{1}+2E(k_{2}+k_{3})+k_{4}\big).
+\]
+The kinks of $q_{\Delta}$ are located at step boundaries, so the scheme retains its fourth order. A fixed step is used on purpose: the discrete cost
+\begin{equation}\label{def:Jh}
+   \J_{h}(\mathbf{q})=\Delta x^{2}\sum_{j,k}\big|u_{n_{z}}(x_{j},x_{k})-u_{1}(x_{j},x_{k})\big|^{2}+\kappa\,\mathbf{q}^{\top}K\mathbf{q}
+\end{equation}
+is then a smooth function of the nodal values, which is essential for line searches and for the verification of the gradient.
+
+\paragraph{Costate (arrow 2).} The states $u_{n}$ and $\theta_{n}$ are stored at all nodes $z_{n}$. The costate system is integrated backward with the same Runge--Kutta scheme with step $2h$, from $z_{n}$ to $z_{n-2}$; its stages require $u$, $\theta$ and $q_{\Delta}$ at $z_{n}$, $z_{n-1}$ and $z_{n-2}$ only, so that no interpolation in $z$ is needed. At every stage $y$ is obtained from \eqref{eq:adj-y} by \eqref{eq: psi_trans}.
+
+\paragraph{Reduced gradient (arrow 3).} At the nodes of the $2h$-grid we evaluate $G_{n}=\Delta x^{2}\sum y_{n}\theta_{n}\approx G[q_{\Delta}](z_{n})$, and we compute the moments
+\[
+   b_{j}\approx\int_{0}^{\zeta}G[q_{\Delta}](z)\,\varphi_{j}(z)\dd z
+\]
+with the composite Simpson rule on each control cell (on which $G\varphi_{j}$ is smooth). By \eqref{eq:DJ}, the gradient of $\J_{h}$ with respect to the free nodal values is approximated by
+\begin{equation}\label{eq:discrete-gradient}
+   \nabla_{\mathbf{q}}\J_{h}(\mathbf{q})\approx\mathbf{G}:=-2\,\mathbf{b}+2\kappa\,K\mathbf{q}
+\end{equation}
+(restricted to the free nodes). This is an ``optimize-then-discretize'' gradient: it is not the exact gradient of $\J_{h}$, but all its ingredients are fourth-order accurate in $h$, and the discrepancy is quantified in Section~\ref{sec:exp-verification}. The discrete Sobolev gradient is $\mathbf{s}=K_{FF}^{-1}\mathbf{G}_{F}$, where $F$ is the set of free nodes.
+
+\paragraph{Control update (arrow 4).} The discrete counterpart of $\Phi(q)=P_{\Qg}(q-\frac{1}{2\kappa}\nabla\J(q))$ is the solution of the quadratic program
+\begin{equation}\label{eq:qp}
+   \min_{\mathbf{r}}\ \frac12(\mathbf{r}-\mathbf{w})^{\top}K(\mathbf{r}-\mathbf{w})\quad\text{subject to}\quad m\le r_{j}\le M\ (j\in F),\quad r_{j}=q_{j}\ (j\notin F),
+\end{equation}
+with $\mathbf{w}=\mathbf{q}-\frac{1}{2\kappa}\mathbf{s}$, that is, the Galerkin discretization of the obstacle problem \eqref{eq: variacional} with $\int g\varphi_{j}$ replaced by $b_{j}/\kappa$. Its optimality conditions are the discrete version of \eqref{eq:kkt}--\eqref{eq:ncp}: with $\mathbf{f}=K_{FF}\mathbf{w}_{F}-K_{FD}(\mathbf{q}_{D}-\mathbf{w}_{D})$ ($D$ the prescribed nodes),
+\[
+   K_{FF}\mathbf{r}_{F}+\boldsymbol{\lambda}=\mathbf{f},\qquad \boldsymbol{\lambda}=\max\{0,\boldsymbol{\lambda}+c(\mathbf{r}_{F}-M)\}+\min\{0,\boldsymbol{\lambda}+c(\mathbf{r}_{F}-m)\} .
+\]
+We solve this system with the primal--dual active set method \cite{BergouniouxItoKunisch1999,HintermullerItoKunisch2002}, Algorithm~\ref{alg:pdas}, which is a semismooth Newton method and, since $K_{FF}$ is an M-matrix, converges in finitely many iterations; each iteration requires the solution of one tridiagonal system. When no bound is active the first iteration returns the solution $\mathbf{r}_{F}=K_{FF}^{-1}\mathbf{f}$ of the linear two-point boundary value problem.
+\end{nuevobloque}
+
+\begin{algorithm}[t]
+\caption{\nuevo{Primal--dual active set method for the discrete obstacle problem \eqref{eq:qp}}}\label{alg:pdas}
+\colornuevo
+\KwData{$K_{FF}$, $\mathbf{f}$, bounds $m<M$, $c>0$, initial guess $\mathbf{r}$, $\boldsymbol{\lambda}$}
+\Repeat{$\mathcal{A}^{+}$ and $\mathcal{A}^{-}$ do not change}{
+  $\mathcal{A}^{+}\leftarrow\{j:\lambda_{j}+c(r_{j}-M)>0\}$,\quad $\mathcal{A}^{-}\leftarrow\{j:\lambda_{j}+c(r_{j}-m)<0\}$,\quad $\mathcal{I}\leftarrow F\setminus(\mathcal{A}^{+}\cup\mathcal{A}^{-})$\;
+  $r_{j}\leftarrow M$ for $j\in\mathcal{A}^{+}$,\quad $r_{j}\leftarrow m$ for $j\in\mathcal{A}^{-}$\;
+  solve the tridiagonal system $K_{\mathcal{I}\mathcal{I}}\,\mathbf{r}_{\mathcal{I}}=\mathbf{f}_{\mathcal{I}}-K_{\mathcal{I}\mathcal{A}}\,\mathbf{r}_{\mathcal{A}}$, $\mathcal{A}=\mathcal{A}^{+}\cup\mathcal{A}^{-}$\;
+  $\boldsymbol{\lambda}\leftarrow\mathbf{f}-K_{FF}\mathbf{r}$ on $\mathcal{A}$,\quad $\boldsymbol{\lambda}\leftarrow0$ on $\mathcal{I}$\;
+}
+\end{algorithm}
+
+\subsection{\texorpdfstring{Computation of $q$\nuevo{: sine expansion and penalized gradient flow}}{Computation of q: sine expansion and penalized gradient flow}}
+\label{sec:penalty-flow}
+
+Given $\nuevo{y}$ and $\theta$ obtained from arrows (1) and (2) in Figure \ref{fig: 4flechas}, the computation of $g$ in arrow (3) is straightforward and can be carried out using a standard quadrature rule.
+
+To compute $q$, defined through the distributional inequality \eqref{eq: q*_optimo}, we use the equivalence established in Corollary \ref{co: q*_optimo_variacional} and  compute the unique solution of the variational inequality \eqref{eq: variacional}.
+\nuevo{Besides the active set method of Algorithm~\ref{alg:pdas}, which is the one used in the experiments, we describe an alternative based on a penalized gradient flow, which we used in a preliminary stage of this work and which is compared with Algorithm~\ref{alg:pdas} in Section~\ref{sec:exp-verification}. For simplicity we consider $\Qg=\Qadz$.}
+
+To this end, we employ a \nuevo{penalty} method, in which violations of the constraints defining the admissible set for $q$ are penalized. We consider the penalized variational problem
+
+\begin{align*}
+	\inf_{q \in H^{1}([0,\zeta])} \mathcal{V}_{\beta}(q) = \int_{0}^{\zeta} \left(\frac{1}{2} \dot{q}^{2}(z) - g(z) q(z) + \beta \, \Phi_{\nuevo{\mathrm{pen}}}(q)\right) \, dz,
+\end{align*}
+where $\beta > 0$ and
+\begin{align*}
+	\Phi_{\nuevo{\mathrm{pen}}}(q) =
+	\begin{cases}
+		\frac12 \, (q - M)^{2} & \text{ if }\, q > M, \\
+		\quad \ 0 & \text{ if }\, m \le q \le M, \\
+		\frac12 \, (m - q)^{2} & \text{ if }\, q < m.
+	\end{cases}
+\end{align*}
+
+The term $\Phi_{\nuevo{\mathrm{pen}}}(q)$ can be regarded as a penalty term that becomes active whenever $q$ lies outside the interval $[m,M]$. Thus, for sufficiently large values of $\beta$, the minimizer of the functional $\mathcal{V}_{\beta}$ is expected to be close to $q^{*}$, the solution of the variational inequality \eqref{eq: variacional}.
+\nuevo{Note that this is a quadratic exterior penalty (the penalized minimizer is in general not admissible), not a barrier.}
+
+To solve this problem, we consider the following gradient descent method:
+
+\begin{equation}
+	\label{eq: grad}
+		\begin{cases}
+			q_{t} = -\mathcal{V}_{\beta}'(q) = \ddot{q} + g - \beta \, \Phi_{\nuevo{\mathrm{pen}}}'(q) \\[4pt]
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta}.
+		\end{cases}
+	\end{equation}
+
+We decompose problem \eqref{eq: grad} into the following two subproblems:
+
+\begin{minipage}{0.45\linewidth}
+	\begin{align}
+		\label{eq: linear}
+		\tag{A}
+		\begin{cases}
+			q_{t} = \ddot{q} + g, \\
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta},
+		\end{cases}
+	\end{align}
+\end{minipage}
+\begin{minipage}{0.45\linewidth}
+	\begin{align}
+		\label{eq: nonlinear}
+		\tag{B}
+		\begin{cases}
+			q_{t} = - \beta \, \Phi_{\nuevo{\mathrm{pen}}}'(q), \\
+			q(0) = q_{0}, \ q(\zeta) = q_{\zeta}.
+		\end{cases}
+	\end{align}
+\end{minipage}
+\bigskip
+
+We will solve each subproblem separately, allowing us to apply time-splitting methods like Lie-Trotter \nuevo{\cite{Trotter1959,McLachlanQuispel2002}}.
+Let us define the linear function
+\begin{align*}
+	\nuevo{\ell}(z) = \left(1 - z/\zeta \right) \, q_{0} + z/\zeta \, q_{\zeta}
+\end{align*}
+and set $\nuevo{\varpi = q - \ell}$. Then $q$ solves \eqref{eq: linear} if and only if $\nuevo{\varpi}$ satisfies
+\begin{align*}
+	\begin{cases}
+		\nuevo{\varpi}_{t} = \ddot{\nuevo{\varpi}} + g, \\
+		\nuevo{\varpi}(0) = 0, \ \nuevo{\varpi}(\zeta) = 0.
+	\end{cases}
+\end{align*}
+Expanding $g$ and $\nuevo{\varpi}$ in Fourier sine series,
+\begin{align*}
+	g(z) & = \sum_{k = 1}^{\infty} \hat{g}_{k}\, \sin(\lambda_{k} \, z), \\
+	\nuevo{\varpi}(z,t) & = \sum_{k = 1}^{\infty} \hat{\nuevo{\varpi}}_{k}(t) \, \sin(\lambda_{k} \, z)
+\end{align*}
+where $\lambda_{k} = k \, \pi /\zeta$, we obtain
+\begin{align}\label{eq:heat-modes}
+	\hat{\nuevo{\varpi}}_{k}(t) = e^{-\lambda_{k}^{2} \, t} \, \hat{\nuevo{\varpi}}_{k}(0) + \lambda_{k}^{-2}\left(1 - e^{-\lambda_{k}^{2} \, t}\right) \, \hat{g}_{k},
+\end{align}
+from where we obtain $q$.
+\nuevo{The artificial time evolution is started from the current control, $q(\cdot,0)=q_{k}$. Letting $t\to\infty$ in \eqref{eq:heat-modes} gives the solution of the unconstrained problem in closed form,
+\begin{equation}\label{eq:sine-solution}
+   w_{g}(z)=\ell(z)+\sum_{k=1}^{\infty}\lambda_{k}^{-2}\,\hat g_{k}\,\sin(\lambda_{k}z),
+\end{equation}
+which can be evaluated with the discrete sine transform; for $\Qg=\Qad$ the same formula holds with $\ell\equiv q_{0}$ and $\lambda_{k}=(k-\frac12)\pi/\zeta$. Hence no artificial time stepping is needed when the bounds are inactive.}
+\medskip
+
+The nonlinear problem \eqref{eq: nonlinear} can be solved explicitly. For each $z$, its solution is given by
+\begin{align*}
+	q(z,t) =
+	\begin{cases}
+		e^{-\beta \, t} \, q(z,0) + \left(1 -  e^{-\beta \, t}\right) \, M & \text{ if } q(z,0) > M, \\[2pt]
+		q(z,0) & \text{ if } m \le q(z,0) \le M, \\[2pt]
+		e^{-\beta \, t} \, q(z,0) + \left(1 -  e^{-\beta \, t}\right) \, m & \text{ if } q(z,0) < m.
+	\end{cases}
+\end{align*}
+
+\begin{nuevobloque}
+One step of size $\delta t$ of the Lie--Trotter scheme consists of the exact flow of \eqref{eq: linear} followed by the exact flow of \eqref{eq: nonlinear}; for $\beta\,\delta t\to\infty$ the second substep reduces to the pointwise projection onto $[m,M]$. The scheme converges, as $t\to\infty$, to a stationary state that approximates $q^{*}$, but it has two drawbacks with respect to Algorithm~\ref{alg:pdas}. First, the stationary state of the split scheme carries an error that depends on $\delta t$ and $\beta$, whereas the slowest mode of \eqref{eq:heat-modes} relaxes at the rate $\lambda_{1}^{2}=\pi^{2}/\zeta^{2}$, so that of the order of $\zeta^{2}/(\pi^{2}\delta t)$ steps are needed to reduce the error by a factor $e$. Second, a stopping test based on the increment between consecutive iterates, $\max_{z}|q^{(n+1)}-q^{(n)}|\le\mathrm{tol}$, only guarantees a residual of the order of $\mathrm{tol}/\delta t$ and may stop the iteration prematurely; the increment must be divided by $\delta t$. Both effects are illustrated in Section~\ref{sec:exp-verification}. By contrast, Algorithm~\ref{alg:pdas} returns the exact solution of the discrete problem \eqref{eq:qp} after a few tridiagonal solves.
+\end{nuevobloque}

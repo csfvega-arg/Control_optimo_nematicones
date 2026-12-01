@@ -1,0 +1,8 @@
+Pilot (quick=False), sections (1, 2, 3, 4, 5)
+
+===== section 1: sec1_timings =====
+N=64 workers=1: state solve 0.24 s (store 0.25 s), full gradient (state+adjoint) 0.41 s
+N=64 workers=4: state solve 0.25 s (store 0.23 s), full gradient (state+adjoint) 0.39 s
+N=128 workers=1: state solve 0.97 s (store 0.93 s), full gradient (state+adjoint) 1.30 s
+N=128 workers=4: state solve 0.86 s (store 1.02 s), full gradient (state+adjoint) 1.45 s
+N=256 workers=1: state solve 3.87 s (store 3.94 s), full gradient (state+adjoint) 7.40 s

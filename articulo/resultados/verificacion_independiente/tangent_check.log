@@ -1,0 +1,4 @@
+u(0) recuperado al retroceder: err = 3.554447978966673e-16
+FD       J'[dq] = -0.9331727431
+tangente J'[dq] = -0.9331727441  rel.err vs FD 1.12e-09
+adjunto  J'[dq] = -0.9331727441  rel.err vs tangente 2.27e-14

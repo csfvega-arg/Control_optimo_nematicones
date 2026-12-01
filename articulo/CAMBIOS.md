@@ -1,0 +1,149 @@
+# CAMBIOS — registro de lo que es traducción fiel y de lo que es nuevo (Grupo 1)
+
+Versión: v1. Archivos fuente: `main.tex` + `secciones/*.tex`. Convención (PROTOCOLO.md): todo lo nuevo o
+modificado va en azul (`\nuevo{}`, `nuevobloque`, `\colornuevo`); en negro queda solo la traducción fiel
+del borrador (`Control_Optimo_borrador.tex`) o texto que ya estaba en inglés en el borrador / en AMOP 2024.
+Versión limpia: `pdflatex -jobname=main_limpio "\def\versionlimpia{1}\input{main.tex}"`.
+
+## 1. Decisiones del matemático
+
+### 1.1 Condiciones de borde de q (pedido explícito)
+
+**Decisión: el artículo trata los dos casos en pie de igualdad**, con una notación unificada
+(`\Qg ∈ {Q_ad, Q_ad^ζ}` y el espacio de variaciones `\Vz`): extremo final **libre** (el marco de AMOP 2024,
+condición natural `q̇*(ζ) = 0`) y extremo final **fijo** (`q(ζ) = q_ζ`, el del borrador). Todos los teoremas
+(condiciones necesarias, existencia/unicidad del subproblema, regularidad, convergencia del algoritmo) y el
+código valen para ambos.
+
+Justificación:
+1. AMOP 2024 demostró existencia y condiciones necesarias para el extremo libre; el borrador pasó al extremo
+   fijo "para caracterizar unívocamente q*". Esa motivación no es necesaria: la unicidad del minimizador de `V`
+   solo usa `q(0) = q0` (convexidad estricta en `q̇`), así que vale igual con extremo libre (Prop. 4.1).
+2. El conjunto con extremo fijo es un convexo cerrado de H¹ contenido en el de AMOP: la existencia de óptimo y
+   las condiciones necesarias se trasladan sin cambios (variaciones con `δq(ζ) = 0`). Se dice explícitamente
+   en la Sección 2.
+3. Con extremo libre aparece el término de borde `2κ q̇(ζ) δq(ζ)`: la forma "distribucional" (44g) de AMOP no
+   lo captura; por eso el teorema de condiciones necesarias se enuncia en forma **débil** (válida en ambos
+   casos) y la condición natural `q̇*(ζ) = 0` se demuestra en el Teorema 4.4 (incluso cuando `q*(ζ)` está sobre
+   una cota).
+4. Físicamente ambos tienen sentido (nada fija el campo de polarización a la salida; o bien la celda debe
+   empalmar con una sección de polarización prescrita). No hace falta elegir uno para que el artículo sea correcto.
+5. El Coordinador fijó (decisión D2 de `ESTADO_PROYECTO.md`) el extremo fijo como caso principal, a confirmar
+   por la autora. El tratamiento unificado es compatible con D2: en los experimentos se indica en cada caso qué
+   conjunto se usa, y **cuál de los dos se presenta como "principal" es solo una cuestión de redacción** (Remark 2.2)
+   que la autora puede cambiar sin tocar ningún resultado.
+
+### 1.2 Hipótesis nueva en el Teorema C¹+C² (corrección matemática)
+
+El enunciado del borrador (ii)–(iii) es **falso** si el valor prescrito de q en un extremo está sobre una cota,
+y (ii) es falso en los extremos `a_i = 0` / `b_i = ζ` (ahí las variaciones se anulan y no hay información sobre
+`q̇*`). Contraejemplo: extremo fijo, `g ≡ 0`, `q0 < q_ζ = M`: la solución es la recta, que llega a `M` con
+pendiente no nula. Se agregó la hipótesis `m < q0 < M` (y `m < q_ζ < M` en el caso fijo), se restringió (ii) a
+`a_i > 0`, `b_i < ζ`, y se agregó el Remark 4.12 con el contraejemplo.
+
+### 1.3 Plantilla
+
+No se pudo obtener `sn-jnl.cls` (sin acceso a la web de Springer ni a CTAN desde el entorno; no viene en
+TeX Live). Se usa `article` 11pt con disposición equivalente (título, autores y afiliaciones, resumen,
+Keywords, MSC 2020, secciones numeradas, Introduction primera y Conclusions última, Declarations, referencias
+numeradas en orden alfabético con `natbib` + `abbrvnat`). El cuerpo no usa nada específico de la clase, así que
+pasar a `sn-jnl` es cambiar el preámbulo. Las normas de JOTA no pudieron verificarse en la página oficial
+(ver `NORMAS_JOTA.md`).
+
+### 1.4 Otras decisiones de redacción
+- La figura de las cuatro flechas se dejó en blanco y negro (el borrador usaba azul/violeta/cian para `q`,
+  `u`, `p`; el azul queda reservado para marcar texto nuevo).
+- Los seis listados de pseudocódigo del borrador (`T_gamma`, `T_omega`, `R`, casos particulares, problemas (A)
+  y (B)) se reemplazaron por dos algoritmos compactos (Algoritmos 1 y 2) y por las fórmulas del RK4 con factor
+  integrante en el texto. El contenido de esos listados está en el código (`articulo/codigo/`).
+- Notación: se conserva `q*` (asterisco) del borrador para la solución del subproblema con `g` dado y `q⋆`
+  (estrella, como AMOP) para el control óptimo; se aclara al comienzo de la Sección 4.
+
+## 2. Texto en negro: correspondencia con el borrador
+
+| Lugar en el artículo | Origen en el borrador | Tipo |
+|---|---|---|
+| §2: sistema (2.2), `Q_ad`, `u[q,u0]`, problema variacional y `J` | Introducción del borrador (ya en inglés; proviene de AMOP §1) | copia fiel |
+| §2: definición (2.4) de `Q_ad^ζ` | Sec. 2 del borrador, ec. (def: control set) | copia fiel |
+| §3: frase "As a direct consequence…" y enunciado del Teorema 3.3 (estado, condición final) | Teorema 1 del borrador (ya en inglés) | copia fiel, salvo las ecuaciones del coestado y la condición de optimalidad (azul) |
+| §4: frase "We will show that given g…" y problema (4.1) | Sec. 2 del borrador (ya en inglés) | copia fiel |
+| §4: Proposición 4.1 y su demostración | Proposición 1 del borrador (castellano) | traducción fiel |
+| §4: Proposición 4.2 y su demostración | Proposición 2 del borrador (castellano) | traducción fiel |
+| §4: Corolario 4.3 y frase siguiente | borrador (ya en inglés) | copia fiel |
+| §4.1: definición de `A(q)`, Teorema 4.4 (i)–(iv) | "Regularidad", Teorema C1+C2 (castellano) | traducción fiel + añadidos en azul |
+| §4.1: Lemas 4.6, 4.7, 4.8, 4.10 y demostraciones | Lemas `ddq`, `eta`, `dotq = 0` y lema C¹ del borrador (castellano) | traducción fiel + correcciones en azul |
+| §6: párrafo "To solve this problem numerically we use an indirect method…" | borrador, Sec. 3 (castellano) | traducción fiel |
+| §6: Figura 1 (diagrama de cuatro flechas) | figura del borrador | misma figura; ecuaciones del coestado corregidas (azul); sin colores |
+| §6.1 "Spectral Runge-Kutta…": ecuaciones (6.1)–(6.4) y texto | borrador (castellano + inglés) | traducción/copia fiel |
+| §6.2 "Coupled systems": forma general, `R`, cambio de variables para el sistema hacia atrás | borrador (castellano + inglés) | traducción/copia fiel |
+| §6.4 "Computation of q": penalización, flujo de gradiente, problemas (A) y (B), serie de senos, solución explícita de (B) | borrador (ya en inglés) | copia fiel, con los cambios marcados en azul |
+
+Todo lo demás (título, resumen, introducción, recordatorio de AMOP, Prop. 3.1 y su demostración, Corolario 3.2,
+observaciones, fórmula de proyección, Lema 4.9, demostración del Teorema 4.4, Remarks, toda la Sección 5,
+§6.3, Algoritmos 1 y 2, experimentos, conclusiones) es **nuevo** y va en azul.
+
+## 3. Cambios puntuales sobre texto traducido (marcados en azul dentro de pasajes negros)
+
+Erratas de HALLAZGOS §5 y otras detectadas al verificar:
+
+1. **Teorema 3.3 (Teorema 1 del borrador):** ecuaciones del coestado corregidas:
+   `i p_z = −½∇²p − 2pθ* − 2i u* y`, `ν∇²y − q* y = −2 Im(ū* p)`; condición de optimalidad en forma débil
+   (válida con extremo libre o fijo). Verificado: deducción propia (Prop. 3.1), `gradcheck.py`, y un chequeo
+   independiente con el modelo tangente (`codigo/verificacion_independiente/tangent_check.py`: identidad adjunta
+   con error relativo 2·10⁻¹⁴).
+2. **Sec. 4, primera frase:** `g(t)` → `g(z)`.
+3. **Prop. 4.1, demostración:** "por el lema de Fatou" → semicontinuidad inferior débil de la norma (Fatou no
+   aplica a convergencia débil); límites escritos sobre la subsucesión; las dos funciones minimizantes pasan a
+   llamarse `q^a, q^b` (en el borrador `q_0, q_1`, que chocaba con el dato `q_0`); se agrega que la unicidad
+   usa `q^a(0) = q^b(0)`.
+4. **Prop. 4.2:** `η ∈ H¹₀` → `η ∈ V` (espacio de variaciones del caso que corresponda); se define `T(η)`
+   (el borrador lo usaba sin definirlo: la definición estaba comentada).
+5. **Lema 4.6:** entornos intersecados con `[0,ζ]`; derivadas laterales en los extremos.
+6. **Lema 4.8 (q̇*(b_i⁻) = 0):** "uniformemente continua en A(q*)" → Lipschitz en cada componente (que es lo
+   que se usa); hipótesis `b_i < ζ`; `δ` además menor que `ζ − b_i` y tal que `q* > m` en el soporte de `η`
+   (para que `q* − εη` sea admisible); `‖g‖` → `1 + ‖g‖` en el denominador (caso `g ≡ 0`); se cierra el hueco de
+   la existencia del intervalo con `q̇* ≤ 0` (argumento elemental, sin circularidad); erratas
+   `q̇*(b_i)` → `q̇*(b_i⁻)` y cota final `½ q*(b_i)` → `½ q̇*(b_i⁻)`.
+7. **Lema 4.10 (C¹):** fórmula de Taylor con resto integral: `(z' − a_i)` → `(z − z')` en el integrando y
+   `(z' − a_i)²` → `(z − a_i)²` en la cota; `a_i > z_0` → `a_i ≥ z_0`; `q̈` → `q̈*`; caso `z_0 = ζ` con extremo
+   libre (usa el Lema 4.9 nuevo).
+8. **Teorema 4.4:** hipótesis (4.9); (ii) restringido a extremos interiores y con la condición natural
+   `q̇*(ζ) = 0` en el caso libre; (iii) ampliado a `W^{2,∞}` con `q̈* = −g χ_A`; (iv) enunciado con la hipótesis
+   correcta (intervalos interiores), como `∫ g = 0`, más las condiciones de signo de `g` en el conjunto de
+   contacto. La nota roja "ver si vale la pena dejarlo" se resolvió: se deja, corregido, porque da el
+   multiplicador y sus signos (Remark 4.5), que es lo que usa el método de conjunto activo.
+9. **§6.1:** "multiplicando por `i e^{iσz/2}`" → por `e^{iσz/2}` (la cuenta que sigue corresponde a eso);
+   el dato de la ecuación elíptica genérica se llamaba `g` (chocaba con `g = ⟨y,θ⟩/κ`) → `ϱ`.
+10. **§6.2:** se agregan `Γ`, `Ω` del coestado **corregido** y sus transformadas `Γ̃`, `Ω̃` (las de "Casos
+    particulares" del borrador eran las del adjunto de AMOP).
+11. **§6.4:** "barrier method" → "penalty method" (es una penalización exterior cuadrática); `Φ` → `Φ_pen`
+    (para no chocar con el mapa `Φ` de la Sección 5); la función lineal `θ(z)` → `ℓ(z)` y `u = q − θ` →
+    `ϖ = q − ℓ` (notas rojas "cambiar el nombre de u"); cita para Lie–Trotter (nota roja "poner cita");
+    dato inicial del flujo artificial (nota roja "no falta decir cómo se toma q(z,0)"): el control actual;
+    se agrega el límite `t → ∞` (solución exacta por serie de senos, con el factor `λ_k⁻²` que faltaba en el
+    Algoritmo (A) del borrador) y la versión para extremo libre.
+12. **Algoritmos del borrador:** las erratas (falta `λ_k⁻²` en (A); `M` por `m` en la rama `q < m` de (B);
+    índice de suma de la DST inversa) desaparecen con los listados; el código nuevo las tiene bien
+    (`codigo/nematicon_oc/obstacle.py`, testeado).
+
+## 4. Contenido nuevo (todo en azul)
+
+- Título, resumen, palabras clave, MSC, introducción (motivación, trabajos previos, contribuciones).
+- §2: notación, conjuntos admisibles unificados, Teorema 2.1 (resultados de AMOP que se usan), Remark 2.2.
+- §3: Proposición 3.1 (adjunto corregido, con demostración completa), Corolario 3.2, demostración del
+  Teorema 3.3, Remark 3.4 (forma distribucional y término de borde), **Remark 3.5 (corrección de AMOP 2024)**,
+  Remark 3.6 (estructura hamiltoniana: `P = −ip` resuelve el linealizado homogéneo).
+- §4: lectura como proyección H¹ y dependencia Lipschitz (4.6)–(4.8); Remark 4.5 (sistema de
+  complementariedad); Lema 4.9 (condición natural); demostración del Teorema 4.4; Remark 4.12.
+- §5 completa: el barrido adelante–atrás es un gradiente de Sobolev proyectado con paso `1/(2κ)`
+  (Prop. 5.1), Algoritmo 1 (relajación con Armijo), Lema 5.2 (Lipschitz del gradiente reducido),
+  Teorema 5.3 (descenso monótono, tasa sublineal del residuo, convergencia fuerte en H¹ de subsucesiones a
+  puntos estacionarios), Remarks 5.4–5.5.
+- §6.3: discretización completa y gradiente consistente; Algoritmo 2 (conjunto activo primal-dual);
+  discusión de las limitaciones del esquema de penalización + Lie–Trotter.
+- §7 (experimentos) y §8 (conclusiones), declaraciones.
+
+## 5. Bibliografía
+
+Ver `BIBLIOGRAFIA_VERIFICADA.md`. Solo se citan entradas verificadas; las que no se pudieron verificar se
+quitaron del texto.

@@ -1,0 +1,105 @@
+% ===================== 2. Planteo del problema =====================
+\section{\tnuevo{Problem Statement and Preliminaries}}
+\label{sec:problem}
+
+\begin{nuevobloque}
+Throughout the paper $L^{2}(\R^{2})$ denotes the \emph{real} Hilbert space of complex-valued square integrable functions on $\R^{2}$, endowed with the inner product
+\begin{equation}\label{eq:inner}
+  \ip{f}{h}_{L^{2}} = \re \int_{\R^{2}} \overline{f}\, h \dd x ,
+\end{equation}
+and $H^{s}(\R^{2})$ are the usual Sobolev spaces. The independent variable $z\in[0,\zeta]$ is the coordinate along the optical axis and plays the role of time; $\Lap=\partial_{x_1}^{2}+\partial_{x_2}^{2}$ is the Laplacian in the transverse variables and a dot denotes differentiation with respect to $z$.
+\end{nuevobloque}
+
+We study an optimal control problem for the coupled system
+ considering the control $q=q\left(  z\right) :$%
+\begin{subequations} \label{eq: lineal q variable}
+	\begin{align}
+		0=&  i\partial_{z}u+\frac{1}{2}\nabla^{2} u+2u\theta, \label{eq: u}\\
+		0=&  \nu\nabla^{2}\theta-q(z)\theta+|u|^{2}, \label{eq: theta}
+	\end{align}
+\end{subequations}
+\nuevo{where $u$ is the complex amplitude of the beam, the real function $\theta$ describes the reorientation of the director field, and $\nu>0$ measures the nonlocality of the medium.}
+
+We introduce the set of admissible controls
+\begin{align}\label{def:Qad}
+	\Qad =
+	\{q \in H^{1}([0,\zeta]): q(0)=q_0 \text{ and } m \le q(z) \le M \text{ for all } z \}
+\end{align}
+with $q_0$ given, and say that $q$ is an admissible control if $q\in\Qad$.
+\nuevo{We assume $0<m<M$ and $m\le q_{0}\le M$. In \eqref{def:Qad} the terminal value $q(\zeta)$ is free, as in \cite{SanchezBorgnaRial2024}. We shall also consider the variant in which the terminal value of the control is prescribed,}
+\begin{align} \label{def: control set}
+	\Qadz = \left\{q \in H^{1}([0,\zeta]): 0 < m \le q(z) \le M, q(0) = q_{0}, q(\zeta) = q_{\zeta} \right\},
+\end{align}
+\nuevo{with $m\le q_{\zeta}\le M$ given. Both sets are nonempty, convex and closed in $H^{1}([0,\zeta])$. When a statement holds for both of them we write $\Qg\in\{\Qad,\Qadz\}$ for the admissible set and
+\begin{equation}\label{def:V0}
+  \Vz=\{\eta\in H^{1}([0,\zeta]):\ \eta(0)=0\}\ \ \text{if } \Qg=\Qad,
+  \qquad
+  \Vz=H^{1}_{0}([0,\zeta])\ \ \text{if } \Qg=\Qadz ,
+\end{equation}
+for the corresponding space of variations, so that $q-\tilde q\in\Vz$ for all $q,\tilde q\in\Qg$. By the Poincar\'e inequality $\Vz$ is a Hilbert space with the inner product and norm
+\begin{equation}\label{def:a}
+   a(\eta,\xi)=\int_{0}^{\zeta}\dot\eta(z)\,\dot\xi(z)\dd z,\qquad \|\eta\|_{a}=a(\eta,\eta)^{1/2},
+\end{equation}
+and
+\begin{equation}\label{eq:poincare}
+   \|\eta\|_{C([0,\zeta])}\le \zeta^{1/2}\,\|\eta\|_{a}\qquad\text{for all }\eta\in\Vz .
+\end{equation}
+Table~\ref{tab:two-cases} summarizes what changes between the two settings; apart from these items, all statements and proofs below are identical in both cases. The choice between $\Qad$ and $\Qadz$ is discussed in Remark~\ref{rem:endpoint}.}
+
+\begin{table}[ht]
+\centering\colornuevo
+\caption{\nuevo{The two admissible sets considered in this paper.}}\label{tab:two-cases}
+\begin{tabular}{lll}
+\toprule
+ & $\Qg=\Qad$ (free terminal value) & $\Qg=\Qadz$ (fixed terminal value)\\
+\midrule
+condition at $z=\zeta$ & none on $q$; natural condition $\dot q^{\star}(\zeta)=0$ & $q(\zeta)=q_{\zeta}$\\
+space of variations $\Vz$ & $\{\eta\in H^{1}:\eta(0)=0\}$ & $H^{1}_{0}([0,\zeta])$\\
+eigenfunctions of $-\mathrm{d}^{2}/\mathrm{d}z^{2}$ on $\Vz$ & $\sin\big((k-\tfrac12)\pi z/\zeta\big)$ & $\sin(k\pi z/\zeta)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Given $q$ an admissible control and $u_0$
+initial data we will call $u[q,u_0]$ the solution of system \eqref{eq: lineal q variable}
+associated to the control $q$ with initial data $u(0)=u_0$. Also, we will write $u[q]$ when no confusion can arise.
+\nuevo{Likewise, $\theta[q]$ denotes the corresponding solution of \eqref{eq: theta}.}
+
+In this article, we will consider the variational problem
+\begin{align}
+	\label{probl_var}
+	0\le \mathcal{J}^{\star} = \inf_{q\in\Qg} \mathcal{J}(q) \end{align}
+where
+\begin{align}\label{def:J}
+	\mathcal{J}(q) = \|u[q,u_0](\zeta)- u_1 \|^2_{L^2(\mathbb{R}^2)} + \kappa \|\dot{q}\|^2_{L^{2}([0,\zeta])}
+\end{align}
+and  $u_1$ is a given desired target, \nuevo{and $\kappa>0$ is a regularization parameter.}
+
+\begin{nuevobloque}
+We collect the results of \cite{SanchezBorgnaRial2024} that will be used in the sequel. For $q>0$ we write $A_{q}=-\nu\Lap+q$, which is an isomorphism from $H^{2}(\R^{2})$ onto $L^{2}(\R^{2})$, self-adjoint in $L^{2}(\R^{2})$, with $\|A_{q}^{-1}f\|_{H^{2}}\le K(m)\|f\|_{L^{2}}$ for all $q\ge m$ \cite[Lemma 2]{SanchezBorgnaRial2024}.
+
+\begin{theorem}[{\cite{SanchezBorgnaRial2024}}]\label{th:amop}
+Let $u_{0}\in H^{s}(\R^{2})$ with $s\in\{1,2\}$ and $q\in\Qad$.
+\begin{enumerate}[{\rm (a)}]
+\item System \eqref{eq: lineal q variable} with $u(0)=u_{0}$ has a unique solution $u=u[q]\in C([0,\zeta],H^{s}(\R^{2}))\cap C^{1}([0,\zeta],H^{s-2}(\R^{2}))$, $\theta=\theta[q]=A_{q}^{-1}|u|^{2}\in C([0,\zeta],H^{2}(\R^{2}))$, and $\|u(z)\|_{L^{2}}=\|u_{0}\|_{L^{2}}$ for all $z$.
+\item For every $R>0$ there is a constant $C_{R}$ such that, for all $q,\tilde q\in\Qad$ with $\|q\|_{H^{1}},\|\tilde q\|_{H^{1}}\le R$,
+\begin{equation}\label{eq:lipschitz-state}
+  \|u[q]-u[\tilde q]\|_{C([0,\zeta],H^{1})}+\|\theta[q]-\theta[\tilde q]\|_{C([0,\zeta],H^{2})}\le C_{R}\,\|q-\tilde q\|_{C([0,\zeta])} .
+\end{equation}
+\item The map $q\mapsto u[q]$ is Fr\'echet differentiable and, for $\delta q\in H^{1}([0,\zeta])$ with $\delta q(0)=0$, the derivative $v=D_{q}u[q](\delta q)\in C([0,\zeta],H^{1}(\R^{2}))\cap C^{1}([0,\zeta],H^{-1}(\R^{2}))$ is the unique (mild) solution of the linearized system
+\begin{subequations}\label{eq:linearized}
+\begin{align}
+  \partial_{z}v&=\frac{i}{2}\Lap v+2i\,\theta\, v+2i\,u\,w, \qquad v(0)=0,\label{eq:lin-v}\\
+  A_{q}w&=2\re(\overline{u}\,v)-\theta\,\delta q .\label{eq:lin-w}
+\end{align}
+\end{subequations}
+\item Problem \eqref{probl_var} with $\Qg=\Qad$ admits at least one optimal control $\qs\in\Qad$.
+\end{enumerate}
+\end{theorem}
+
+Items (a)--(d) are, respectively, Theorem~2 and Corollary~3, estimates (16) and (19) with Remark~3, Propositions~2 and~3 (equations (27) and (31)--(32)), and Theorem~3 of \cite{SanchezBorgnaRial2024}. Since $\Qadz\subset\Qad$ is convex and closed with respect to uniform convergence, the proof of \cite[Theorem 3]{SanchezBorgnaRial2024} applies verbatim to $\Qadz$; hence problem \eqref{probl_var} also has a solution when $\Qg=\Qadz$.
+
+\begin{remark}[Free versus fixed terminal value]\label{rem:endpoint}
+The set $\Qad$, with $q(\zeta)$ free, is the one for which existence and necessary conditions were established in \cite{SanchezBorgnaRial2024}; it is the natural choice when nothing prescribes the bias field at the output plane. The set $\Qadz$ is appropriate when the cell must be matched to a prescribed bias at $z=\zeta$, for instance a subsequent uniformly biased section; it also leads to the simplest formulas (homogeneous Dirichlet conditions for the variations and sine expansions, see Section~\ref{sec:penalty-flow}). All the results below are stated and proved for both sets, and both are implemented in the numerical method. Two differences are worth noting. First, with a free terminal value the optimal control satisfies the natural (transversality) condition $\dot q^{\star}(\zeta)=0$ (Theorem~\ref{th: C1+C2}), whereas with a fixed terminal value $\dot q^{\star}(\zeta)$ is in general different from zero. Second, uniqueness of the control determined by the optimality condition for a given costate holds in both cases (Proposition~\ref{prop:existence}); it does not require prescribing $q(\zeta)$.
+\end{remark}
+\end{nuevobloque}

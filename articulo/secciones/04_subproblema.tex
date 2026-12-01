@@ -1,0 +1,342 @@
+% ===================== 4. Caracterizacion de la condicion de optimalidad =====================
+\section{Characterization of the optimality condition}
+\label{sec:subproblem}
+
+\nuevo{Condition \eqref{eq: q*_optimo} couples $\qs$ with the state and the costate through the function $g=g[\qs]$ defined in \eqref{def:g}. In this section we freeze $g$ and study \eqref{eq: q*_optimo} as a problem for the control alone. Throughout the section $\Qg\in\{\Qad,\Qadz\}$, $\Vz$ is the space \eqref{def:V0}, and $q^{*}$ denotes the solution of the frozen problem for a given $g$; the optimal control $\qs$ of Section~\ref{sec:optimality} is recovered for $g=g[\qs]$.}
+
+We will show that given \nuevo{$g\in C([0,\zeta])$, for instance} $g(z)=\frac{1}{\kappa}\langle y, \theta^{\star} \rangle_{L^2} $, the solution \nuevo{$q^*\in \Qg$} for equation  \eqref{eq: q*_optimo} exists and is the unique solution of the variational problem
+\begin{align}
+	\label{eq: variacional}
+	\inf_{q \in \Qg} \mathcal{V}(q) , \qquad \mathcal{V}(q)= \int_{0}^{\zeta} \left(\frac{1}{2} \dot{q}^{2}(z) - g(z) q(z)\right) \, dz.
+\end{align}
+\begin{proposition}\label{prop:existence}
+	The functional $\mathcal{V}$ is bounded from below and there exists a unique $q^{*} \in \Qg$ such that
+	$\mathcal{V}(q^{*}) = \inf_{q \in \Qg} \mathcal{V}(q)$.
+\end{proposition}
+\begin{proof}
+	If $q \in \Qg$, then $\|q\|_{L^{\infty}([0,\zeta])} \le M$,
+	therefore
+	\begin{align*}
+		\mathcal{V}(q) & \ge \frac{1}{2} \|\dot{q}\|_{L^{2}([0,\zeta])}^{2} - M \|g\|_{L^{1}([0,\zeta])} \ge - M \|g\|_{L^{1}([0,\zeta])}.
+	\end{align*}
+	Let $q_{n} \in \Qg$ be a minimizing sequence; by the previous inequality $\|\dot{q}_{n}\|_{L^{2}([0,\zeta])}$ is bounded.
+	Therefore, there exist a subsequence $q_{n_{j}} \in \Qg$ and $q^{*} \in H^{1}([0,\zeta])$ such that
+	$q_{n_{j}}\rightharpoonup q^{*}$ in $H^{1}([0,\zeta])$.
+	Since $H^{1}([0,\zeta]) \hookrightarrow C([0,\zeta])$ compactly, we may assume $q_{n_{j}} \rightrightarrows q^{*}$.
+	By \nuevo{the weak lower semicontinuity of the $L^{2}$ norm} and the uniform convergence
+	\begin{align*}
+		\int_{0}^{\zeta} \frac{1}{2} (\dot{q}^{*})^{2}(z) \, dz & \le \liminf_{\nuevo{j}\to\infty} \int_{0}^{\zeta} \frac{1}{2} \dot{q}_{\nuevo{n_j}}^{2}(z) \, dz, \\
+		\int_{0}^{\zeta} g(z) q^{*}(z) \, dz & = \lim_{\nuevo{j}\to\infty} \int_{0}^{\zeta} g(z) q_{\nuevo{n_j}}(z) \, dz,
+	\end{align*}
+	hence $\mathcal{V}(q^{*}) \le \lim_{n\to\infty} \mathcal{V}(q_{n})$.
+	Moreover, by the uniform convergence we have $q^{*}(0) = \lim\limits_{n \to \infty} q_{n}(0) = q_{0}$,
+	$q^{*}(\zeta) = \lim\limits_{n \to \infty} q_{n}(\zeta) = q_{\zeta}$ \nuevo{(if $\Qg=\Qadz$)} and $m \le q^{*}(z) \le M$.
+	Therefore, $q^{*} \in \Qg$ and it attains the infimum of the functional.
+
+	Suppose that \nuevo{$q^{a}, q^{b}$}$ \in \Qg$ are two functions where the infimum of the functional is attained;
+	since the set $\Qg$ is convex, $q_{t} = (1 - t) q^{a} + t q^{b} \in \Qg$ for $t \in (0,1)$ and
+	therefore
+	\begin{align*}
+		0 \ge \inf_{q \in \Qg} \mathcal{V}(q) - \mathcal{V}(q_{t})
+		& = (1 - t) \mathcal{V}(q^{a}) + t \mathcal{V}(q^{b}) - \mathcal{V}(q_{t})  \\
+		& = \frac{1}{2} t (1 - t) \int_{0}^{\zeta} \left(\dot{q}^{a} - \dot{q}^{b}\right)^{2} \, dz \ge 0,
+	\end{align*}
+	from which we deduce $\dot{q}^{a} = \dot{q}^{b}$; \nuevo{since $q^{a}(0)=q^{b}(0)=q_{0}$,} this implies $q^{a} = q^{b}$.
+\end{proof}
+\begin{proposition}\label{prop:equivalence}
+	Let $q^{*} \in \Qg$; the following statements are equivalent:
+	\begin{enumerate}[{\rm i.}]
+		\item \label{it: minimo} $q^{*}$ is the minimum of $\mathcal{V}$ \nuevo{in $\Qg$}.
+		\item \label{it: KT} Let \nuevo{$\eta \in \Vz$} be such that $q^{*} + \eta \in \Qg$, then
+		\begin{align}
+			\label{eq: Tq le 0}
+			\nuevo{T(\eta):=}\int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \, \dot{\eta}(z) + g(z) \, \eta(z)\right) \, dz \le 0.
+		\end{align}
+	\end{enumerate}
+\end{proposition}
+\begin{proof} \phantom{x} \\
+	\noindent
+	\eqref{it: minimo}$\Rightarrow$\eqref{it: KT}
+
+	\noindent
+	Since $\Qg$ is convex, and given that $q^{*}, q^{*}+\eta \in \Qg$, we have $q^{*} + t \eta = (1 - t) q^{*} + t (q^{*} + \eta) \in \Qg$
+	for $t \in (0,1)$. Since $q^{*}$ attains the minimum,
+	\begin{align*}
+		0 \ge \mathcal{V}(q^{*}) - \mathcal{V}(q^{*} + t \eta)
+		= t \int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \dot{\eta}(z) + g(z) \eta(z)\right) dz
+		- \frac{1}{2} t^{2} \int_{0}^{\zeta} \dot{\eta}^{2}(z) \, dz.
+	\end{align*}
+	Since the previous inequality holds for $t \in (0, 1)$, \nuevo{dividing by $t$ and letting $t\to0^{+}$ we obtain} \eqref{eq: Tq le 0}.
+
+	\noindent
+	\eqref{it: KT}$\Rightarrow$\eqref{it: minimo}
+
+	If $q \in \Qg$, then $\eta = q - q^{*}$ satisfies the hypotheses of \eqref{it: KT}, therefore \eqref{eq: Tq le 0} holds.
+	On the other hand,
+	\begin{align*}
+		\mathcal{V}(q) = \mathcal{V}(q^{*}) + \frac{1}{2} \int_{0}^{\zeta} \dot{\eta}^{2}(z) dz
+		+ \int_{0}^{\zeta} \left(\dot{q}^{*}(z) \dot{\eta}(z) - g(z) \eta(z)\right) dz \ge \mathcal{V}(q^{*}) ,
+	\end{align*}
+	which proves \eqref{it: minimo}.
+\end{proof}
+\begin{corollary} \label{co: q*_optimo_variacional}
+	Given $g\in C([0,\zeta])$, there exists a unique $q^{*} \in \Qg$ satisfying \eqref{eq: Tq le 0} and therefore the variational inequality \eqref{eq: q*_optimo}.
+\end{corollary}
+
+\begin{nuevobloque}
+Problem \eqref{eq: variacional} is a one-dimensional obstacle problem with two obstacles, and it can also be read as a projection. Let $w_{g}$ be the minimizer of $\mathcal{V}$ without the bound constraints, i.e.\ the unique function such that
+\begin{equation}\label{def:wg}
+   w_{g}-q\in\Vz\ \text{ for } q\in\Qg,\qquad a(w_{g},\eta)=\int_{0}^{\zeta}g\,\eta\dd z\quad\text{for all }\eta\in\Vz,
+\end{equation}
+that is, $-\ddot w_{g}=g$ in $(0,\zeta)$, $w_{g}(0)=q_{0}$, and $\dot w_{g}(\zeta)=0$ if $\Qg=\Qad$ or $w_{g}(\zeta)=q_{\zeta}$ if $\Qg=\Qadz$. Then $\mathcal{V}(q)=\frac12\|q-w_{g}\|_{a}^{2}+\mathrm{const}$ for $q\in\Qg$, and therefore
+\begin{equation}\label{eq:projection}
+   q^{*}=P_{\Qg}(w_{g}),
+\end{equation}
+where $P_{\Qg}$ denotes the projection onto the closed convex set $\Qg$ with respect to $\|\cdot\|_{a}$. Since projections are nonexpansive and, by \eqref{def:wg} and \eqref{eq:poincare}, $\|w_{g}-w_{\tilde g}\|_{a}\le\zeta^{1/2}\|g-\tilde g\|_{L^{1}([0,\zeta])}$, the solution depends Lipschitz continuously on the datum:
+\begin{equation}\label{eq:lipschitz-obstacle}
+   \|q^{*}[g]-q^{*}[\tilde g]\|_{a}\le\zeta^{1/2}\,\|g-\tilde g\|_{L^{1}([0,\zeta])}\le\zeta^{3/2}\,\|g-\tilde g\|_{C([0,\zeta])} .
+\end{equation}
+\end{nuevobloque}
+
+In the next section we analyse the regularity of the solution $q^*$ satisfying inequality \eqref{eq: Tq le 0}.
+
+\subsection{Regularity}
+
+Since $\Qg \subset C([0,\zeta]) $, if $q \in \Qg$,
+the set
+\begin{align*}
+	\mathcal{A}(q) = \left\{z \in [0,\zeta]: m < q(z) < M \right\}
+\end{align*}
+is an open subset of the interval $[0,\zeta]$ and therefore
+$\mathcal{A}(q) = [0,\zeta] \cap\cup_{i \in I} (a_{i}, b_{i})$, where $I$ is a countable set
+and $(a_{i}, b_{i})\cap(a_{i'}, b_{i'}) = \varnothing$ if $i,i' \in I$, $i \ne i'$. Moreover $q(a_{i}) = m, M$ (if $a_{i} > 0$) and $q(b_{i}) = m, M$
+(if $b_{i} < \zeta$).
+\nuevo{We call $\mathcal{A}(q)$ the \emph{inactive set} and its complement $[0,\zeta]\setminus\mathcal{A}(q)$ the \emph{contact set}. We assume in this subsection that the prescribed boundary values are not on the bounds:
+\begin{equation}\label{hyp:interior}
+   m<q_{0}<M,\qquad\text{and}\qquad m<q_{\zeta}<M\ \text{ if }\ \Qg=\Qadz ,
+\end{equation}
+so that $0\in\mathcal{A}(q)$ (and $\zeta\in\mathcal{A}(q)$ if $\Qg=\Qadz$) for every $q\in\Qg$; see Remark~\ref{rem:endpoints-on-bounds} for the remaining cases.}
+\begin{theorem}
+	\label{th: C1+C2}
+	Let $g \in C([0,\zeta])$ \nuevo{and assume \eqref{hyp:interior}}; if $q^{*} \in \Qg$ is the solution of \eqref{eq: Tq le 0},
+	then
+	\begin{enumerate}[{\rm (i)}]
+		\item $q^{*} \in C^{2}(\mathcal{A}(q^{*}))$ and it satisfies $\ddot{q}^{*}(z) + g(z) = 0$ for $z \in
+		\mathcal{A}(q^{*})$.
+		\item $\dot{q}^{*}$ is \nuevo{Lipschitz continuous on each interval $(a_{i},b_{i})$, with constant $\|g\|_{C([0,\zeta])}$,} and
+		$\dot{q}^{*}(a_{i}^{+}) = 0$ \nuevo{if $a_{i}>0$,} and $\dot{q}^{*}(b_{i}^{-}) = 0$ \nuevo{if $b_{i}<\zeta$. If $\Qg=\Qad$, then also $\dot q^{*}(\zeta)=0$.}
+		\item $q^{*} \in C^{1}([0,\zeta])$ and $\dot{q}^{*}(z) = 0$
+		for all $z \in [0,\zeta] \setminus \mathcal{A}(q^{*})$. \nuevo{Moreover, $\dot q^{*}$ is Lipschitz continuous on $[0,\zeta]$ with constant $\|g\|_{C([0,\zeta])}$; that is, $q^{*}\in W^{2,\infty}(0,\zeta)$, and $\ddot q^{*}=-g\,\chi_{\mathcal{A}(q^{*})}$ almost everywhere.}
+		\item On each interval $(a_{i}, b_{i})$ \nuevo{with $a_{i}>0$ and $b_{i}<\zeta$ (or with $a_{i}>0$ and $b_{i}=\zeta$ if $\Qg=\Qad$) we have $\int_{a_{i}}^{b_{i}}g\dd z=0$; in particular} the function $g$ changes sign \nuevo{there. Furthermore, $g\ge0$ on $\{q^{*}=M\}$ and $g\le0$ on $\{q^{*}=m\}$.}
+	\end{enumerate}
+\end{theorem}
+
+\begin{nuevobloque}
+\begin{remark}[Complementarity system]\label{rem:kkt}
+By Theorem~\ref{th: C1+C2}, the function $\mu:=\ddot q^{*}+g=g\,\chi_{[0,\zeta]\setminus\mathcal{A}(q^{*})}\in L^{\infty}(0,\zeta)$ is a Lagrange multiplier for the bound constraints: $q^{*}$ is characterized by
+\begin{equation}\label{eq:kkt}
+  -\ddot q^{*}+\mu=g\ \text{ a.e. in }(0,\zeta),\qquad \mu\ge0\ \text{on }\{q^{*}=M\},\quad \mu\le0\ \text{on }\{q^{*}=m\},\quad \mu=0\ \text{on }\mathcal{A}(q^{*}),
+\end{equation}
+together with $q^{*}(0)=q_{0}$ and $\dot q^{*}(\zeta)=0$ (if $\Qg=\Qad$) or $q^{*}(\zeta)=q_{\zeta}$ (if $\Qg=\Qadz$). Equivalently, for any $c>0$,
+\begin{equation}\label{eq:ncp}
+   \mu=\max\{0,\mu+c\,(q^{*}-M)\}+\min\{0,\mu+c\,(q^{*}-m)\}\quad\text{a.e. in }(0,\zeta),
+\end{equation}
+which is the reformulation used by the primal--dual active set method of Section~\ref{sec:method} \cite{HintermullerItoKunisch2002}. The regularity $W^{2,\infty}$ is the optimal one for obstacle problems \cite{BrezisStampacchia1968,KinderlehrerStampacchia2000}: in general $\ddot q^{*}$ jumps across the free boundary $\partial\mathcal{A}(q^{*})$. Statement (iv) says that the optimal control cannot leave a bound and return to a bound unless $g$ changes sign in between, and that it can rest on the upper (lower) bound only where $g\ge0$ ($g\le0$).
+\end{remark}
+\end{nuevobloque}
+
+\nuevo{The proof of Theorem~\ref{th: C1+C2} is divided into several lemmas.}
+\begin{lemma}
+	\label{le: ddq}
+	Under the hypotheses of Theorem \ref{th: C1+C2}, $q^{*} \in C^{2}(\mathcal{A}(q^{*}))$ and
+	$\ddot{q}^{*}(z) + g(z) = 0$ for $z \in \mathcal{A}(q^{*})$.
+\end{lemma}
+\begin{proof}
+	Given a point $z_{0} \in \mathcal{A}(q^{*})$, there exist $\varepsilon, r > 0$
+	such that $m + \varepsilon < q^{*}(z) < M - \varepsilon$, for \nuevo{$z \in (z_{0} - r, z_{0} + r)\cap[0,\zeta]$}.
+	For \nuevo{$\eta \in C_{c}^{\infty}((z_{0} - r, z_{0} + r)\cap(0,\zeta))$} and $\epsilon > 0$ sufficiently small,
+	$q^{*} \pm \epsilon \, \eta \in \Qg$. Therefore,
+	inequality \eqref{eq: Tq le 0} holds for $\pm \eta$, from which we deduce
+	\begin{align*}
+		\int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \, \dot{\eta}(z) + g(z) \, \eta(z)\right) \, dz = 0.
+	\end{align*}
+	Since $\eta$ is arbitrary, we obtain the result: \nuevo{$\ddot q^{*}=-g$ in the sense of distributions in $(z_{0}-r,z_{0}+r)\cap(0,\zeta)$, and $g$ is continuous; at the points $z_{0}\in\{0,\zeta\}\cap\mathcal{A}(q^{*})$ the derivatives are understood as one-sided.}
+\end{proof}
+\begin{lemma}
+	\label{le: eta}
+	Given $0\le a_{-} < b_{-} < a_{+} < b_{+} \le \zeta$ there exists $\eta \in C_{c}^{\infty}(0, \zeta)$
+	satisfying
+	\begin{enumerate}[{\rm (i)}]
+		\item $0 \le \eta \le 1$. \label{it: eta 1}
+		\item $\mathrm{supp}(\eta) \subset (a_{-}, b_{+})$.  \label{it: eta 2}
+		\item $\mathrm{supp}(\dot{\eta}) \subset (a_{-}, b_{-}) \cup (a_{+}, b_{+})$ and
+		\begin{align*}
+			\int_{a_{-}}^{b_{-}} \dot{\eta}(z) \, dz = -\int_{a_{+}}^{b_{+}} \dot{\eta}(z) \, dz = 1.
+		\end{align*}
+		\label{it: eta1 1}
+		\item $\dot{\eta}(z) \ge 0 $ for $z \in (a_{-}, b_{-})$,
+		$\dot{\eta}(z) \le 0 $ for $z \in (a_{+}, b_{+})$. \label{it: eta1 2}
+	\end{enumerate}
+\end{lemma}
+\begin{proof}
+	Let $\varphi \in C_{c}^{\infty}(0,1)$ be such that $\varphi \ge 0$ with integral $1$; we define
+	\begin{align*}
+		\eta_{1}(z) = \left\{
+		\begin{array}{cl}
+			\phantom{-}\lambda_{-} \, \varphi\left(\lambda_{-} \, (z - a_{-})\right) &
+			\text{if } z \in (a_{-}, b_{-}) \\[8pt]
+			-\lambda_{+} \, \varphi\left(\lambda_{+} \, (z - a_{+})\right) &
+			\text{if } z \in (a_{+}, b_{+}) \\[8pt]
+			0 & \text{otherwise}
+		\end{array}
+		\right.
+	\end{align*}
+	where $\lambda_{\pm} = (b_{\pm} - a_{\pm})^{-1}$. Taking
+	\begin{align*}
+		\eta(z) = \int_{0}^{z} \eta_{1}(z') \, dz',
+	\end{align*}
+	we have $\eta \in C^{\infty}(0,\zeta)$ and $\dot{\eta} = \eta_{1}$
+	satisfies conditions (\ref{it: eta1 1}) and (\ref{it: eta1 2}).
+	Since $\eta_{1}(z) \ge 0$ for $z \in (0, a_{+})$, $\eta $ is increasing \nuevo{there} and $\eta(z) \ge 0$.
+	Also, $\eta$ is decreasing in $(a_{+}, b_{+})$ since $\dot{\eta} \le 0$.
+	For $z \ge b_{+}$, we have
+	\begin{align*}
+		\eta(z) & = \int_{a_{-}}^{b_{-}} \lambda_{-} \, \varphi\left(\lambda_{-} \, (z' - a_{-})\right) dz'
+		-\int_{a_{+}}^{b_{+}} \lambda_{+} \, \varphi\left(\lambda_{+} \, (z' - a_{+})\right) dz' \\
+		& = \int_{0}^{1} \varphi(t) \, dt - \int_{0}^{1} \varphi(t) \, dt = 0,
+	\end{align*}
+	which proves that $\eta \in C_{c}^{\infty}(0,\zeta)$ satisfies (\ref{it: eta 1}) and (\ref{it: eta 2}).
+\end{proof}
+\begin{lemma}
+	\label{le: dotq = 0}
+	Under the hypotheses of Theorem \ref{th: C1+C2}, $\dot{q}^{*}$ is \nuevo{Lipschitz continuous on each interval $(a_{i},b_{i})$ with constant $\|g\|_{C([0,\zeta])}$,} and $\dot{q}^{*}(a_{i}^{+}) = 0$ \nuevo{if $a_{i}>0$,} and $\dot{q}^{*}(b_{i}^{-}) = 0$ \nuevo{if $b_{i}<\zeta$}.
+\end{lemma}
+\begin{proof}
+	By Lemma \ref{le: ddq}, $\ddot{q}^{*}(z) = -g(z)$ for all $z \in \mathcal{A}(q^{*})$ and since $g \in C([0,\zeta])$,
+	$\dot{q}^{*}$ is \nuevo{Lipschitz continuous on each connected component of} the set $\mathcal{A}(q^{*})$.
+	Therefore, the limits $\dot{q}^{*}(a_{i}^{+})$ and $\dot{q}^{*}(b_{i}^{-})$ exist.
+
+	We consider the case $q^{*}(b_{i}) = M$ \nuevo{with $b_{i}<\zeta$}; since $q^{*}(z) < M$ for $z \in (a_{i},b_{i})$,
+	we have $\dot{q}^{*}(b_{i}^{-}) \ge 0$. We will assume that $\dot{q}^{*}(b_{i}^{-}) > 0$
+	and reach a contradiction.
+	We take
+	\begin{align*}
+		0 < \delta <
+		\min\left\{b_{i} - a_{i},\ \nuevo{\zeta-b_{i},}\ \frac{\dot{q}^{*}(b_{i}^{-})}{4 \,\nuevo{(1+\|g\|_{C([0,\zeta])})}}\right\},
+	\end{align*}
+	\nuevo{and such that $q^{*}(z)>m$ for $|z-b_{i}|\le\delta$, which is possible because $q^{*}(b_{i})=M>m$.}
+	By the continuity of $\dot{q}^{*}$, there exists an interval
+	$(a_{-}, b_{-}) \subset (b_{i} - \delta, b_{i})$ such that
+	$\dot{q}^{*}(z) > \frac{1}{2}\dot{q}^{*}(b_{i}^{-})$ for $z \in (a_{-}, b_{-})$.
+	If $q^{*}(z) = M$ for all $b_{i} < z < b_{i} + \delta$, then
+	$\dot{q}^{*}(z) = 0$ \nuevo{there}.
+	Otherwise, $(b_{i}, b_{i} +\delta) \cap\mathcal{A}(q^{*}) \ne \varnothing$\nuevo{: there is $z_{1}\in(b_{i},b_{i}+\delta)$ with $q^{*}(z_{1})<M$, which belongs to an interval $(a_{j},b_{j})$ with $b_{i}\le a_{j}<z_{1}$ and $q^{*}(a_{j})=M$; as $q^{*}(z_{1})-q^{*}(a_{j})=\int_{a_{j}}^{z_{1}}\dot q^{*}\dd z<0$ and $\dot q^{*}$ is continuous on $(a_{j},z_{1}]$, there is a subinterval of $(a_{j},z_{1})$ where $\dot q^{*}<0$.}
+	In both cases, there exists an interval $(a_{+}, b_{+}) \subset (b_{i}, b_{i} +\delta)$
+	satisfying $\dot{q}^{*}(z) \le 0$ for all $z \in (a_{+}, b_{+})$.
+	Let us take $\eta$ as in Lemma \ref{le: eta}. For $\epsilon > 0$ sufficiently small
+	$q = q^{*}- \epsilon \, \eta \in \Qg$, therefore $T(-\varepsilon \eta)\le 0$ and consequently
+	\begin{align}
+		\label{eq: intq_g}
+		\begin{split}
+			0 & \le \int_{0}^{\zeta} \left(-\dot{q}^{*}(z) \, \dot{\eta}(z) + g(z) \, \eta(z)\right) \, dz \\
+			& = -\int_{a_{-}}^{b_{-}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz
+			- \int_{a_{+}}^{b_{+}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz
+			+ \int_{a_{-}}^{b_{+}} g(z) \, \eta(z) \, dz
+		\end{split}
+	\end{align}
+	Since $\dot{q}^{*}(z) > \frac{1}{2}\dot{q}^{*}(b_{i}\nuevo{^{-}}) > 0$ and $\dot{\eta}(z) \ge 0$
+	in the interval $(a_{-}, b_{-})$, we have
+	\begin{align*}
+		-\int_{a_{-}}^{b_{-}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz
+		\le -\frac{1}{2}\dot{q}^{*}(b_{i}\nuevo{^{-}}) \int_{a_{-}}^{b_{-}} \dot{\eta}(z) \, dz
+		= -\frac{1}{2}\dot{q}^{*}(b_{i}\nuevo{^{-}}).
+	\end{align*}
+	Similarly, $\dot{q}^{*}(z) \le 0$ and $\dot{\eta}(z) \le 0$ in the interval $(a_{+}, b_{+})$,
+	from which
+	\begin{align*}
+		-\int_{a_{+}}^{b_{+}} \dot{q}^{*}(z) \, \dot{\eta}(z) \, dz \le 0.
+	\end{align*}
+	Since $\|\eta\|_{C([0,\zeta])} \le 1$ and $b_{+} - a_{-} < 2 \delta$,
+	\begin{align*}
+		\int_{a_{-}}^{b_{+}} g(z) \, \eta(z) \, dz
+		\le 2 \, \delta \, \|g\|_{C([0,\zeta])} < \frac{1}{2} \, \nuevo{\dot q^{*}(b_{i}^{-})}
+	\end{align*}
+	which contradicts inequality \eqref{eq: intq_g}.
+	The cases $q^{*}(b_{i}) = m$, $q^{*}(a_{i}) = m, M$ \nuevo{(with $a_{i}>0$)} are proved in a similar way.
+\end{proof}
+
+\begin{nuevobloque}
+\begin{lemma}\label{le:natural}
+Under the hypotheses of Theorem~\ref{th: C1+C2}, if $\Qg=\Qad$ and $(a_{i},\zeta)$ is a connected component of $\mathcal{A}(q^{*})\cap(0,\zeta)$, then $\dot q^{*}(\zeta^{-})=0$.
+\end{lemma}
+\begin{proof}
+The limit $\dot q^{*}(\zeta^{-})$ exists by Lemma~\ref{le: dotq = 0}. Suppose first that $m<q^{*}(\zeta)<M$. Let $\eta\in C^{\infty}([0,\zeta])$ with support in $(a_{i},\zeta]$. Then $\eta\in\Vz$ and $q^{*}\pm\epsilon\eta\in\Qad$ for $\epsilon>0$ small, so that $T(\eta)=0$. Integrating by parts and using $\ddot q^{*}=-g$ in $(a_{i},\zeta)$ we get $0=T(\eta)=-\dot q^{*}(\zeta^{-})\,\eta(\zeta)$, and the claim follows by choosing $\eta(\zeta)=1$.
+
+Suppose now that $q^{*}(\zeta)=M$ (the case $q^{*}(\zeta)=m$ is analogous). Since $q^{*}<M$ in $(a_{i},\zeta)$, we have $\dot q^{*}(\zeta^{-})\ge0$. Assume $\dot q^{*}(\zeta^{-})>0$ and let $\delta\in(0,\zeta-a_{i})$ be such that $\dot q^{*}>\frac12\dot q^{*}(\zeta^{-})$ and $q^{*}>m$ on $(\zeta-\delta,\zeta)$. Let $\phi\in C^{\infty}([0,\zeta])$ be nondecreasing with $\phi=0$ on $[0,\zeta-\delta]$ and $\phi(\zeta)=1$. For $\epsilon>0$ small, $q^{*}-\epsilon\phi\in\Qad$, hence $T(-\phi)\le0$, that is,
+\[
+   \frac12\,\dot q^{*}(\zeta^{-})\le\int_{\zeta-\delta}^{\zeta}\dot q^{*}\,\dot\phi\dd z\le\int_{\zeta-\delta}^{\zeta}g\,\phi\dd z\le\delta\,\|g\|_{C([0,\zeta])} ,
+\]
+which is impossible for $\delta$ small.
+\end{proof}
+\end{nuevobloque}
+
+\begin{lemma}\label{le:C1}
+	Under the hypotheses of Theorem \ref{th: C1+C2}, $q^{*} \in C^{1}([0,\zeta])$ and if $z \in [0,\zeta]\setminus\mathcal{A}(q^{*})$
+	then $\dot{q}^{*}(z) = 0$.
+\end{lemma}
+\begin{proof}
+	Let $z_0 \in [0,\zeta]\setminus\mathcal{A}(q^{*})$\nuevo{; by \eqref{hyp:interior}, $z_{0}>0$}. Suppose $q^{*}(z_{0}) = M$ \nuevo{and $z_{0}<\zeta$}; we will prove that $\dot{q}^{*}(z_{0}^{+}) = 0$.
+	By the continuity of $q^{*}$, there exists $r > 0$ such that if $z_{0} < z < z_{0} + r$, then
+	$q^{*}(z) > m$. Hence, for all $z\in [z_0,z_0+r]\setminus \mathcal{A}(q^{*})$ we have $q^{*}(z) = M$ and
+	\begin{align*}
+		\frac{q^{*}(z) - q^{*}(z_{0})}{z - z_{0}} = 0.
+	\end{align*}
+	Let  $z \in \nuevo{(z_0,z_0+r)} \cap \mathcal{A}(q^{*})$; then there exists an interval $(a_{i},b_{i})$
+	such that $z \in (a_{i},b_{i})$ with $z_{0} \le a_{i} < z$ \nuevo{and $q^{*}(a_{i})=M$}.
+	From Taylor's formula with integral remainder for $q^{*}$ at the point $a_{i}$ and Lemma
+	\ref{le: dotq = 0} we have
+	\begin{align*}
+		q^{*}(z) & = q^{*}(a_{i}) + \dot{q}^{*}(a_{i}\nuevo{^{+}}) (z - a_{i})
+		+ \int_{a_{i}}^{z} \nuevo{(z - z')} \, \ddot{q}^{*}(z') \, dz' \\
+		& = M - \int_{a_{i}}^{z} \nuevo{(z - z')} \, g(z') \, dz'
+		\ge M - \frac{1}{2} \, \|g\|_{C([0,\zeta])} \, \nuevo{(z - a_{i})^{2}} \\
+		& \ge M - \frac{1}{2} \, \|g\|_{C([0,\zeta])} \, (z - z_{0})^{2},
+	\end{align*}
+	from which we obtain the inequalities
+	\begin{align*}
+		0 \ge \frac{q^{*}(z) - q^{*}(z_{0})}{z - z_{0}}
+		\ge - \frac{1}{2} \, \|g\|_{C([0,\zeta])} \, (z - z_{0}).
+	\end{align*}
+	We deduce that $\dot{q}^{*}(z_{0}^{+}) = 0$. Analogously, one proves that $\dot{q}^{*}(z_{0}^{-}) = 0$ \nuevo{(when $z_{0}=\zeta$, which can only happen if $\Qg=\Qad$, one uses Lemma~\ref{le:natural} for the interval ending at $\zeta$, if there is one)}.  The other cases are obtained similarly.
+
+	The continuity of $\dot{q}^{*}$ in $\mathcal{A}(q^{*})$ is proved in Lemma \ref{le: ddq};
+	it remains to see that it is continuous at $z_{0} \in [0,\zeta]\setminus\mathcal{A}(q^{*})$; we will show that
+	$\dot{q}^{*}(z) \to 0$ as $z \to z_{0}^{+}$.
+	We assume $q^{*}(z_{0}) = M$; by continuity $q^{*}(z) > m$ if $z \in (z_{0}, z_{0} + r)$,
+	therefore if $z \in (z_{0}, z_{0} + r)\setminus\mathcal{A}(q^{*})$, $q^{*}(z) = M$ \nuevo{and $\dot q^{*}(z)=0$ by the first part of the proof}.
+	On the other hand, if $z \in (z_{0}, z_{0} + r)\cap\mathcal{A}(q^{*})$,
+	$z \in (a_{i},b_{i})$ with \nuevo{$a_{i} \ge z_{0}$}, then
+	\begin{align*}
+		|\dot{q}^{*}(z)| = |\dot{q}^{*}(z) - \dot{q}^{*}(a_{i}^{+})|
+		\le \int_{a_{i}}^{z} |\ddot{q}\nuevo{^{*}}(z')| \, dz' \le \|g\|_{C([0,\zeta])} |z - z_{0}|.
+	\end{align*}
+	The other cases are proved similarly.
+\end{proof}
+
+\begin{nuevobloque}
+\begin{proof}[Proof of Theorem~\ref{th: C1+C2}]
+Statements (i) and (ii) are Lemmas~\ref{le: ddq}, \ref{le: dotq = 0} and \ref{le:natural}; when $\Qg=\Qad$ and $\zeta\notin\mathcal{A}(q^{*})$, $\dot q^{*}(\zeta)=0$ by Lemma~\ref{le:C1}. The first part of (iii) is Lemma~\ref{le:C1}.
+
+\emph{Lipschitz continuity of $\dot q^{*}$.} Let $0\le z<z'\le\zeta$. If $z$ and $z'$ belong to the same component of $\mathcal{A}(q^{*})$, then $|\dot q^{*}(z')-\dot q^{*}(z)|\le\|g\|_{C([0,\zeta])}|z'-z|$ by (i). Otherwise the contact set meets $[z,z']$; let $c\le c'$ be its smallest and largest points in $[z,z']$. Since $\dot q^{*}(c)=\dot q^{*}(c')=0$ and $[z,c)$, $(c',z']$ are contained in components of $\mathcal{A}(q^{*})$ (or are empty),
+\[
+  |\dot q^{*}(z')-\dot q^{*}(z)|\le|\dot q^{*}(z')-\dot q^{*}(c')|+|\dot q^{*}(c)-\dot q^{*}(z)|\le\|g\|_{C([0,\zeta])}\big((z'-c')+(c-z)\big)\le\|g\|_{C([0,\zeta])}\,|z'-z| .
+\]
+Hence $q^{*}\in W^{2,\infty}(0,\zeta)$. We have $\ddot q^{*}=-g$ on $\mathcal{A}(q^{*})$, and $\ddot q^{*}=0$ almost everywhere on the contact set: its isolated points are countable, and at an accumulation point $z$ of the contact set where $\dot q^{*}$ is differentiable, the derivative can be computed along a sequence of contact points, on which $\dot q^{*}$ vanishes.
+
+\emph{Proof of (iv).} If $0<a_{i}<b_{i}<\zeta$, by (i) and (ii), $\int_{a_{i}}^{b_{i}}g\dd z=\dot q^{*}(a_{i}^{+})-\dot q^{*}(b_{i}^{-})=0$, and the same holds if $b_{i}=\zeta$ and $\Qg=\Qad$. If $g$ did not change sign in $(a_{i},b_{i})$ we would have $g\equiv0$ there, hence $\dot q^{*}\equiv0$ and $q^{*}\equiv q^{*}(a_{i})\in\{m,M\}$ on $(a_{i},b_{i})$, a contradiction. Finally, let $z_{0}$ be such that $q^{*}(z_{0})=M$ and suppose $g(z_{0})<0$; then $g<0$ and $q^{*}>m$ on a relatively open interval $U\ni z_{0}$. Suppose that $\mathcal{A}(q^{*})\cap U\neq\varnothing$ and let $z_{1}$ be one of its points, lying in the component $(a_{i},b_{i})$. If $z_{1}>z_{0}$, then $a_{i}\in[z_{0},z_{1})\subset U$, so that $q^{*}(a_{i})=M$, $\dot q^{*}(a_{i}^{+})=0$ and $\ddot q^{*}=-g>0$ to the right of $a_{i}$, which gives $q^{*}>M$ there. If $z_{1}<z_{0}$, then $b_{i}\in(z_{1},z_{0}]\subset U$, $q^{*}(b_{i})=M$, $\dot q^{*}(b_{i}^{-})=0$ (by (ii)) and $\ddot q^{*}>0$ to the left of $b_{i}$, which gives $q^{*}>M$ there. Both cases are impossible. It follows that $q^{*}\equiv M$ on $U$. Then for every $\eta\in C^{\infty}_{c}(U\cap(0,\zeta))$, $\eta\le0$, we have $q^{*}+\epsilon\eta\in\Qg$ for small $\epsilon>0$ and \eqref{eq: Tq le 0} gives $\int g\,\eta\dd z\le0$, i.e.\ $g\ge0$ on $U$, a contradiction. The statement on $\{q^{*}=m\}$ is proved in the same way.
+\end{proof}
+
+\begin{remark}[Boundary values on the bounds]\label{rem:endpoints-on-bounds}
+Hypothesis \eqref{hyp:interior} cannot be dropped in (ii)--(iii): the variations in \eqref{eq: Tq le 0} vanish at the points where the control is prescribed, so no information on $\dot q^{*}$ is obtained there. For instance, for $\Qg=\Qadz$, $g\equiv0$ and $q_{0}<q_{\zeta}=M$, the solution is the affine function $q^{*}(z)=q_{0}+(M-q_{0})z/\zeta$, which reaches the bound at $z=\zeta$ with $\dot q^{*}(\zeta)\neq0$. In general, if $q_{0}\in\{m,M\}$ (or $q_{\zeta}\in\{m,M\}$) the proofs above show that all the statements of Theorem~\ref{th: C1+C2} remain valid on compact subsets of $(0,\zeta]$ (respectively, of $[0,\zeta)$).
+\end{remark}
+\end{nuevobloque}

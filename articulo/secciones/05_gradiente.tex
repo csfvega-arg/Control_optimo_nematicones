@@ -1,0 +1,127 @@
+% ===================== 5. Punto fijo = gradiente de Sobolev proyectado =====================
+\section{\tnuevo{The Forward--Backward Sweep as a Projected Sobolev Gradient Method}}
+\label{sec:gradient}
+
+\begin{nuevobloque}
+The optimality system of Theorem~\ref{th: cond_1er_orden} suggests the classical forward--backward sweep iteration \cite{LenhartWorkman2007,McAseyMouHan2012}: given a control, solve the state system forward, the costate system backward, and update the control from the optimality condition. By Corollary~\ref{co: q*_optimo_variacional} the last step is well defined: for $q\in\Qg$ we set
+\begin{equation}\label{def:Phi}
+   \Phi(q):=\argmin_{r\in\Qg}\int_{0}^{\zeta}\Big(\frac12\,\dot r^{2}-g[q]\,r\Big)\dd z ,
+\end{equation}
+with $g[q]$ given by \eqref{def:g}. Then Theorem~\ref{th: cond_1er_orden} and Proposition~\ref{prop:equivalence} say that every optimal control is a fixed point of $\Phi$. In this section we show that the sweep $q\mapsto\Phi(q)$ is a projected gradient step with respect to the inner product \eqref{def:a}, with the particular step length $1/(2\kappa)$; this explains why the plain iteration $q_{k+1}=\Phi(q_{k})$ may fail to converge, why relaxation helps, and how to choose the relaxation parameter so that the cost decreases monotonically.
+
+For $q\in\Qg$ let $\nabla\J(q)\in\Vz$ be the Riesz representative of the functional $\J'(q)$ of Corollary~\ref{cor:derivative} with respect to $a(\cdot,\cdot)$,
+\begin{equation}\label{def:sobolev-gradient}
+   a(\nabla\J(q),\eta)=\J'(q)[\eta]\qquad\text{for all }\eta\in\Vz .
+\end{equation}
+Following \cite{Neuberger2010} we call $\nabla\J(q)$ the \emph{Sobolev gradient} of $\J$ at $q$; gradients with respect to the $H^{1}$ inner product were advocated for quantum control problems with $H^{1}$ cost in \cite{vonWinckelBorzi2008,HohenesterRekdalBorziSchmiedmayer2007}.
+
+\begin{proposition}\label{prop:projected-gradient}
+Let $u_{0},u_{1}\in H^{1}(\R^{2})$, $q\in\Qg$, and let $w[q]:=w_{g[q]}$ be defined by \eqref{def:wg} with $g=g[q]$. Then:
+\begin{enumerate}[{\rm (a)}]
+\item $\nabla\J(q)=2\kappa\,(q-w[q])$;
+\item $\Phi(q)=P_{\Qg}\big(q-\frac{1}{2\kappa}\nabla\J(q)\big)$;
+\item $\qs\in\Qg$ satisfies the optimality system of Theorem~\ref{th: cond_1er_orden} if and only if $\qs=\Phi(\qs)$;
+\item the direction $d=\Phi(q)-q\in\Vz$ satisfies
+\begin{equation}\label{eq:descent}
+   \J'(q)[d]\le-2\kappa\,\|d\|_{a}^{2} .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) By \eqref{eq:DJ} and \eqref{def:wg}, $\J'(q)[\eta]=2\kappa\,(a(q,\eta)-a(w[q],\eta))$ for all $\eta\in\Vz$, and $q-w[q]\in\Vz$. (b) follows from (a) and \eqref{eq:projection}. (c) is Proposition~\ref{prop:equivalence}. (d) The projection $\Phi(q)=P_{\Qg}(w[q])$ is characterized by $a(w[q]-\Phi(q),r-\Phi(q))\le0$ for all $r\in\Qg$. Taking $r=q$ and using (a),
+\[
+  \J'(q)[d]=2\kappa\,a(q-w[q],d)=-2\kappa\,\|d\|_{a}^{2}+2\kappa\,a\big(w[q]-\Phi(q),\,q-\Phi(q)\big)\le-2\kappa\,\|d\|_{a}^{2}. \qedhere
+\]
+\end{proof}
+
+We stress that Corollary~\ref{co: q*_optimo_variacional} gives uniqueness of $\Phi(q)$ for a \emph{frozen} $g=g[q]$ only. The reduced cost $\J$ is not convex, so problem \eqref{probl_var} may have several solutions, and a fixed point of $\Phi$ is a stationary point of $\J$ on $\Qg$, not necessarily a global minimizer.
+
+Thus the relaxed sweep $q_{k+1}=q_{k}+\eta_{k}\,(\Phi(q_{k})-q_{k})$, $\eta_{k}\in(0,1]$, is the gradient projection method of Goldstein and Levitin--Polyak \cite{Goldstein1964,LevitinPolyak1966,Bertsekas1976} in the Hilbert space $(\Vz,a)$, in its feasible-direction form: the direction $d_{k}=\Phi(q_{k})-q_{k}$ is a descent direction, $\|d_{k}\|_{a}$ is a measure of stationarity, and the iterates remain admissible because $\Qg$ is convex. We choose $\eta_{k}$ by backtracking (Armijo rule), which leads to Algorithm~\ref{alg:psg}.
+
+\begin{algorithm}[t]
+\caption{\colornuevo Forward--backward sweep with Armijo relaxation (projected Sobolev gradient method)}\label{alg:psg}
+\colornuevo
+\KwData{$q_{0}^{\mathrm{ini}}\in\Qg$ (initial control), $\sigma\in(0,1)$, $\beta\in(0,1)$, tolerance $\varepsilon>0$}
+$q_{0}\leftarrow q_{0}^{\mathrm{ini}}$\;
+\For{$k=0,1,2,\dots$}{
+  solve the state system \eqref{eq: lineal q variable} with $q=q_{k}$ and evaluate $\J(q_{k})$ \tcp*{arrow 1}
+  solve the costate system \eqref{eq:adjoint} backward with $p(\zeta)=u[q_{k}](\zeta)-u_{1}$ \tcp*{arrow 2}
+  $g_{k}\leftarrow\kappa^{-1}\ip{y}{\theta}_{L^{2}}$ \tcp*{arrow 3}
+  $\hat q_{k}\leftarrow\Phi(q_{k})$: solve the obstacle problem \eqref{eq: variacional} with $g=g_{k}$ \tcp*{arrow 4}
+  $d_{k}\leftarrow\hat q_{k}-q_{k}$\;
+  \lIf{$\|d_{k}\|_{a}\le\varepsilon$}{stop}
+  $\eta_{k}\leftarrow1$\;
+  \lWhile{$\J(q_{k}+\eta_{k}d_{k})>\J(q_{k})+\sigma\,\eta_{k}\,\J'(q_{k})[d_{k}]$}{$\eta_{k}\leftarrow\beta\,\eta_{k}$}
+  $q_{k+1}\leftarrow q_{k}+\eta_{k}\,d_{k}$\;
+}
+\end{algorithm}
+
+In Algorithm~\ref{alg:psg}, $\J'(q_{k})[d_{k}]=2\kappa\,(a(q_{k},d_{k})-\int_{0}^{\zeta}g_{k}d_{k}\dd z)$ is available at no extra cost, and each trial step requires one additional solution of the state system. The convergence analysis relies on the following stability property of the reduced gradient.
+
+\begin{lemma}\label{le:lipschitz-g}
+Let $u_{0}\in H^{2}(\R^{2})$ and $u_{1}\in H^{1}(\R^{2})$. For every $R>0$ there exists $L_{R}>0$ such that
+\begin{equation}\label{eq:lipschitz-g}
+   \|g[q]-g[\tilde q]\|_{C([0,\zeta])}\le L_{R}\,\|q-\tilde q\|_{C([0,\zeta])}
+\end{equation}
+for all $q,\tilde q\in\Qad$ with $\|q\|_{H^{1}},\|\tilde q\|_{H^{1}}\le R$. Consequently, for such $q,\tilde q$ in $\Qg$,
+\begin{equation}\label{eq:lipschitz-grad}
+   \|\nabla\J(q)-\nabla\J(\tilde q)\|_{a}\le\Lambda_{R}\,\|q-\tilde q\|_{a},\qquad\Lambda_{R}:=2\kappa\,(1+\zeta^{2}L_{R}) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ denotes a constant depending only on $R$ and the data. Let $(u,\theta,p,y)$ and $(\tilde u,\tilde\theta,\tilde p,\tilde y)$ be the states and costates associated with $q$ and $\tilde q$, and write $\delta q=\tilde q-q$, $\delta u=\tilde u-u$, etc. By the a priori estimates of \cite{SanchezBorgnaRial2024} (estimate (26) and the proof of Corollary~2 there), $\|u\|_{C([0,\zeta],H^{2})}\le C$, and the same holds for $\tilde u$; hence $u,\tilde u$ are bounded in $L^{\infty}(\R^{2})$ uniformly in $z$ (this is the only place where the assumption $u_{0}\in H^{2}(\R^{2})$ is used) and $\|\theta\|_{C([0,\zeta],H^{2})}\le C$. By Theorem~\ref{th:amop}(b), $\|\delta u\|_{C([0,\zeta],H^{1})}+\|\delta\theta\|_{C([0,\zeta],H^{2})}\le C\|\delta q\|_{C([0,\zeta])}$. Moreover, the operator $B(z)$ of the proof of Proposition~\ref{prop:adjoint} is bounded on $H^{1}(\R^{2})$ and on $L^{2}(\R^{2})$ with norms bounded by $C$, so that Gronwall's lemma gives $\|p\|_{C([0,\zeta],H^{1})}\le C\|u(\zeta)-u_{1}\|_{H^{1}}\le C$ and $\|y\|_{C([0,\zeta],H^{2})}\le C$, and likewise for $(\tilde p,\tilde y)$.
+
+Set $Y(q,u,\varphi)=A_{q}^{-1}[2\im(\overline u\varphi)]$, so that $y=Y(q,u,p)$ and $\tilde y=Y(\tilde q,\tilde u,\tilde p)$, and let $e:=Y(\tilde q,\tilde u,\tilde p)-Y(q,u,\tilde p)$. By \cite[Proposition 1]{SanchezBorgnaRial2024} and the Gagliardo--Nirenberg inequality,
+\[
+  \|e(z)\|_{H^{2}}\le C\big(|\delta q(z)|+\|\delta u(z)\|_{L^{4}}\|\tilde p(z)\|_{L^{4}}\big)\le C\,\|\delta q\|_{C([0,\zeta])} .
+\]
+Subtracting the costate equations we find that $\delta p$ solves
+\[
+   \partial_{z}\delta p=\frac{i}{2}\Lap\delta p+B(z)\,\delta p+r,\qquad \delta p(\zeta)=\delta u(\zeta),\qquad r=2i\,\delta\theta\,\tilde p-2\,\delta u\,\tilde y-2\,u\,e ,
+\]
+and $\|r(z)\|_{L^{2}}\le C(\|\delta\theta\|_{H^{2}}\|\tilde p\|_{L^{2}}+\|\delta u\|_{L^{2}}\|\tilde y\|_{H^{2}}+\|u\|_{L^{2}}\|e\|_{H^{2}})\le C\|\delta q\|_{C([0,\zeta])}$, where we used $H^{2}(\R^{2})\hookrightarrow L^{\infty}(\R^{2})$. Since the Schr\"odinger group is unitary in $L^{2}(\R^{2})$, Duhamel's formula and Gronwall's lemma yield $\|\delta p\|_{C([0,\zeta],L^{2})}\le C\|\delta q\|_{C([0,\zeta])}$. Then $\delta y=Y(q,u,\delta p)+e$ satisfies $\|\delta y\|_{C([0,\zeta],H^{2})}\le C\|\delta q\|_{C([0,\zeta])}$, and
+\[
+  \kappa\,|g[\tilde q](z)-g[q](z)|=\big|\ip{\delta y}{\tilde\theta}_{L^{2}}+\ip{y}{\delta\theta}_{L^{2}}\big|\le C\,\|\delta q\|_{C([0,\zeta])},
+\]
+which is \eqref{eq:lipschitz-g}. Finally, by Proposition~\ref{prop:projected-gradient}(a), \eqref{def:wg} and \eqref{eq:poincare},
+\[
+  \|\nabla\J(q)-\nabla\J(\tilde q)\|_{a}\le2\kappa\big(\|\delta q\|_{a}+\zeta^{3/2}\|g[q]-g[\tilde q]\|_{C([0,\zeta])}\big)\le2\kappa\,(1+\zeta^{2}L_{R})\,\|\delta q\|_{a}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Convergence of Algorithm~\ref{alg:psg}]\label{th:convergence}
+Let $u_{0}\in H^{2}(\R^{2})$, $u_{1}\in H^{1}(\R^{2})$, and let $(q_{k})$ be generated by Algorithm~\ref{alg:psg} with $\varepsilon=0$. Then:
+\begin{enumerate}[{\rm (i)}]
+\item the line search terminates after finitely many reductions, there is $\eta_{\min}>0$, depending only on $\J(q_{0})$, $\kappa$, $\sigma$, $\beta$ and the data, such that $\eta_{k}\ge\eta_{\min}$ for all $k$, and
+\begin{equation}\label{eq:decrease}
+   \J(q_{k+1})\le\J(q_{k})-2\kappa\,\sigma\,\eta_{\min}\,\|d_{k}\|_{a}^{2};
+\end{equation}
+in particular $\J(q_{k})$ is strictly decreasing unless $q_{k}$ is a fixed point of $\Phi$;
+\item $\sum_{k}\|d_{k}\|_{a}^{2}<\infty$ and
+\[
+   \min_{0\le j\le k}\|\Phi(q_{j})-q_{j}\|_{a}\le\Big(\frac{\J(q_{0})-\J^{\star}}{2\kappa\,\sigma\,\eta_{\min}\,(k+1)}\Big)^{1/2};
+\]
+\item every subsequence of $(q_{k})$ has a further subsequence that converges strongly in $H^{1}([0,\zeta])$, and every limit point $\bar q$ satisfies $\bar q=\Phi(\bar q)$, i.e.\ $\bar q$, with its state and costate, satisfies the first-order optimality system of Theorem~\ref{th: cond_1er_orden}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume that $q_{0},\dots,q_{k}$ have been computed with $\J(q_{k})\le\J(q_{0})$. Then $\kappa\|\dot q_{k}\|_{L^{2}}^{2}\le\J(q_{0})$, so $q_{k}$ lies in a bounded subset of $H^{1}([0,\zeta])$ that depends only on $\J(q_{0})$ and $\kappa$. By Lemma~\ref{le:lipschitz-g}, $\|g[q_{k}]\|_{C([0,\zeta])}$ is bounded independently of $k$, hence so is $\|\Phi(q_{k})\|_{H^{1}}$ by \eqref{eq:lipschitz-obstacle}. Therefore there is $R>0$, independent of $k$, such that the segment $[q_{k},\Phi(q_{k})]$ is contained in the convex set $\mathcal{B}_{R}=\{q\in\Qg:\|q\|_{H^{1}}\le R\}$, on which $\nabla\J$ is Lipschitz with constant $\Lambda_{R}$ by \eqref{eq:lipschitz-grad}. Writing $\J(q_{k}+\eta d_{k})-\J(q_{k})=\int_{0}^{\eta}\J'(q_{k}+td_{k})[d_{k}]\dd t$ (Corollary~\ref{cor:derivative}) we get, for $\eta\in[0,1]$,
+\[
+   \J(q_{k}+\eta d_{k})\le\J(q_{k})+\eta\,\J'(q_{k})[d_{k}]+\frac{\Lambda_{R}}{2}\,\eta^{2}\,\|d_{k}\|_{a}^{2} .
+\]
+By \eqref{eq:descent}, the Armijo condition holds whenever $\frac{\Lambda_{R}}{2}\eta\|d_{k}\|_{a}^{2}\le(1-\sigma)\,2\kappa\,\|d_{k}\|_{a}^{2}$, i.e.\ for all $\eta\le4\kappa(1-\sigma)/\Lambda_{R}$. Hence the backtracking stops with $\eta_{k}\ge\eta_{\min}:=\min\{1,4\beta\kappa(1-\sigma)/\Lambda_{R}\}$, and \eqref{eq:decrease} follows from the Armijo condition and \eqref{eq:descent}. In particular $\J(q_{k+1})\le\J(q_{0})$ and the argument can be repeated; this proves (i) by induction. Summing \eqref{eq:decrease} over $k$ and using $\J\ge\J^{\star}\ge0$ gives (ii).
+
+(iii) Since $(q_{k})$ is bounded in $H^{1}([0,\zeta])$, any subsequence has a further subsequence $q_{k_{j}}\rightharpoonup\bar q$ weakly in $H^{1}([0,\zeta])$ and uniformly on $[0,\zeta]$; $\bar q\in\Qg$ because $\Qg$ is convex and closed. By \eqref{eq:lipschitz-g}, $g[q_{k_{j}}]\to g[\bar q]$ uniformly, and by \eqref{eq:lipschitz-obstacle}, $\Phi(q_{k_{j}})\to\Phi(\bar q)$ in $H^{1}([0,\zeta])$. Since $q_{k_{j}}=\Phi(q_{k_{j}})-d_{k_{j}}$ and $\|d_{k_{j}}\|_{a}\to0$ by (ii), we conclude that $q_{k_{j}}\to\Phi(\bar q)$ strongly in $H^{1}([0,\zeta])$; hence $\bar q=\Phi(\bar q)$, and the last assertion is Proposition~\ref{prop:projected-gradient}(c).
+\end{proof}
+
+\begin{remark}[Fixed relaxation and the plain sweep]\label{rem:relaxation}
+The proof shows that any fixed relaxation parameter $\eta\le4\kappa(1-\sigma)/\Lambda_{R}=2(1-\sigma)/(1+\zeta^{2}L_{R})$ yields monotone decrease without line search. The plain sweep $q_{k+1}=\Phi(q_{k})$ ($\eta=1$) is covered only if $\zeta^{2}L_{R}<1$, that is, when the regularization dominates the sensitivity of the tracking term (recall that $g=G/\kappa$, so that $L_{R}$ is proportional to $1/\kappa$). For small $\kappa$ the plain sweep is a gradient step that is too long, and it may increase the cost or diverge; this is observed in Section~\ref{sec:exp-methods}. A fixed, conservative $\eta$ restores convergence at the price of many iterations, whereas the Armijo rule adapts $\eta_{k}$ automatically.
+\end{remark}
+
+\begin{remark}[Other first-order methods]\label{rem:other-methods}
+Proposition~\ref{prop:projected-gradient} makes available the whole family of projected gradient methods in the metric $a(\cdot,\cdot)$: for any step length $\tau>0$, $P_{\Qg}(q-\tau\nabla\J(q))$ is again the solution of an obstacle problem of the form \eqref{eq: variacional}, with $g$ replaced by $2\kappa\tau\,g[q]$ and the term $(1-2\kappa\tau)\,a(q,\cdot)$ added to the linear part. In Section~\ref{sec:experiments} we use this to implement a spectral projected gradient method \cite{BirginMartinezRaydan2000} with Barzilai--Borwein step lengths \cite{BarzilaiBorwein1988}, and we compare with the quasi-Newton method L-BFGS-B \cite{ByrdLuNocedalZhu1995} applied to the discretized reduced problem.
+\end{remark}
+\end{nuevobloque}
