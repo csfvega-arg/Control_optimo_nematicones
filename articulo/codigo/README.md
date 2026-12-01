@@ -43,7 +43,7 @@ articulo/codigo/
     diagnostics.py         masa, ancho RMS, intensidad pico, diferencias L2 entre mallas
     io_utils.py            params.json, logs, csv, tablas LaTeX
     plotting.py            estilo de figuras (PDF vectorial, paleta Okabe-Ito + estilos de línea)
-  tests/                   pytest (~46 tests, ~30 s)
+  tests/                   pytest (54 tests, ~35 s)
   experiments/             exp_00 ... exp_08 y piloto.py (ver tabla)
 articulo/resultados/<experimento>/   params.json, log.txt, csv/json/npz (las corridas costosas se cachean en solve_*.{json,npz})
 articulo/resultados/tablas/*.tex     tablas (solo el entorno tabular, con booktabs; el epígrafe va en el artículo)
