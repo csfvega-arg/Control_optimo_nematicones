@@ -11,10 +11,40 @@ están cubiertas por las O correspondientes (se indica entre paréntesis).
 ## Observaciones mayores
 
 **O1 (C2, C3) — Evidencia numérica del Teorema 4.4 débil o tautológica.** ACEPTADA.
-@@O1@@
+La evidencia débil se retiró del artículo (columnas de pendientes de la tabla de contactos, frase sobre ∫g con
+"incertidumbre 0.4", tabla de la pendiente de la última celda) y se reemplazó por pruebas implementadas en
+`articulo/codigo/experiments/exp_09_regularidad.py` (salida en `resultados/exp_09_regularidad/`, tablas
+`tablas/e9_*.tex` y versión corta `tablas/art_regularity.tex`, `tablas/art_free_slope.tex`). No se cita ni se
+importa nada de `revision/`.
+- (a) **C¹ en el contacto** (§7.6, Tabla "Behavior at the free boundaries under refinement"): casos (a) y (b)
+  con n_c = 100, 200, 400; en cada extremo de un intervalo de contacto se ajusta una recta a las pendientes de las
+  tres celdas adyacentes del lado inactivo y se informa la posición de su cero (en celdas, respecto del primer
+  nodo de contacto) y su valor en ese nodo. Resultado: el cero queda a ≤ 0.47 celdas en los 17 extremos
+  disponibles; el valor ajustado en el nodo baja de 8.4 a 1.3 en (a) (con |q̇| ≈ 40 en las capas) y de 0.14 a
+  0.02 en (b). **No es monótono extremo por extremo** (en (a): 8.4/6.8 → 0.93/2.3 → 1.26/1.33) y un extremo de
+  (b) solo admite el ajuste en las dos mallas finas (0.72 → 0.18): el texto lo dice.
+- (b) **∫g en el intervalo inactivo interior** del caso (b): +0.084, −0.100, −0.004 para n_c = 100, 200, 400,
+  frente a la resolución Δ(|g_l|+|g_r|) = 0.74, 0.38, 0.19 y a ∫|g| ≈ 2.7 (misma tabla). Coincide con los
+  valores del revisor.
+- (c) **Condición natural** (§7.8, Tabla "Derivative … at z = ζ, extrapolated …"): el texto dice ahora
+  explícitamente que la pendiente de la última celda **no** es una prueba (vale Δg(ζ)/2 por construcción del
+  sistema discreto). En su lugar se extrapola q̇ a z = ζ desde las cuatro celdas anteriores a la última (ajuste
+  lineal y cuadrático, sin usar g ni la última celda), para extremo libre y, como control, para extremo fijo
+  del mismo problema. Libre: −1.3·10⁻³ → −3.1·10⁻⁴ → −7.7·10⁻⁵ (gemelo, lineal; razón ≈ 4) y
+  3.5·10⁻⁵ → 1.2·10⁻⁶ (cuadrático); fijo: +1.08 y −2.99, del tamaño de max|q̇|: el test discrimina.
+- **Redacción:** en los tres casos el texto dice "consistent with"; §7.6 agrega que tres mallas no son un
+  estudio de convergencia, pero que la prueba detectaría una discontinuidad de q̇ del tamaño de las pendientes
+  en las capas.
 
 **O2 (C1) — Cola del espectro de Gauss–Newton.** ACEPTADA.
-@@O2@@
+`exp_01_gemelo.py` calcula ahora el espectro con diferencias centradas extrapoladas
+por Richardson (pasos 10⁻³, 5·10⁻⁴ y 2.5·10⁻⁴), y solo se muestran los autovalores en que dos extrapolaciones
+sucesivas coinciden dentro del 10 %: son 15 (desde k = 16 discrepan 22–240 %). Valores nuevos: μ₁…μ₇ = 153,
+2.41·10⁻², 1.80·10⁻⁴, 4.14·10⁻⁵, 1.98·10⁻⁷, 1.08·10⁻⁷, 2.2·10⁻⁹ (coinciden con los del revisor); la cola de v1
+estaba sobreestimada 1–3 órdenes (μ₁₀: 1.8·10⁻⁹ → 5.4·10⁻¹²). La figura 3 (derecha) se regeneró, el pie indica
+los pasos y el criterio de fiabilidad, y el texto de §7.4 dice que para κ = 10⁻⁴ la tercera dirección es un
+caso frontera (μ₃ = 0.9·2κ). El conteo de direcciones resueltas (2, 2, 2, 4) no cambia. Reserva que dejamos
+escrita en el pie: son valores de Ritz en el espacio de los 30 primeros modos seno.
 
 **O3 (C4, C5, C11, C13) — Cuatro frases que exceden los datos.** ACEPTADA, las cuatro.
 - (a) *"only L-BFGS-B attained the tolerance"*: en §7.6 ahora dice que L-BFGS-B se detuvo por su propio criterio
@@ -29,7 +59,13 @@ están cubiertas por las O correspondientes (se indica entre paréntesis).
   nueva quedan con `**` el gemelo con κ = 10⁻⁵, el objetivo (a) con κ = 10⁻⁵ y el objetivo (b) con κ = 10⁻⁴, y
   con `*` el haz gaussiano +3 %, κ = 10⁻⁴; la frase de §7.5 se reescribió para decir exactamente eso (ya no
   dice "κ ≤ 10⁻⁴ … as the marks indicate").
-- (c) *"converges only for κ ≳ 65"*: @@O3c@@
+- (c) *"converges only for κ ≳ 65"*: se corrieron κ = 80, 65 y 50 (400 iteraciones cada uno,
+`exp_07_barrido.py`). κ = 80 converge (72 iteraciones, c = 0.824, 2κc = 131.8); κ = 65 y 50 no convergen
+(2-ciclo). El texto de §7.10 dice ahora: converge para κ ≥ 80 y no para κ ≤ 65; "the observed threshold,
+between 65 and 80, is thus in agreement with the prediction μ_max/2 ≈ 66; for the problem considered it is
+about four orders of magnitude above the values of κ used in the previous sections". Las Conclusiones dicen
+"In the problem where we tested it, the plain sweep converged only for κ ≥ 80, in agreement with the threshold
+predicted by the linearization".
 - (d) *Explicación por la fase (haz gaussiano)*: se quitó como "razón". §7.7 da ahora como razón principal la
   autoridad limitada del control (medida: −3.3 % y +6.6 % con q ≡ 4.2 y q ≡ 7) y dice explícitamente que la
   influencia de usar la distancia L² no se cuantificó y que el residuo **no** se explica por una fase global
@@ -87,20 +123,33 @@ were obtained in [MacNeilSmythAssanto2014]; well-posedness and solitary waves fo
 ## Observaciones menores: código, experimentos y reproducibilidad
 
 **O13 (C12) — Limitación de la caja periódica.** ACEPTADA (según D8c, sin repetir los experimentos con R = 30).
-Se declara en §7.1 (al fijar los datos) y en las Conclusiones, además de §7.9. @@O13@@
+Se declara en §7.1 (al fijar los datos) y en las Conclusiones, además de §7.9. Se agregó, con salida propia (`resultados/exp_05_convergencia/part_vi.json`), que el haz gaussiano
+de §7.7 es insensible a la caja: su ancho de salida con q ≡ 4.2, 5 y 7 coincide entre R = 20, 30 y 40 con
+diferencia relativa ≤ 2·10⁻⁸ (frase en §7.9).
 
 **O14 (C6) — Algoritmo 1 del texto frente al código.** ACEPTADA. Los valores usados (α = 10⁻⁴, γ = 1/2,
 ε = 10⁻⁶‖d₀‖_a, es decir el criterio relativo ρ(q_k) ≤ 10⁻⁶ρ(q₀)) están en el Apéndice D y se remite a él
-después del Algoritmo 1. @@O14@@
+después del Algoritmo 1. La última columna de la tabla del barrido se calcula
+ahora con el Algoritmo 1 tal como está escrito (arranque en caliente; clave `eta_median_warm` de
+`exp_07_barrido/summary.json`) y el pie lo dice. (Con retroceso simple desde η = 1 las medianas coinciden
+salvo en κ = 10⁻² y 10⁻³; ambas quedan guardadas.)
 
 **O15 (C7) — Parámetros y versiones.** ACEPTADA. Nuevo Apéndice D: constantes de SPG-H¹ (memoria 10, constante
 10⁻⁴, paso espectral en [10⁻¹⁰, 10¹⁰], primer paso 1/(2κ), interpolación cuadrática salvaguardada), de
 L-BFGS-B (20 pares, tolerancias propias 10⁻¹⁶ y 10⁻¹⁴), de PG-L², presupuestos de gradientes por sección y
 versiones de Python/NumPy/SciPy. Los mismos datos quedan en `resultados/parametros_optimizadores.json`.
 
-**O16 (C9) — Cifras sin salida guardada.** ACEPTADA. @@O16@@
+**O16 (C9) — Cifras sin salida guardada.** ACEPTADA. `T(q≡5)` de los dos objetivos (397.380 y 14.856) queda guardado en
+`resultados/exp_02_kappa/summary.json` (claves `T0`, `T0_rel`) y en `exp_02_kappa/T0.json`.
 
-**O17 (C8) — Huecos de la suite de tests.** ACEPTADA. @@O17@@
+**O17 (C8) — Huecos de la suite de tests.** ACEPTADA. Tests nuevos en `codigo/tests/test_stiffness_phi.py` y `tests/test_gradient.py`: (i) con κ grande
+y cotas inactivas, Φ(q) coincide con la solución del problema lineal (igualdad); (ii) `sobolev_gradient` con
+`bc="free"` contra una resolución densa; (iii) acople de las dos copias de la matriz de rigidez para ambos
+tipos de extremo; (iv) el umbral 10⁻⁶ del test de gradiente está justificado en el código con el margen medido
+(≈ 30×) y hay un caso con control rugoso con tolerancia 10⁻³ (medido 3.1·10⁻⁴). El programador comprobó que las
+dos mutaciones que sobrevivían (paso 1/κ en `phi_step`; esquina 2/Δ de la rigidez) ahora hacen fallar la suite.
+Total: 54 tests, todos pasan. No se agregó el test de regresión contra la implementación del Grupo 2 (era
+opcional y exigiría depender de `revision/`).
 
 **O18 (C10) — Casos elegidos por exploración.** ACEPTADA. §7.6 dice ahora que los dos casos se eligieron entre
 varios candidatos explorados con N = 64, con qué criterio, y que con las cotas [4, 8] ninguno de los objetivos
@@ -112,16 +161,26 @@ so that their agreement validates the optimization but not the gradient, which i
 the Taylor test of Section 7.2". En todo el texto "independent methods" pasó a "different optimization
 methods".
 
-**O20 (C15) — README y modo `--quick`.** ACEPTADA. @@O20@@
+**O20 (C15) — README y modo `--quick`.** ACEPTADA. El README dice ahora que `--quick` es una prueba de humo (resultados no convergidos, no
+interpretar), con el tiempo medido (432 s con 4 procesos), y corrige el tiempo de E0 (≈ 2 min). Agrega un
+apartado con los parámetros de los optimizadores.
 
-**O21 (C18) — Continuación en κ del gemelo.** ACEPTADA. @@O21@@
+**O21 (C18) — Continuación en κ del gemelo.** ACEPTADA. Nuevo `exp_10_continuacion.py` (salida en `resultados/exp_10_continuacion/`): partiendo de la
+solución de κ = 10⁻⁴ y usando cada control como arranque del siguiente (L-BFGS-B, hasta 1500 gradientes por κ),
+e_rel = 0.25, 0.11, 0.074 para κ = 10⁻⁵, 10⁻⁶, 10⁻⁷, con T/‖u₁‖² → 2·10⁻¹² y ‖q̇‖ → 1.64 (‖q̇_ref‖ = 1.68);
+coincide con lo que obtuvo el revisor. §7.4 lo incorpora (párrafo nuevo y panel izquierdo de la figura 3) y
+reemplaza la frase sobre κ = 10⁻⁵. Se dice también lo que no es tan limpio: κ = 10⁻⁵ y 10⁻⁶ pararon por el
+criterio propio de L-BFGS-B y κ = 10⁻⁷ por presupuesto (gradiente proyectado nodal ≤ 2·10⁻⁸), de modo que se
+presentan como minimizadores aproximados.
 
 **O22 (C16) — Higiene del repositorio.** ACEPTADA en lo que nos corresponde: la salida del chequeo del modelo
 tangente dejó de ser un `.log` versionado contra el `.gitignore` (ahora
 `resultados/verificacion_independiente/tangent_check_salida.txt`). El PDF de AMOP y los cuadernos originales
 están fuera de `articulo/` y no se tocan (queda para las autoras; anotado en `PENDIENTES.md`).
 
-**O23 (C17) — Error de discretización temporal de J.** ACEPTADA. @@O23@@
+**O23 (C17) — Error de discretización temporal de J.** ACEPTADA. Con salida propia (`resultados/exp_00_verificacion/J_vs_nz.json`): el error relativo de J_h
+con n_z = 400 respecto de n_z = 3200 es 5·10⁻⁷ (para el control y el objetivo del estudio de orden; el 3.4·10⁻⁶
+del revisor corresponde a otro control). Frase agregada al final de §7.9.
 
 ## Bibliografía
 
@@ -136,12 +195,40 @@ DOI sigue sin incluirse.
 
 ## Extensión (D9)
 
-@@EXT@@
+Hecho todo lo indicado en D9: §6.4 (flujo penalizado) con su tabla y su párrafo de 7.2 pasó al Apéndice A (en el
+cuerpo queda un párrafo de resumen en §6.3); las tablas secundarias de verificación, la de convergencia del
+control y la de dependencia de malla pasaron al Apéndice C; §7.9 quedó en tres párrafos y el Remark 3.6 en uno.
+Además, por sugerencia del revisor, la demostración del lema de la función de corte (Lema 4.7) pasó al
+Apéndice B, se abreviaron dos tablas (barrido en κ: 5 de 8 valores; barrido puro: 10 filas) y se achicaron
+cuatro figuras. Las demostraciones del Teorema 4.4 siguen en el cuerpo.
+
+**Resultado: el cuerpo (hasta las Declaraciones) ocupa 34 páginas, no las ≈ 32 del objetivo**; el total con
+apéndices y referencias es 43. La diferencia se debe a que la propia revisión pidió contenido nuevo en el cuerpo
+(protocolo ampliado de §7.3, tabla y párrafo de O1, continuación en κ, declaración de la limitación del
+dominio): aproximadamente 1.5 páginas. Si el Coordinador quiere llegar a 32, los candidatos que quedan son
+(i) la deducción del borrador sobre la inversión de z para el sistema adjunto (§6.2, ≈ 1 página, texto negro),
+que la discretización de §6.3 hace innecesaria, y (ii) el experimento del haz gaussiano (§7.7, ≈ 1.3 páginas).
+No los movimos porque no estaban en D9.
 
 ## Otros cambios de v2 no pedidos por la revisión
 
-@@OTROS@@
+- Tabla de contactos (§7.6): se quitaron las columnas de pendientes (eran la evidencia débil de O1).
+- Figura 3, panel izquierdo: ahora muestra los controles de la continuación en κ (antes, los de κ = 10⁻²…10⁻⁵
+  desde arranque en frío, que siguen en `figuras/e1_controls.pdf`).
+- `codigo/experiments/tablas_articulo.py`: además de la regla de O3(b), genera `art_regularity.tex` y la nueva
+  `art_free_slope.tex`; `run_all.py` incluye `exp_09`, `exp_10` y este script.
+- `compilar.sh` y README: `lmodern` agregado a los requisitos (pedido del Coordinador).
 
 ## Lo que no se hizo
 
-@@NOHECHO@@
+- **Extensión:** 34 páginas de cuerpo en lugar de ≈ 32 (ver arriba).
+- **O1(a), caso (a):** no se obtuvo un decrecimiento monótono del valor ajustado de q̇ entre n_c = 200 y 400; con
+  tres mallas no se demuestra O(Δ). El texto lo presenta como "consistent with".
+- **O7:** no se agregó el Remark opcional sobre la teoría de convergencia de SPG.
+- **O17:** no se agregó el test de regresión opcional contra la implementación independiente del Grupo 2.
+- **O21:** la continuación con κ = 10⁻⁷ terminó por presupuesto, no por criterio de convergencia.
+- **O22:** el PDF de AMOP y los cuadernos originales no se tocaron (fuera de `articulo/`).
+- **O25:** [BPRS2020] queda sin resolver, por indicación del Coordinador.
+- **Normas de JOTA / plantilla:** siguen sin poder verificarse (D6).
+- No se repitieron los experimentos con R = 30 ni R = 40 (D8c).
+- No se volvió a correr `run_all.py --quick` después de los cambios de esta ronda (sí la suite de tests).

@@ -164,6 +164,10 @@ This appendix collects the tables that support statements made in Sections~\ref{
 \resizebox{\textwidth}{!}{\input{resultados/tablas/e0_arrow4_closed_form}}
 \end{table}
 
+\paragraph{State and gradient.} For the control $q_{\rm ref}$ of Section~\ref{sec:exp-twin}, the relative $L^{2}$ difference between $u(\zeta)$ computed with $N$ and with $256$ Fourier modes per direction is $5.4\cdot10^{-4}$, $3.9\cdot10^{-9}$ and $1.6\cdot10^{-14}$ for $N=32$, $64$ and $128$ (vortex beam; the figures for the Gaussian beam of Section~\ref{sec:exp-physical} are similar), so that $N=64$ is sufficient for the box $R=20$. The relative difference between the directional derivative computed with \eqref{eq:discrete-gradient} and the derivative of the discrete cost $\J_{h}$ (Richardson extrapolation of centered differences) is $1.2\cdot10^{-7}$, $1.1\cdot10^{-8}$ and $8.3\cdot10^{-10}$ for $n_{z}=200$, $400$ and $800$ (observed orders $3.4$ and $3.8$), consistent with Section~\ref{sec:discretization}.
+
+\paragraph{Optimal control.} Table~\ref{tab:conv} shows the optimal value and the optimal control of the twin problem ($\kappa=10^{-3}$, prescribed terminal value) for several discretizations, compared with the finest one. Doubling $N$ or $n_{z}$ has no visible effect. The error is dominated by the control mesh, and it is of second order in $\Delta$: the distance to the reference control is divided by $3.9$ each time $n_{c}$ is doubled. For the default discretization the relative error of the optimal value is $10^{-5}$ and the error of the control is $3\cdot10^{-4}$.
+
 \begin{table}[ht]
 \centering\colornuevo\footnotesize
 \caption{\nuevo{Twin problem ($\kappa=10^{-3}$, prescribed terminal value): optimal value $J^{*}_{h}$ and optimal control $q^{*}$ for several discretizations, compared with the finest one $(N,n_{z},n_{c})=(64,800,200)$; the last columns are the stationarity measure attained and the number of gradient evaluations of SPG-$H^{1}$.}}\label{tab:conv}
