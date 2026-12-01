@@ -2,7 +2,7 @@
 
 ronda_de_revision: 0 de 3
 fase: RONDA_1_REDACCION (el Grupo 1 prepara v1; el Grupo 2 prepara sus herramientas de revisión)
-actualizado: 2026-12-01T18:45Z
+actualizado: 2026-12-01T18:55Z
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -95,11 +95,17 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 | D4 | 2026-12-01 | El paso en q se resuelve en forma exacta (DST sin caja; método de obstáculo con caja). La penalización con splitting queda, a lo sumo, como alternativa comentada | HALLAZGOS §3: el criterio de parada actual corta con residuo ~tol/dt; además con β·dt→∞ el paso (B) es una proyección puntual, que no es la proyección H¹ correcta |
 | D5 | 2026-12-01 | No se menciona una fe de erratas formal en el artículo; la corrección va como Remark | Opción más prudente; si se envía o no una errata a AMOP lo decide la autora |
 
+| D2-bis | 2026-12-01 | **Revisa D2.** Se acepta la propuesta del Grupo 1: la teoría (condiciones necesarias, caracterización, regularidad, algoritmo) se escribe para los dos casos a la vez, extremo libre (marco de AMOP) y extremo fijo (borrador), con notación unificada. Los experimentos principales siguen con extremos fijos y se agrega la variante libre (S8 pasa a ser esperado, no opcional) | Las demostraciones son las mismas con variaciones en {η(0)=0} o en H¹₀; el caso libre solo agrega la condición natural q̇*(ζ)=0. Cubre exactamente el marco donde AMOP probó existencia y condiciones necesarias, y deja "cuál es el caso principal" como cuestión de redacción que la autora puede cambiar sin tocar resultados. Condición: que la notación unificada no dañe la legibilidad; el Grupo 2 lo evalúa |
+| D6 | 2026-12-01 | Formato: clase `article` con disposición equivalente; no se afirma ninguna norma de JOTA que no se haya podido leer | Ni el Grupo 1 ni el Coordinador tienen acceso de red a los sitios de Springer (verificado: los dominios no resuelven desde estos entornos) y `sn-jnl.cls` no está en TeX Live de apt. Pasa a "Pendientes para la autora" |
+
 ## 4. Bitácora
 
 - 2026-12-01 18:26Z — El Grupo 2 entregó su preparación (`revision/preparacion/`): deducción independiente del adjunto, que **coincide** con HALLAZGOS §1 (chequeo 1D propio, error relativo 6·10⁻⁹; variantes de AMOP no convergen), verificación de 1.5.1 y 1.5.5, y notas sobre huecos del borrador. Con esto D1 tiene tres comprobaciones: la del Coordinador, la del Grupo 2 y la del Grupo 1 por modelo tangente (`articulo/codigo/verificacion_independiente`).
 - 2026-12-01 18:30Z — Reenvié al Grupo 1 las notas de `revision/preparacion/notas_borrador.md` para que las resuelva ya en v1, con este criterio: (a) en el Teo. C¹+C², (ii) y (iv) se enuncian solo para puntos de contacto interiores; (b) el hueco del lema q̇*(b_i⁻)=0 (existencia del intervalo con q̇*≤0) se cierra con el teorema del valor medio dentro de la componente abierta de A(q*), sin circularidad; (c) la Prop. 1 necesita m ≤ q₀, q_ζ ≤ M y es para g fijo.
 - 2026-12-01 18:45Z — Primer recordatorio: ambos grupos con commits de hace menos de 20 minutos. Sin acciones.
+
+- 2026-12-01 18:50Z — Informe de avance del Grupo 1: secciones 1–6 redactadas y compilando; Prop. 1.5.1 confirmada y demostrada, con algoritmo Armijo y teorema de convergencia. Dos hallazgos nuevos suyos: (1) el Teo. C¹+C² del borrador es **falso** si el valor prescrito en un extremo está sobre una cota (contraejemplo: g≡0, q₀<q_ζ=M da una recta con pendiente no nula en ζ); se agrega la hipótesis m<q₀<M (y m<q_ζ<M) y un Remark; (2) regularidad ampliada q*∈W^{2,∞}, q̈*=−g·χ_A, con signo de g en el conjunto de contacto. Acepté ambos como dirección de trabajo; quedan sujetos a la verificación del Grupo 2.
+- Puntos que el Grupo 2 debe mirar con especial cuidado en v1: (i) el teorema de convergencia del gradiente proyectado con Armijo (tasa O(k^{-1/2}), hipótesis u₀∈H²): ¿está demostrada la continuidad Lipschitz de J' que usa?; (ii) el lema de la condición natural q̇*(ζ)=0 con extremo libre cuando q*(ζ) está sobre una cota; (iii) el contraejemplo y las hipótesis nuevas del Teo. C¹+C²; (iv) la regularidad W^{2,∞}.
 
 ## 5. Pendientes
 
@@ -110,7 +116,8 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 ## 6. Pendientes para la autora
 
 1. **Autoría y afiliaciones** del artículo nuevo (provisorio: los tres autores de AMOP 2024).
-2. **Condición en q(ζ)** (D2): confirmar que el caso principal es con extremo fijo y no con extremo libre como en AMOP.
+2. **Condición en q(ζ)** (D2, D2-bis): el artículo trata los dos casos (extremo libre como en AMOP y extremo fijo como en el borrador). Confirmar cuál se presenta como principal; hoy los experimentos principales usan extremos fijos.
 3. **Fe de erratas a AMOP** (D5): decidir si, además del Remark en el artículo nuevo, se envía una corrección formal a la revista.
 4. **Financiamiento y agradecimientos**: se dejará un marcador; los datos de AMOP 2024 pueden estar desactualizados.
 5. **Disponibilidad del código**: el repositorio es público; confirmar si se cita en la sección "Data availability".
+6. **Normas y plantilla de JOTA** (D6): no se pudieron leer las "Submission guidelines" ni descargar la plantilla `sn-jnl` desde los entornos de trabajo (los sitios de Springer no son accesibles). Antes de enviar: confirmar límite de páginas, longitud del resumen, palabras clave, MSC, declaraciones obligatorias y estilo de citas, y pasar el preámbulo a la plantilla oficial. Detalle en `articulo/NORMAS_JOTA.md`.
