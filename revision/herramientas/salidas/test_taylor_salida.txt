@@ -1,0 +1,146 @@
+test_taylor.py -- verificacion de nematicon_ref.py
+parametros base: N=32, L=14, nu=0.8, zeta=2.0, kappa=0.05, nz=100, sub=2
+
+=== T1. Solucion exacta (u0 constante en x): u(zeta) = u0 exp(2 i |u0|^2 int_0^zeta dz/q) ===
+    (se comprueba el ORDEN del error al refinar nz; sub=2)
+  esquema=rk4    nz=(10, 20, 40): max|u-u_exacta| = ['3.44e-04', '2.19e-05', '1.37e-06']  ordenes [3.98 3.99]
+  [PASS] T1 exacta rk4: orden ~4  (orden 3.99)
+  esquema=strang nz=(20, 40, 80): max|u-u_exacta| = ['3.26e-05', '8.14e-06', '2.03e-06']  ordenes [2. 2.]
+  [PASS] T1 exacta strang: orden ~2  (orden 2.00)
+
+=== T2. Conservacion de int|u|^2 a lo largo de z (deriva relativa maxima) ===
+  esquema=rk4   : max|M(z)/M(0)-1| = 5.11e-12   (M(0)=7.068583)
+  [PASS] T2 masa rk4  (5.1e-12 < 1e-08)
+  esquema=strang: max|M(z)/M(0)-1| = 8.44e-15   (M(0)=7.068583)
+  [PASS] T2 masa strang  (8.4e-15 < 1e-12)
+
+=== T3. Convergencia en dz (nz = intervalos de control; N=32, sub=2) ===
+  referencia: rk4 nz=320 sub=2: J=6.278995947312  dJ[dq]=-1.754059631612
+  --- esquema rk4 ---
+     nz        h   |u-u_ref|_L2    |J-J_ref|   |dJ-dJ_ref|
+     10   0.2000      4.730e-06    6.196e-06     1.099e-05
+     20   0.1000      2.978e-07    3.899e-07     7.657e-07
+     40   0.0500      1.865e-08    2.441e-08     5.085e-08
+     80   0.0250      1.162e-09    1.522e-09     3.267e-09
+  ordenes observados u: [3.99 4.   4.  ]   dJ: [3.84 3.91 3.96]
+  --- esquema strang ---
+     nz        h   |u-u_ref|_L2    |J-J_ref|   |dJ-dJ_ref|
+     10   0.2000      2.937e-03    3.879e-03     2.135e-03
+     20   0.1000      7.349e-04    9.712e-04     5.391e-04
+     40   0.0500      1.838e-04    2.429e-04     1.351e-04
+     80   0.0250      4.594e-05    6.073e-05     3.380e-05
+  ordenes observados u: [2. 2. 2.]   dJ: [1.99 2.   2.  ]
+  [PASS] T3 orden temporal rk4 (u) ~4  4.00
+  [PASS] T3 orden temporal rk4 (dJ) ~4  3.96
+  [PASS] T3 orden temporal strang (u) ~2  2.00
+  [PASS] T3 orden temporal strang (dJ) ~2  2.00
+
+=== T4. Convergencia espacial (N; L=14; nz=40, rk4) vs N=128 ===
+  referencia N=128: J=6.278995744930  dJ=-1.754059465770
+     N      dx   |u-u_ref|_L2    |J-J_ref|   |dJ-dJ_ref|  cola espectral
+    16   0.875      3.854e-02    2.561e-02     2.857e-02        3.03e-02
+    32   0.438      4.120e-06    1.780e-07     2.167e-07        2.45e-04
+    64   0.219      1.755e-10    6.739e-12     3.200e-13        1.56e-09
+  [PASS] T4 N=64 vs N=128: error u < 1e-9  1.8e-10
+  [PASS] T4 convergencia espectral: error dJ(N=64) < 1e-3 * error dJ(N=32)  (2.2e-07 -> 3.2e-13)
+  (nota: con N=32 el error de J/dJ es ~1e-7; los tests de gradiente comparan adjunto y FD con la
+   MISMA malla, asi que no dependen de ese error)
+
+=== T5. Derivada direccional: adjunto vs diferencias finitas centradas (stencil 5 pts, e=1e-3) ===
+  (control como funcion; dq(0)=dq(zeta)=0; N=32, nz=100, sub=2)
+  esquema   kappa     dJ dif.fin.      dJ adjunto    err.rel
+  rk4        0.00    -1.776337930    -1.776337932   1.34e-09
+  [PASS] T5 FD vs adjunto rk4 kappa=0.0  (1.3e-09 < 1e-06)
+  rk4        0.05    -1.754059631    -1.754059633   1.36e-09
+  [PASS] T5 FD vs adjunto rk4 kappa=0.05  (1.4e-09 < 1e-06)
+  strang     0.00    -1.776337153    -1.776336579   3.23e-07
+  [PASS] T5 FD vs adjunto strang kappa=0.0  (3.2e-07 < 1e-04)
+  strang     0.05    -1.754058853    -1.754058280   3.27e-07
+  [PASS] T5 FD vs adjunto strang kappa=0.05  (3.3e-07 < 1e-04)
+  --- control NODAL (gradiente del J DISCRETO; direccion nodal dq_j=dq(z_j)) ---
+  esquema   interp  kappa        dif.fin.            g.dq    err.rel
+  rk4       linear   0.05    -1.753841802    -1.753841802   1.35e-10
+  [PASS] T5 nodal rk4/linear  (1.3e-10 < 1e-06)
+  rk4        cubic   0.05    -1.754059629    -1.754059630   3.16e-10
+  [PASS] T5 nodal rk4/cubic  (3.2e-10 < 1e-06)
+  strang    linear   0.05    -1.753839278    -1.753840405   6.43e-07
+  [PASS] T5 nodal strang/linear  (6.4e-07 < 1e-04)
+  strang     cubic   0.05    -1.754058852    -1.754058278   3.27e-07
+  [PASS] T5 nodal strang/cubic  (3.3e-07 < 1e-04)
+  --- Discreto vs continuo: grad_L2 nodal (lineal) vs -2G - 2 kappa q'' (q'' analitica) ---
+  max_interior |grad_L2 - (-2G-2 kappa q'')| / max|.| = 1.03e-04  (O(h^2) por q lineal a trozos)
+  [PASS] T5 grad_L2 ~ -2G-2kq''  (1.0e-04)
+
+=== T6. Coincidencia RK4-IF (orden 4) vs Strang (orden 2): G(z) y gradiente ===
+  rk4 (nz=100,sub=2): J=6.2789959467 dJ[dq]=-1.7540596330
+  strang sub    nz              J   |J-J_rk4|  max|G-G_rk4|/max|G|   |dJ-dJ_rk4|/|dJ|
+           2   100   6.2789570799    3.89e-05             1.33e-05           1.23e-05
+           4   100   6.2789862303    9.72e-06             3.32e-06           3.08e-06
+           8   100   6.2789935181    2.43e-06             8.29e-07           7.72e-07
+          16   100   6.2789953400    6.07e-07             2.07e-07           1.93e-07
+  [PASS] T6 Strang(sub=16) y RK4 coinciden en dJ a < 1e-4  (1.9e-07)
+  [PASS] T6 Strang(sub=16) y RK4 coinciden en J a < 1e-5  (6.1e-07)
+
+=== T7. Tabla de Taylor (rk4, N=32, nz=100): residuo |J(q+e dq)-J(q)-e J'(q)[dq]|, e=2^-k ===
+    (si el gradiente es correcto el residuo es O(e^2): orden observado ~2)
+
+  --- kappa = 0.0 ---
+  dJ dif.fin.(5pts) = -1.776337930
+  dJ adjunto[correct ] = -1.776337932   err.rel = 1.34e-09
+         eps |  correct: resid  orden
+    0.500000 |          2.204e-01    nan
+    0.250000 |          6.097e-02   1.85
+    0.125000 |          1.608e-02   1.92
+    0.062500 |          4.134e-03   1.96
+    0.031250 |          1.048e-03   1.98
+    0.015625 |          2.639e-04   1.99
+    0.007812 |          6.621e-05   1.99
+    0.003906 |          1.658e-05   2.00
+    0.001953 |          4.150e-06   2.00
+    0.000977 |          1.038e-06   2.00
+  [PASS] T7 orden de Taylor ~2 (kappa=0.0)  (ordenes [1.922 1.96  1.98  1.99  1.995])
+  [PASS] T7 dJ adjunto vs FD err.rel<1e-6 (kappa=0.0)  (1.3e-09)
+
+  --- kappa = 0.05 ---
+  dJ dif.fin.(5pts) = -1.754059631
+  dJ adjunto[correct ] = -1.754059633   err.rel = 1.36e-09
+         eps |  correct: resid  orden
+    0.500000 |          2.491e-01    nan
+    0.250000 |          6.814e-02   1.87
+    0.125000 |          1.788e-02   1.93
+    0.062500 |          4.583e-03   1.96
+    0.031250 |          1.160e-03   1.98
+    0.015625 |          2.919e-04   1.99
+    0.007812 |          7.322e-05   2.00
+    0.003906 |          1.833e-05   2.00
+    0.001953 |          4.587e-06   2.00
+    0.000977 |          1.147e-06   2.00
+  [PASS] T7 orden de Taylor ~2 (kappa=0.05)  (ordenes [1.93  1.964 1.982 1.991 1.995])
+  [PASS] T7 dJ adjunto vs FD err.rel<1e-6 (kappa=0.05)  (1.4e-09)
+
+=== T8. Controles negativos (deben FALLAR): adjunto de AMOP 38/43 y variante con Re en lugar de Im ===
+    kappa=0. Un gradiente erroneo da residuo O(e) (orden ~1) y error relativo O(1).
+
+  dJ dif.fin.(5pts) = -1.776337930
+  dJ adjunto[correct ] = -1.776337932   err.rel = 1.34e-09
+  dJ adjunto[re      ] = -37.898404111   err.rel = 2.03e+01
+  dJ adjunto[amop38  ] = +0.377782493   err.rel = 1.21e+00
+  dJ adjunto[amop43  ] = +6.481865894   err.rel = 4.65e+00
+         eps |  correct: resid  orden |       re: resid  orden |   amop38: resid  orden |   amop43: resid  orden
+    0.500000 |          2.204e-01    nan |          1.828e+01    nan |          8.567e-01    nan |          3.909e+00    nan
+    0.250000 |          6.097e-02   1.85 |          9.091e+00   1.01 |          4.776e-01   0.84 |          2.004e+00   0.96
+    0.125000 |          1.608e-02   1.92 |          4.531e+00   1.00 |          2.532e-01   0.92 |          1.016e+00   0.98
+    0.062500 |          4.134e-03   1.96 |          2.262e+00   1.00 |          1.305e-01   0.96 |          5.120e-01   0.99
+    0.031250 |          1.048e-03   1.98 |          1.130e+00   1.00 |          6.627e-02   0.98 |          2.570e-01   0.99
+    0.015625 |          2.639e-04   1.99 |          5.647e-01   1.00 |          3.339e-02   0.99 |          1.288e-01   1.00
+    0.007812 |          6.621e-05   1.99 |          2.823e-01   1.00 |          1.676e-02   0.99 |          6.445e-02   1.00
+    0.003906 |          1.658e-05   2.00 |          1.411e-01   1.00 |          8.398e-03   1.00 |          3.224e-02   1.00
+    0.001953 |          4.150e-06   2.00 |          7.056e-02   1.00 |          4.203e-03   1.00 |          1.613e-02   1.00
+    0.000977 |          1.038e-06   2.00 |          3.528e-02   1.00 |          2.103e-03   1.00 |          8.064e-03   1.00
+  [PASS] T8 control negativo 're' FALLA (err.rel>0.1)  (err.rel 2.03e+01; orden Taylor 1.00)
+  [PASS] T8 control negativo 'amop38' FALLA (err.rel>0.1)  (err.rel 1.21e+00; orden Taylor 1.00)
+  [PASS] T8 control negativo 'amop43' FALLA (err.rel>0.1)  (err.rel 4.65e+00; orden Taylor 1.00)
+
+  figura: salidas/taylor_loglog.png
+
+=== RESUMEN: 28/28 comprobaciones PASS; tiempo total 16.8 s ===

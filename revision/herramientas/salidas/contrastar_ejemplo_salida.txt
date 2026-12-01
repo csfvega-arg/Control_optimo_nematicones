@@ -1,0 +1,18 @@
+q: 201 nodos (uniformes), q(0)=1.0027061, q(zeta)=1.4027061, min=1.0027061, max=1.8219033
+discretizacion: N=48 L=14.0 nu=0.8 zeta=2.0 kappa=1e-05 nz=200 sub=2 interp=linear
+
+[rk4] (sub=2)
+  J                         = 1.2903616706e-05
+  termino terminal ||u-u1||^2 = 7.9247578039e-07   (||u-u1|| = 8.902111e-04)
+  penalizacion kappa*int q'^2 = 1.2111140926e-05  [regla --interp=linear]
+     alternativas: lineal-exacta 1.2111140926e-05 | spline-Simpson 1.2112521007e-05
+  int|u(zeta)|^2 = 7.0685834706  vs int|u0|^2 = 7.0685834706  (dif.rel 2.51e-12; deriva maxima a lo largo de z 2.5e-12)
+
+[strang] (sub=8)
+  J                         = 1.2903578667e-05
+  termino terminal ||u-u1||^2 = 7.9243774104e-07   (||u-u1|| = 8.901897e-04)
+  penalizacion kappa*int q'^2 = 1.2111140926e-05  [regla --interp=linear]
+     alternativas: lineal-exacta 1.2111140926e-05 | spline-Simpson 1.2112521007e-05
+  int|u(zeta)|^2 = 7.0685834706  vs int|u0|^2 = 7.0685834706  (dif.rel 1.65e-12; deriva maxima a lo largo de z 1.7e-12)
+
+coincidencia rk4 vs strang: |J_rk4 - J_strang| = 3.804e-11

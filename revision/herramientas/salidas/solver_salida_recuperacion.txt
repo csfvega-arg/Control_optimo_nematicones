@@ -1,0 +1,15 @@
+solver_independiente.py -- --caso recuperacion
+
+=== CASO recuperacion: q_target = recta + bulto gaussiano; u1 = u[q_target](zeta) ===
+  N=48 L=14.0 nu=0.8 zeta=2.0 nz=200 sub=2 esquema=rk4 interp=linear  cotas [0.5,3.0]
+  q_target: q0=1.0027 qz=1.4027 max=1.9025 min=1.0027  (bulto A=0.7, z0=1.0, w=0.3)
+  arranque: recta; J_terminal(arranque) = 3.492687e-01; ||q_ini - q_target||_L2 = 0.5077
+      kappa  iter  nfev       J_ini       J_fin    term_fin        pen  ||q-qt||_L2  max|q-qt|    t[s]
+    1.0e-02   300   308  3.5007e-01  4.5852e-03  4.9250e-04  4.093e-03   2.2899e-01  3.388e-01   187.0
+    1.0e-03   202   210  9.0177e-04  6.8973e-04  1.6140e-04  5.283e-04   1.7566e-01  2.623e-01   124.0
+    1.0e-04   156   163  2.1423e-04  1.0661e-04  1.2708e-05  9.391e-05   9.7502e-02  1.494e-01    96.6
+    1.0e-05   136   143  2.2098e-05  1.2904e-05  7.9248e-07  1.211e-05   5.6639e-02  8.212e-02    84.8
+  FINAL (ultimo kappa=1e-05): J_terminal = 7.925e-07 (arranque 3.493e-01); ||q-q_target||_L2 = 5.664e-02 (arranque 5.077e-01)
+  |u(zeta)|_L2^2 = 7.068583  vs |u0|^2 = 7.068583
+
+tiempo total: 495.3 s

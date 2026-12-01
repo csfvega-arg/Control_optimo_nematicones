@@ -21,6 +21,14 @@ DISCRETIZACION
        estado en los puntos medios que necesita RK4; no hace falta interpolar).
      - q se necesita en los puntos z = k h/(4 s) (etapas de RK4 del estado).
    Orden esperado: O(h^4) en tiempo (se verifica en test_taylor.py), espectral en espacio.
+ * Segundo integrador (scheme='strang'): Strang split-step de 2o orden
+       u_{n+1} = L(h/2) N(h) L(h/2) u_n,  L(t)=exp(-(i/2) sigma t) en Fourier, N = flujo no lineal
+   EXACTO (|u| se conserva bajo el flujo no lineal con q congelado en el punto medio:
+   u -> u exp(2 i theta h), theta = ell(|u|^2, q(z_{n+1/2}))). Paso del estado = paso del adjunto =
+   h/s (nodos de la malla del adjunto). El adjunto de Strang usa el flujo no lineal adjunto
+   tambien EXACTO: con r = e^{-2 i theta s} p  resulta  y = ell(2 Im conj(v) r) constante y
+   r(s) = r(0) - 2 s v y  (v = campo antes del paso no lineal). Misma estructura de mallas y de
+   gradiente que 'rk4' (G en la malla h/s). Los controles negativos solo estan en 'rk4'.
  * Control: puede darse (a) como funcion q(z) (se evalua exactamente en la malla fina),
    (b) como array nodal de nz+1 valores con interpolacion 'linear' (afin a trozos; es la que
    usa el optimizador; las etapas de RK4 no cruzan nodos, no se pierde orden) o 'cubic'
@@ -68,6 +76,7 @@ class Cfg:
     nz: int = 200          # intervalos de la malla de control (nodos q_0..q_nz)
     sub: int = 2           # s: pasos del adjunto por intervalo (el estado usa 2*s); debe ser par
     kappa: float = 0.0     # peso de la penalizacion int q'^2
+    scheme: str = 'rk4'    # 'rk4' (RK4 con factor integrante, orden 4) | 'strang' (split-step, orden 2)
     Ny: int | None = None
     Ly: float | None = None
 
@@ -270,9 +279,13 @@ def _if_rk4(a, k1, h, E, E2, N_mid, N_end):
 # ----------------------------------------------------------------------------------------
 
 def solve_state(cfg: Cfg, ctrl: Control, u0, store: bool = True):
-    """Integra el estado. Devuelve dict con
+    """Integra el estado (segun cfg.scheme). Devuelve dict con
          uz  : u(zeta);   mass : int|u|^2 en cada paso del estado (paso h/(2s))
          U, TH : (si store) arrays (2 s nz + 1, ny, nx) con u y theta en todos los pasos."""
+    if cfg.scheme == 'strang':
+        return _solve_state_strang(cfg, ctrl, u0, store)
+    if cfg.scheme != 'rk4':
+        raise ValueError(f"scheme desconocido: {cfg.scheme}")
     g = grids(cfg)
     nst = 2 * cfg.sub * cfg.nz
     hf = cfg.zeta / nst
@@ -309,6 +322,35 @@ def solve_state(cfg: Cfg, ctrl: Control, u0, store: bool = True):
     return out
 
 
+def _solve_state_strang(cfg: Cfg, ctrl: Control, u0, store: bool = True):
+    """Strang split-step (orden 2). mass[m] = int|u|^2 en los nodos del adjunto (paso h/s).
+    Guarda U (nodos), V (campo antes del paso no lineal) y THm (theta en el punto medio)."""
+    g = grids(cfg)
+    nad = cfg.sub * cfg.nz
+    ha = cfg.zeta / nad
+    E = np.exp(-0.25j * g.sig * ha)
+    qf = ctrl.qf
+    u = np.array(u0, dtype=complex)
+    mass = np.empty(nad + 1)
+    mass[0] = np.sum(np.abs(u) ** 2) * g.dA
+    if store:
+        U = np.empty((nad + 1,) + g.shape, complex)
+        V = np.empty((nad,) + g.shape, complex)
+        THm = np.empty((nad,) + g.shape)
+        U[0] = u
+    for n in range(nad):
+        v = sf.ifft2(E * sf.fft2(u))
+        th = ell(g, v.real ** 2 + v.imag ** 2, qf[4 * n + 2])
+        u = sf.ifft2(E * sf.fft2(v * np.exp(2j * th * ha)))
+        mass[n + 1] = np.sum(np.abs(u) ** 2) * g.dA
+        if store:
+            U[n + 1], V[n], THm[n] = u, v, th
+    out = dict(uz=u, mass=mass)
+    if store:
+        out.update(U=U, V=V, THm=THm)
+    return out
+
+
 # ----------------------------------------------------------------------------------------
 # Adjunto (con variantes para los controles negativos)
 # ----------------------------------------------------------------------------------------
@@ -316,7 +358,7 @@ def solve_state(cfg: Cfg, ctrl: Control, u0, store: bool = True):
 VARIANTS = ('correct', 're', 'amop38', 'amop43')
 
 
-def solve_adjoint(cfg: Cfg, ctrl: Control, U, TH, u1, variant: str = 'correct'):
+def solve_adjoint(cfg: Cfg, ctrl: Control, st, u1, variant: str = 'correct'):
     """Integra (p,y) hacia atras desde p(zeta) = u(zeta)-u1. Devuelve (G, p0) con
     G[m] = <y,theta>(z_m) en la malla z_adj(cfg) (paso h/s) y p0 = p(0).
     variant (controles negativos; solo 'correct' es la derivacion buena):
@@ -326,6 +368,11 @@ def solve_adjoint(cfg: Cfg, ctrl: Control, U, TH, u1, variant: str = 'correct'):
       'amop43' : p_z=(i/2)lap p+ 2 th p +2 u y ;  y=ell(-2 Re conj(u)p)"""
     if variant not in VARIANTS:
         raise ValueError(variant)
+    if cfg.scheme == 'strang':
+        if variant != 'correct':
+            raise ValueError("los controles negativos solo estan implementados con scheme='rk4'")
+        return _solve_adjoint_strang(cfg, ctrl, st, u1)
+    U, TH = st['U'], st['TH']
     g = grids(cfg)
     nad = cfg.sub * cfg.nz
     ha = cfg.zeta / nad
@@ -360,6 +407,38 @@ def solve_adjoint(cfg: Cfg, ctrl: Control, U, TH, u1, variant: str = 'correct'):
     return G, sf.ifft2(a)
 
 
+def _solve_adjoint_strang(cfg: Cfg, ctrl: Control, st, u1):
+    """Adjunto con Strang: por paso (hacia atras) medio paso lineal, flujo no lineal adjunto
+    exacto, medio paso lineal. Devuelve (G, p0) como el adjunto RK4."""
+    g = grids(cfg)
+    nad = cfg.sub * cfg.nz
+    ha = cfg.zeta / nad
+    Eb = np.exp(0.25j * g.sig * ha)          # medio paso lineal hacia atras
+    qf = ctrl.qf
+    U, V, THm = st['U'], st['V'], st['THm']
+    p = np.array(U[-1] - u1, dtype=complex)
+
+    def node_G(m, p):
+        u = U[m]
+        th = ell(g, u.real ** 2 + u.imag ** 2, qf[4 * m])
+        c = np.conj(u) * p
+        y = ell(g, 2 * c.imag, qf[4 * m])
+        return float(np.sum(y * th) * g.dA)
+
+    G = np.empty(nad + 1)
+    G[nad] = node_G(nad, p)
+    for m in range(nad, 0, -1):
+        n = m - 1
+        p = sf.ifft2(Eb * sf.fft2(p))
+        v, th = V[n], THm[n]
+        R = np.exp(-2j * th * ha) * p
+        y = ell(g, 2 * (np.conj(v) * R).imag, qf[4 * n + 2])
+        p = R + 2.0 * ha * v * y
+        p = sf.ifft2(Eb * sf.fft2(p))
+        G[n] = node_G(n, p)
+    return G, p
+
+
 # ----------------------------------------------------------------------------------------
 # Funcional y gradiente
 # ----------------------------------------------------------------------------------------
@@ -376,7 +455,7 @@ def evaluate(cfg: Cfg, q, u0, u1, interp: str = 'linear', adjoint: bool = False,
     pen = penalty(cfg, ctrl)
     out = dict(J=term + pen, term=term, pen=pen, uz=st['uz'], mass=st['mass'], ctrl=ctrl)
     if adjoint:
-        out['G'], out['p0'] = solve_adjoint(cfg, ctrl, st['U'], st['TH'], u1, variant)
+        out['G'], out['p0'] = solve_adjoint(cfg, ctrl, st, u1, variant)
     return out
 
 

@@ -1,0 +1,27 @@
+solver_independiente.py -- --caso caja
+
+=== CASO caja: caja [m,M] ACTIVA (M < max q_target) ===
+  q_target: max=1.9025 > M=1.45: la cota superior debe activarse. m=0.5. kappa=0.02
+  --- nz=100 (h=0.0200) iter=58 nfev=62 t=21.8s ---
+  J* = 1.24119664e-02   (terminal 3.181493e-03 + penalizacion 9.2305e-03)
+  ||q*-q_target||_L2 = 3.1919e-01; max q* = 1.450000; min q* = 1.002706
+  nodos en contacto (q=M): 59 de 101 -> medida del contacto ~ 1.1800
+  KKT: max violacion proyectada = 6.62e-08  (max|g| libre = 6.62e-08); g en contacto: max = -3.30e-04, min = -1.90e-03 (multiplicador >=0 <=> g<=0)
+  borde izquierdo del contacto: z=0.6000: pendiente entrante q' = +3.8729e-02; borde derecho: z=1.7600: pendiente saliente q' = -1.0876e-02; max|q'| = 1.533e+00
+  cociente |q'_borde|/max|q'| = 2.53e-02 (izq), 7.09e-03 (der)
+  escala de referencia |q''| h (salto de pendiente entre intervalos vecinos): 4.687e-02 (izq), 3.460e-02 (der) -> q'_borde / (|q''|h) = 0.83, 0.31  (<=1: la pendiente en el borde es < una malla de curvatura)
+  q' antes del contacto (izq.): +0.273, +0.226, +0.179, +0.132, +0.086, +0.039, +0.000
+  q' despues del contacto (der.): -0.011, -0.045, -0.080, -0.114, -0.148, -0.181, -0.215
+  --- nz=200 (h=0.0100) iter=138 nfev=145 t=94.8s ---
+  J* = 1.24095942e-02   (terminal 3.180274e-03 + penalizacion 9.2293e-03)
+  ||q*-q_target||_L2 = 3.1917e-01; max q* = 1.450000; min q* = 1.002706
+  nodos en contacto (q=M): 116 de 201 -> medida del contacto ~ 1.1600
+  KKT: max violacion proyectada = 8.42e-08  (max|g| libre = 8.42e-08); g en contacto: max = -6.07e-04, min = -9.51e-04 (multiplicador >=0 <=> g<=0)
+  borde izquierdo del contacto: z=0.6100: pendiente entrante q' = +3.8097e-03; borde derecho: z=1.7600: pendiente saliente q' = -2.2742e-03; max|q'| = 1.550e+00
+  cociente |q'_borde|/max|q'| = 2.46e-03 (izq), 1.47e-03 (der)
+  escala de referencia |q''| h (salto de pendiente entre intervalos vecinos): 2.347e-02 (izq), 1.737e-02 (der) -> q'_borde / (|q''|h) = 0.16, 0.13  (<=1: la pendiente en el borde es < una malla de curvatura)
+  q' antes del contacto (izq.): +0.121, +0.098, +0.074, +0.051, +0.027, +0.004, +0.000
+  q' despues del contacto (der.): -0.002, -0.020, -0.037, -0.054, -0.071, -0.088, -0.105
+  refinamiento: |q'_borde,izq| 3.873e-02 -> 3.810e-03; |q'_borde,der| 1.088e-02 -> 2.274e-03  (decrecen con h: la pendiente en el ultimo intervalo libre esta acotada por |q''| h)
+
+tiempo total: 117.3 s
