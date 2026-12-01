@@ -1,0 +1,5 @@
+J = 7.7621990318   dJ (dif. finitas) = -1.67878839
+derivado     dJ = -1.67878840  err.rel = 6.16e-09
+derivado_Re  dJ = -313.39560857  err.rel = 1.86e+02
+AMOP38       dJ = +0.36557069  err.rel = 1.22e+00
+AMOP43       dJ = +21.71643141  err.rel = 1.39e+01
