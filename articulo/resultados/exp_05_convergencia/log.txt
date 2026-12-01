@@ -38,3 +38,5 @@ v_lbfgsb_nc200: J=1.158744e+01 T=1.114e+01 rho=9.227e-05 (rho/rho0=8.67e-04) sol
 v_spg_H1_nc100: J=1.158900e+01 T=1.114e+01 rho=4.737e-03 (rho/rho0=4.59e-02) solves=402/300 increases=43 time=310s stop=max_iter
 v_lbfgsb_nc100: J=1.158899e+01 T=1.114e+01 rho=9.231e-05 (rho/rho0=8.94e-04) solves=51/52 increases=0 time=47s stop=`callback` raised `StopIteration`.
 v_fbsm_armijo_nc50: J=1.250887e+01 T=1.236e+01 rho=8.071e-02 (rho/rho0=9.02e-01) solves=604/300 increases=0 time=431s stop=max_iter
+v_pg_L2_nc200: J=1.197536e+01 T=1.177e+01 rho=6.261e-02 (rho/rho0=5.88e-01) solves=598/300 increases=0 time=432s stop=max_iter
+=== E5 part=v item=0 quick=False ===

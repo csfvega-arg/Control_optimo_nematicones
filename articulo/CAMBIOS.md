@@ -39,7 +39,7 @@ El enunciado del borrador (ii)–(iii) es **falso** si el valor prescrito de q e
 y (ii) es falso en los extremos `a_i = 0` / `b_i = ζ` (ahí las variaciones se anulan y no hay información sobre
 `q̇*`). Contraejemplo: extremo fijo, `g ≡ 0`, `q0 < q_ζ = M`: la solución es la recta, que llega a `M` con
 pendiente no nula. Se agregó la hipótesis `m < q0 < M` (y `m < q_ζ < M` en el caso fijo), se restringió (ii) a
-`a_i > 0`, `b_i < ζ`, y se agregó el Remark 4.12 con el contraejemplo.
+`a_i > 0`, `b_i < ζ`, y se agregó el Remark 4.11 con el contraejemplo.
 
 ### 1.3 Plantilla
 
@@ -133,8 +133,8 @@ Erratas de HALLAZGOS §5 y otras detectadas al verificar:
 - §3: Proposición 3.1 (adjunto corregido, con demostración completa), Corolario 3.2, demostración del
   Teorema 3.3, Remark 3.4 (forma distribucional y término de borde), **Remark 3.5 (corrección de AMOP 2024)**,
   Remark 3.6 (estructura hamiltoniana: `P = −ip` resuelve el linealizado homogéneo).
-- §4: lectura como proyección H¹ y dependencia Lipschitz (4.6)–(4.8); Remark 4.5 (sistema de
-  complementariedad); Lema 4.9 (condición natural); demostración del Teorema 4.4; Remark 4.12.
+- §4: lectura como proyección H¹ y dependencia Lipschitz (4.3)–(4.5); Remark 4.5 (sistema de
+  complementariedad); Lema 4.9 (condición natural); demostración del Teorema 4.4; Remark 4.11.
 - §5 completa: el barrido adelante–atrás es un gradiente de Sobolev proyectado con paso `1/(2κ)`
   (Prop. 5.1), Algoritmo 1 (relajación con Armijo), Lema 5.2 (Lipschitz del gradiente reducido),
   Teorema 5.3 (descenso monótono, tasa sublineal del residuo, convergencia fuerte en H¹ de subsucesiones a
