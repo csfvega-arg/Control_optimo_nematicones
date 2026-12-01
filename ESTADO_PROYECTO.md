@@ -2,7 +2,7 @@
 
 ronda_de_revision: 0 de 3
 fase: RONDA_1_REDACCION (el Grupo 1 prepara v1; el Grupo 2 prepara sus herramientas de revisión)
-actualizado: 2026-12-01T18:23Z
+actualizado: 2026-12-01T18:45Z
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -95,13 +95,19 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 | D4 | 2026-12-01 | El paso en q se resuelve en forma exacta (DST sin caja; método de obstáculo con caja). La penalización con splitting queda, a lo sumo, como alternativa comentada | HALLAZGOS §3: el criterio de parada actual corta con residuo ~tol/dt; además con β·dt→∞ el paso (B) es una proyección puntual, que no es la proyección H¹ correcta |
 | D5 | 2026-12-01 | No se menciona una fe de erratas formal en el artículo; la corrección va como Remark | Opción más prudente; si se envía o no una errata a AMOP lo decide la autora |
 
-## 4. Pendientes
+## 4. Bitácora
+
+- 2026-12-01 18:26Z — El Grupo 2 entregó su preparación (`revision/preparacion/`): deducción independiente del adjunto, que **coincide** con HALLAZGOS §1 (chequeo 1D propio, error relativo 6·10⁻⁹; variantes de AMOP no convergen), verificación de 1.5.1 y 1.5.5, y notas sobre huecos del borrador. Con esto D1 tiene tres comprobaciones: la del Coordinador, la del Grupo 2 y la del Grupo 1 por modelo tangente (`articulo/codigo/verificacion_independiente`).
+- 2026-12-01 18:30Z — Reenvié al Grupo 1 las notas de `revision/preparacion/notas_borrador.md` para que las resuelva ya en v1, con este criterio: (a) en el Teo. C¹+C², (ii) y (iv) se enuncian solo para puntos de contacto interiores; (b) el hueco del lema q̇*(b_i⁻)=0 (existencia del intervalo con q̇*≤0) se cierra con el teorema del valor medio dentro de la componente abierta de A(q*), sin circularidad; (c) la Prop. 1 necesita m ≤ q₀, q_ζ ≤ M y es para g fijo.
+- 2026-12-01 18:45Z — Primer recordatorio: ambos grupos con commits de hace menos de 20 minutos. Sin acciones.
+
+## 5. Pendientes
 
 - Grupo 1: v1 completa según 1.2–1.5 (prioridad: código corregido + S1 antes de escribir resultados).
 - Grupo 2: preparar verificación independiente del adjunto (deducción + código propio) y un guion de revisión, mientras espera v1.
 - Coordinador: verificar compilación y push de v1 y avisar al Grupo 2.
 
-## 5. Pendientes para la autora
+## 6. Pendientes para la autora
 
 1. **Autoría y afiliaciones** del artículo nuevo (provisorio: los tres autores de AMOP 2024).
 2. **Condición en q(ζ)** (D2): confirmar que el caso principal es con extremo fijo y no con extremo libre como en AMOP.
