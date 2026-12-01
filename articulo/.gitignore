@@ -12,3 +12,4 @@ __pycache__/
 .pytest_cache/
 main.pdf
 main_limpio.pdf
+main_limpio.*

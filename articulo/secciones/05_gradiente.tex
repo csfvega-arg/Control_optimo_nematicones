@@ -51,13 +51,13 @@ $q_{0}\leftarrow q_{0}^{\mathrm{ini}}$\;
   $\hat q_{k}\leftarrow\Phi(q_{k})$: solve the obstacle problem \eqref{eq: variacional} with $g=g_{k}$ \tcp*{arrow 4}
   $d_{k}\leftarrow\hat q_{k}-q_{k}$\;
   \lIf{$\|d_{k}\|_{a}\le\varepsilon$}{stop}
-  $\eta_{k}\leftarrow1$\;
+  $\eta_{k}\leftarrow\min\{1,\eta_{k-1}/\beta\}$ (with $\eta_{-1}=1$)\;
   \lWhile{$\J(q_{k}+\eta_{k}d_{k})>\J(q_{k})+\sigma\,\eta_{k}\,\J'(q_{k})[d_{k}]$}{$\eta_{k}\leftarrow\beta\,\eta_{k}$}
   $q_{k+1}\leftarrow q_{k}+\eta_{k}\,d_{k}$\;
 }
 \end{algorithm}
 
-In Algorithm~\ref{alg:psg}, $\J'(q_{k})[d_{k}]=2\kappa\,(a(q_{k},d_{k})-\int_{0}^{\zeta}g_{k}d_{k}\dd z)$ is available at no extra cost, and each trial step requires one additional solution of the state system. The convergence analysis relies on the following stability property of the reduced gradient.
+In Algorithm~\ref{alg:psg} the first trial value of $\eta_{k}$ is the previously accepted step enlarged by the factor $1/\beta$ (and at most $1$), which avoids repeating many rejected trials when the full step $\eta=1$ is far too long; starting always from $\eta_{k}=1$ is also covered by the analysis below. Moreover, $\J'(q_{k})[d_{k}]=2\kappa\,(a(q_{k},d_{k})-\int_{0}^{\zeta}g_{k}d_{k}\dd z)$ is available at no extra cost, and each trial step requires one additional solution of the state system. The convergence analysis relies on the following stability property of the reduced gradient.
 
 \begin{lemma}\label{le:lipschitz-g}
 Let $u_{0}\in H^{2}(\R^{2})$ and $u_{1}\in H^{1}(\R^{2})$. For every $R>0$ there exists $L_{R}>0$ such that
@@ -112,7 +112,7 @@ Assume that $q_{0},\dots,q_{k}$ have been computed with $\J(q_{k})\le\J(q_{0})$.
 \[
    \J(q_{k}+\eta d_{k})\le\J(q_{k})+\eta\,\J'(q_{k})[d_{k}]+\frac{\Lambda_{R}}{2}\,\eta^{2}\,\|d_{k}\|_{a}^{2} .
 \]
-By \eqref{eq:descent}, the Armijo condition holds whenever $\frac{\Lambda_{R}}{2}\eta\|d_{k}\|_{a}^{2}\le(1-\sigma)\,2\kappa\,\|d_{k}\|_{a}^{2}$, i.e.\ for all $\eta\le4\kappa(1-\sigma)/\Lambda_{R}$. Hence the backtracking stops with $\eta_{k}\ge\eta_{\min}:=\min\{1,4\beta\kappa(1-\sigma)/\Lambda_{R}\}$, and \eqref{eq:decrease} follows from the Armijo condition and \eqref{eq:descent}. In particular $\J(q_{k+1})\le\J(q_{0})$ and the argument can be repeated; this proves (i) by induction. Summing \eqref{eq:decrease} over $k$ and using $\J\ge\J^{\star}\ge0$ gives (ii).
+By \eqref{eq:descent}, the Armijo condition holds whenever $\frac{\Lambda_{R}}{2}\eta\|d_{k}\|_{a}^{2}\le(1-\sigma)\,2\kappa\,\|d_{k}\|_{a}^{2}$, i.e.\ for all $\eta\le4\kappa(1-\sigma)/\Lambda_{R}$. Hence the backtracking, started from the trial value $\min\{1,\eta_{k-1}/\beta\}\ge\min\{1,\eta_{k-1}\}$, stops with $\eta_{k}\ge\min\{1,\eta_{k-1},4\beta\kappa(1-\sigma)/\Lambda_{R}\}$; by induction, $\eta_{k}\ge\eta_{\min}:=\min\{1,4\beta\kappa(1-\sigma)/\Lambda_{R}\}$, and \eqref{eq:decrease} follows from the Armijo condition and \eqref{eq:descent}. In particular $\J(q_{k+1})\le\J(q_{0})$ and the argument can be repeated; this proves (i) by induction. Summing \eqref{eq:decrease} over $k$ and using $\J\ge\J^{\star}\ge0$ gives (ii).
 
 (iii) Since $(q_{k})$ is bounded in $H^{1}([0,\zeta])$, any subsequence has a further subsequence $q_{k_{j}}\rightharpoonup\bar q$ weakly in $H^{1}([0,\zeta])$ and uniformly on $[0,\zeta]$; $\bar q\in\Qg$ because $\Qg$ is convex and closed. By \eqref{eq:lipschitz-g}, $g[q_{k_{j}}]\to g[\bar q]$ uniformly, and by \eqref{eq:lipschitz-obstacle}, $\Phi(q_{k_{j}})\to\Phi(\bar q)$ in $H^{1}([0,\zeta])$. Since $q_{k_{j}}=\Phi(q_{k_{j}})-d_{k_{j}}$ and $\|d_{k_{j}}\|_{a}\to0$ by (ii), we conclude that $q_{k_{j}}\to\Phi(\bar q)$ strongly in $H^{1}([0,\zeta])$; hence $\bar q=\Phi(\bar q)$, and the last assertion is Proposition~\ref{prop:projected-gradient}(c).
 \end{proof}
