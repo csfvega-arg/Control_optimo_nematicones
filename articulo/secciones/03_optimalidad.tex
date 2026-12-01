@@ -82,38 +82,38 @@ By Theorem~\ref{th:amop}(c) and the chain rule, the derivative of $t\mapsto\|u[q
 Note that the right-hand side of \eqref{eq:DJ} defines a bounded linear functional $\J'(q)$ on $\Vz$ for every $q\in\Qg$.
 \end{nuevobloque}
 
-As a direct consequence of the previous results we obtain the first order necessary conditions given in the following Theorem.
+As a direct consequence of the previous results we obtain the first-order necessary conditions given in the following Theorem.
 \begin{theorem} \label{th: cond_1er_orden}
-	Let $q^{\star}\in \nuevo{\Qg}$ be an optimal solution of problem \eqref{probl_var} and $u^{\star}=u[q^{\star}], \theta^{\star}=\theta[q^{\star}]$ its associated state, solution of equation \eqref{eq: lineal q variable}. Then, there exists $p \in C([0,\zeta],H^{1}(\mathbb{R}^2))\cap C^1([0,\zeta],H^{-1}(\mathbb{R}^2)), \, y\in C([0,\zeta],H^2(\mathbb{R}^2))$ satisfying
+	Let $q^{*}\in \nuevo{\Qg}$ be an optimal solution of problem \eqref{probl_var} and $u^{*}=u[q^{*}], \theta^{*}=\theta[q^{*}]$ its associated state, solution of equation \eqref{eq: lineal q variable}. Then, there exists $p \in C([0,\zeta],H^{1}(\mathbb{R}^2))\cap C^1([0,\zeta],H^{-1}(\mathbb{R}^2)), \, y\in C([0,\zeta],H^2(\mathbb{R}^2))$ satisfying
 
 \begin{itemize}
 	\item[]State equation
 	\begin{subequations} \label{eq: cond_1er_orden_directo}
 		\begin{align}
 			\label{eq: u*}
-			&i \partial_{z} u^{\star}=-\frac{1}{2}\nabla^{2} u^{\star}-2u^{\star} \theta^{\star},\\
+			&i \partial_{z} u^{*}=-\frac{1}{2}\nabla^{2} u^{*}-2u^{*} \theta^{*},\\
 			\label{eq: theta*}
-			&\nu\nabla^{2}\theta^{\star}-q^{\star} \theta^{\star}=-|u^{\star}|^{2} \\
+			&\nu\nabla^{2}\theta^{*}-q^{*} \theta^{*}=-|u^{*}|^{2} \\
 			\label{eq: u*inicial}
-			&u^{\star}(0)=u_0
+			&u^{*}(0)=u_0
 				\end{align}
 		\end{subequations}
 		\item[]Costate equation
 				\begin{subequations} \label{eq: cond_1er_orden_adjunto}
 			\begin{align}
 				\label{eq: p}
-			&i \partial_{z} p=- \frac12 \nabla^{2} p \;\nuevo{-\,2\, p\, \theta^{\star} -2i u^{\star}y} \\
+			&i \partial_{z} p=- \frac12 \nabla^{2} p \;\nuevo{-\,2\, p\, \theta^{*} -2i u^{*}y} \\
 			\label{eq: y}
-			& \nu\nabla^{2}\ y -q^{\star} y=\nuevo{-2\,\mathrm{Im}({\bar{u}^{\star}p})} \\
+			& \nu\nabla^{2}\ y -q^{*} y=\nuevo{-2\,\mathrm{Im}({\bar{u}^{*}p})} \\
 			\label{eq: pfinal}
-			&p(\zeta)=u^{\star}(\zeta)-u_1
+			&p(\zeta)=u^{*}(\zeta)-u_1
 			\end{align}
 		\end{subequations}
 			\item[]Optimality condition
 	\begin{nuevobloque}
 	\begin{align}
 			\label{eq: q*_optimo}
-			&\int_{0}^{\zeta}\Big(-\dot q^{\star}(z)\,\big(\dot q(z)-\dot q^{\star}(z)\big)+\frac{1}{\kappa} \langle y(z), \theta^{\star}(z) \rangle_{L^2}\,\big(q(z)-q^{\star}(z)\big)\Big)\dd z \le 0 \quad\text{ for all } q\in\Qg .
+			&\int_{0}^{\zeta}\Big(-\dot q^{*}(z)\,\big(\dot q(z)-\dot q^{*}(z)\big)+\frac{1}{\kappa} \langle y(z), \theta^{*}(z) \rangle_{L^2}\,\big(q(z)-q^{*}(z)\big)\Big)\dd z \le 0 \quad\text{ for all } q\in\Qg .
 		\end{align}
 	\end{nuevobloque}
 	\end{itemize}
@@ -127,9 +127,9 @@ Since $\Qg$ is convex, $\qs+t(q-\qs)\in\Qg$ for $q\in\Qg$ and $t\in[0,1]$; optim
 \begin{remark}[Distributional form]\label{rem:distributional}
 For variations $q-\qs$ with compact support in $(0,\zeta)$ an integration by parts shows that \eqref{eq: q*_optimo} is the inequality
 \[
-   \Big(\frac{1}{\kappa}\ip{y}{\ths}_{L^{2}}+\frac{d}{dz}\dot q^{\star}\Big)(q-\qs)\le0
+   \Big(\frac{1}{\kappa}\ip{y}{\ths}_{L^{2}}+\frac{d}{dz}\dot q^{*}\Big)(q-\qs)\le0
 \]
-in the sense of distributions, which is the form used in \cite[(44g)]{SanchezBorgnaRial2024}. When $\Qg=\Qad$ the variations need not vanish at $z=\zeta$, and the weak form \eqref{eq: q*_optimo} carries in addition the boundary term $-\dot q^{\star}(\zeta)\,(q(\zeta)-\qs(\zeta))$; this is the origin of the natural condition $\dot q^{\star}(\zeta)=0$ proved in Theorem~\ref{th: C1+C2}.
+in the sense of distributions, which is the form used in \cite[(44g)]{SanchezBorgnaRial2024}. When $\Qg=\Qad$ the variations need not vanish at $z=\zeta$, and the weak form \eqref{eq: q*_optimo} carries in addition the boundary term $-\dot q^{*}(\zeta)\,(q(\zeta)-\qs(\zeta))$; this is the origin of the natural condition $\dot q^{*}(\zeta)=0$ proved in Theorem~\ref{th: C1+C2}.
 \end{remark}
 
 \begin{remark}[Correction to {\cite{SanchezBorgnaRial2024}}]\label{rem:amop}
@@ -141,7 +141,7 @@ which is \eqref{eq:lin-v}. The additional factor $i$ propagated to identities (4
 \[
    \partial_{z}p=\frac{i}{2}\Lap p+2i\,\theta\,p-2\,u\,y ,
 \]
-equations (38c) and (43c) should read $-\nu\Lap y+q\,y=2\im(\overline{u}\,p)$, and equations (44d) and (44f) should read as \eqref{eq: p} and \eqref{eq: y} above. In addition, the operator in the statement of \cite[Proposition 4]{SanchezBorgnaRial2024} is $T^{*}(p_{\zeta})=-\ip{y}{\theta}_{L^{2}}$, as obtained at the end of its proof, and the term $\frac{d}{dz}\dot q^{\star}$ in (44g) carries the factor $\kappa$. All the other results of \cite{SanchezBorgnaRial2024} (well-posedness, Lipschitz continuity and differentiability of the control-to-state map, existence of optimal controls, and the structure of the optimality condition) are unaffected, since they do not depend on the form of the lower order terms of the adjoint system. The corrected system is verified numerically in Section~\ref{sec:exp-verification}, where the directional derivatives computed with \eqref{eq:adjoint} agree with finite differences of $\J$ while those computed with the equations as printed do not.
+equations (38c) and (43c) should read $-\nu\Lap y+q\,y=2\im(\overline{u}\,p)$, and equations (44d) and (44f) should read as \eqref{eq: p} and \eqref{eq: y} above. In addition, the operator in the statement of \cite[Proposition 4]{SanchezBorgnaRial2024} is $T^{*}(p_{\zeta})=-\ip{y}{\theta}_{L^{2}}$, as obtained at the end of its proof, and the term $\frac{d}{dz}\dot q^{*}$ in (44g) carries the factor $\kappa$. All the other results of \cite{SanchezBorgnaRial2024} (well-posedness, Lipschitz continuity and differentiability of the control-to-state map, existence of optimal controls, and the structure of the optimality condition) are unaffected, since they do not depend on the form of the lower order terms of the adjoint system. The corrected system is verified numerically in Section~\ref{sec:exp-verification}, where the directional derivatives computed with \eqref{eq:adjoint} agree with finite differences of $\J$ while those computed with the equations as printed do not.
 \end{remark}
 
 \begin{remark}[Structure of the adjoint system]\label{rem:hamiltonian}

@@ -11,7 +11,6 @@ pudieron leer las "Submission guidelines" vigentes de *Journal of Optimization T
 |---|---|
 | La revista es de Springer, identificador 10957; publica artículos de investigación, invitados, de revisión y notas técnicas | página de la revista en Springer (resultado de búsqueda `link.springer.com/journal/10957`) |
 | Springer Nature distribuye la plantilla LaTeX general `sn-jnl`, con estilos de referencias `sn-mathphys-num` (numérico) y `sn-basic`, y pide enviar el `.bst`, el `.bib`, los fuentes y el PDF | resultados de búsqueda sobre la plantilla de Springer Nature |
-| Una guía antigua de JOTA (2005) pedía resumen de 50–100 palabras y 4–5 palabras clave | resumen de un registro de biblioteca; **desactualizado**, no se usa como norma |
 
 ## NO verificado (hay que mirarlo en la página oficial antes de enviar)
 

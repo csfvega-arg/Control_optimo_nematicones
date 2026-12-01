@@ -126,6 +126,19 @@ Erratas de HALLAZGOS §5 y otras detectadas al verificar:
     índice de suma de la DST inversa) desaparecen con los listados; el código nuevo las tiene bien
     (`codigo/nematicon_oc/obstacle.py`, testeado).
 
+13. **Dos frases del borrador que no se tradujeron literalmente** (Teorema de condiciones necesarias):
+    "where the last inequality is in the distributional sense" se reemplazó por la forma débil (3.x) del
+    teorema y el Remark 3.4 (en azul), porque con extremo libre la forma distribucional omite el término de
+    borde; y "We note that condition ... does not characterize univocally the optimal control q*. In order to
+    do that, in the next section we will reduce the set of admissible controls" se eliminó, porque la
+    unicidad del control para un coestado dado vale en los dos conjuntos admisibles (Prop. 4.1) y no requiere
+    fijar `q(ζ)`; la discusión está en el Remark 2.2 (azul).
+14. **"Schrödinger–Poisson" → "Schrödinger–elliptic"** (§6.2, en azul): el sistema acoplado tiene el operador
+    `−ν∇² + q`, no es de Poisson.
+15. **Retoques tipográficos de la traducción** (en negro, sin cambio de contenido): `q^{\star}` y `q^{*}`
+    unificados en `q^{*}`; guiones ("forward--backward", "Runge--Kutta", "Lie--Trotter", "first-order");
+    mayúsculas en los títulos de sección; ortografía americana.
+
 ## 4. Contenido nuevo (todo en azul)
 
 - Título, resumen, palabras clave, MSC, introducción (motivación, trabajos previos, contribuciones).

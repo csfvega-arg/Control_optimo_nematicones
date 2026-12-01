@@ -1,10 +1,10 @@
 % ===================== 4. Caracterizacion de la condicion de optimalidad =====================
-\section{Characterization of the optimality condition}
+\section{Characterization of the Optimality Condition}
 \label{sec:subproblem}
 
 \nuevo{Condition \eqref{eq: q*_optimo} couples $\qs$ with the state and the costate through the function $g=g[\qs]$ defined in \eqref{def:g}. In this section we freeze $g$ and study \eqref{eq: q*_optimo} as a problem for the control alone. Throughout the section $\Qg\in\{\Qad,\Qadz\}$, $\Vz$ is the space \eqref{def:V0}, and $q^{*}$ denotes the solution of the frozen problem for a given $g$; the optimal control $\qs$ of Section~\ref{sec:optimality} is recovered for $g=g[\qs]$.}
 
-We will show that given \nuevo{$g\in C([0,\zeta])$, for instance} $g(z)=\frac{1}{\kappa}\langle y, \theta^{\star} \rangle_{L^2} $, the solution \nuevo{$q^*\in \Qg$} for equation  \eqref{eq: q*_optimo} exists and is the unique solution of the variational problem
+We will show that given \nuevo{$g\in C([0,\zeta])$, for instance} $g(z)=\frac{1}{\kappa}\langle y, \theta^{*} \rangle_{L^2} $, the solution \nuevo{$q^*\in \Qg$} for equation  \eqref{eq: q*_optimo} exists and is the unique solution of the variational problem
 \begin{align}
 	\label{eq: variacional}
 	\inf_{q \in \Qg} \mathcal{V}(q) , \qquad \mathcal{V}(q)= \int_{0}^{\zeta} \left(\frac{1}{2} \dot{q}^{2}(z) - g(z) q(z)\right) \, dz.
@@ -98,7 +98,7 @@ where $P_{\Qg}$ denotes the projection onto the closed convex set $\Qg$ with res
 \end{equation}
 \end{nuevobloque}
 
-In the next section we analyse the regularity of the solution $q^*$ satisfying inequality \eqref{eq: Tq le 0}.
+In the next subsection we analyze the regularity of the solution $q^*$ satisfying inequality \eqref{eq: Tq le 0}.
 
 \subsection{Regularity}
 
@@ -328,9 +328,10 @@ which is impossible for $\delta$ small.
 Statements (i) and (ii) are Lemmas~\ref{le: ddq}, \ref{le: dotq = 0} and \ref{le:natural}; when $\Qg=\Qad$ and $\zeta\notin\mathcal{A}(q^{*})$, $\dot q^{*}(\zeta)=0$ by Lemma~\ref{le:C1}. The first part of (iii) is Lemma~\ref{le:C1}.
 
 \emph{Lipschitz continuity of $\dot q^{*}$.} Let $0\le z<z'\le\zeta$. If $z$ and $z'$ belong to the same component of $\mathcal{A}(q^{*})$, then $|\dot q^{*}(z')-\dot q^{*}(z)|\le\|g\|_{C([0,\zeta])}|z'-z|$ by (i). Otherwise the contact set meets $[z,z']$; let $c\le c'$ be its smallest and largest points in $[z,z']$. Since $\dot q^{*}(c)=\dot q^{*}(c')=0$ and $[z,c)$, $(c',z']$ are contained in components of $\mathcal{A}(q^{*})$ (or are empty),
-\[
-  |\dot q^{*}(z')-\dot q^{*}(z)|\le|\dot q^{*}(z')-\dot q^{*}(c')|+|\dot q^{*}(c)-\dot q^{*}(z)|\le\|g\|_{C([0,\zeta])}\big((z'-c')+(c-z)\big)\le\|g\|_{C([0,\zeta])}\,|z'-z| .
-\]
+\begin{align*}
+  |\dot q^{*}(z')-\dot q^{*}(z)|&\le|\dot q^{*}(z')-\dot q^{*}(c')|+|\dot q^{*}(c)-\dot q^{*}(z)|\\
+  &\le\|g\|_{C([0,\zeta])}\big((z'-c')+(c-z)\big)\le\|g\|_{C([0,\zeta])}\,|z'-z| .
+\end{align*}
 Hence $q^{*}\in W^{2,\infty}(0,\zeta)$. We have $\ddot q^{*}=-g$ on $\mathcal{A}(q^{*})$, and $\ddot q^{*}=0$ almost everywhere on the contact set: its isolated points are countable, and at an accumulation point $z$ of the contact set where $\dot q^{*}$ is differentiable, the derivative can be computed along a sequence of contact points, on which $\dot q^{*}$ vanishes.
 
 \emph{Proof of (iv).} If $0<a_{i}<b_{i}<\zeta$, by (i) and (ii), $\int_{a_{i}}^{b_{i}}g\dd z=\dot q^{*}(a_{i}^{+})-\dot q^{*}(b_{i}^{-})=0$, and the same holds if $b_{i}=\zeta$ and $\Qg=\Qad$. If $g$ did not change sign in $(a_{i},b_{i})$ we would have $g\equiv0$ there, hence $\dot q^{*}\equiv0$ and $q^{*}\equiv q^{*}(a_{i})\in\{m,M\}$ on $(a_{i},b_{i})$, a contradiction. Finally, let $z_{0}$ be such that $q^{*}(z_{0})=M$ and suppose $g(z_{0})<0$; then $g<0$ and $q^{*}>m$ on a relatively open interval $U\ni z_{0}$. Suppose that $\mathcal{A}(q^{*})\cap U\neq\varnothing$ and let $z_{1}$ be one of its points, lying in the component $(a_{i},b_{i})$. If $z_{1}>z_{0}$, then $a_{i}\in[z_{0},z_{1})\subset U$, so that $q^{*}(a_{i})=M$, $\dot q^{*}(a_{i}^{+})=0$ and $\ddot q^{*}=-g>0$ to the right of $a_{i}$, which gives $q^{*}>M$ there. If $z_{1}<z_{0}$, then $b_{i}\in(z_{1},z_{0}]\subset U$, $q^{*}(b_{i})=M$, $\dot q^{*}(b_{i}^{-})=0$ (by (ii)) and $\ddot q^{*}>0$ to the left of $b_{i}$, which gives $q^{*}>M$ there. Both cases are impossible. It follows that $q^{*}\equiv M$ on $U$. Then for every $\eta\in C^{\infty}_{c}(U\cap(0,\zeta))$, $\eta\le0$, we have $q^{*}+\epsilon\eta\in\Qg$ for small $\epsilon>0$ and \eqref{eq: Tq le 0} gives $\int g\,\eta\dd z\le0$, i.e.\ $g\ge0$ on $U$, a contradiction. The statement on $\{q^{*}=m\}$ is proved in the same way.

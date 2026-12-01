@@ -10,8 +10,7 @@ Throughout the paper $L^{2}(\R^{2})$ denotes the \emph{real} Hilbert space of co
 and $H^{s}(\R^{2})$ are the usual Sobolev spaces. The independent variable $z\in[0,\zeta]$ is the coordinate along the optical axis and plays the role of time; $\Lap=\partial_{x_1}^{2}+\partial_{x_2}^{2}$ is the Laplacian in the transverse variables and a dot denotes differentiation with respect to $z$.
 \end{nuevobloque}
 
-We study an optimal control problem for the coupled system
- considering the control $q=q\left(  z\right) :$%
+We study an optimal control problem for the coupled system, with control $q=q\left(  z\right) :$%
 \begin{subequations} \label{eq: lineal q variable}
 	\begin{align}
 		0=&  i\partial_{z}u+\frac{1}{2}\nabla^{2} u+2u\theta, \label{eq: u}\\
@@ -54,7 +53,7 @@ Table~\ref{tab:two-cases} summarizes what changes between the two settings; apar
 \toprule
  & $\Qg=\Qad$ (free terminal value) & $\Qg=\Qadz$ (fixed terminal value)\\
 \midrule
-condition at $z=\zeta$ & none on $q$; natural condition $\dot q^{\star}(\zeta)=0$ & $q(\zeta)=q_{\zeta}$\\
+condition at $z=\zeta$ & none on $q$; natural condition $\dot q^{*}(\zeta)=0$ & $q(\zeta)=q_{\zeta}$\\
 space of variations $\Vz$ & $\{\eta\in H^{1}:\eta(0)=0\}$ & $H^{1}_{0}([0,\zeta])$\\
 eigenfunctions of $-\mathrm{d}^{2}/\mathrm{d}z^{2}$ on $\Vz$ & $\sin\big((k-\tfrac12)\pi z/\zeta\big)$ & $\sin(k\pi z/\zeta)$\\
 \bottomrule
@@ -101,6 +100,6 @@ Let $u_{0}\in H^{s}(\R^{2})$ with $s\in\{1,2\}$ and $q\in\Qad$.
 Items (a)--(d) are, respectively, Theorem~2 and Corollary~3, estimates (16) and (19) with Remark~3, Propositions~2 and~3 (equations (27) and (31)--(32)), and Theorem~3 of \cite{SanchezBorgnaRial2024}. Since $\Qadz\subset\Qad$ is convex and closed with respect to uniform convergence, the proof of \cite[Theorem 3]{SanchezBorgnaRial2024} applies verbatim to $\Qadz$; hence problem \eqref{probl_var} also has a solution when $\Qg=\Qadz$.
 
 \begin{remark}[Free versus fixed terminal value]\label{rem:endpoint}
-The set $\Qad$, with $q(\zeta)$ free, is the one for which existence and necessary conditions were established in \cite{SanchezBorgnaRial2024}; it is the natural choice when nothing prescribes the bias field at the output plane. The set $\Qadz$ is appropriate when the cell must be matched to a prescribed bias at $z=\zeta$, for instance a subsequent uniformly biased section; it also leads to the simplest formulas (homogeneous Dirichlet conditions for the variations and sine expansions, see Section~\ref{sec:penalty-flow}). All the results below are stated and proved for both sets, and both are implemented in the numerical method. Two differences are worth noting. First, with a free terminal value the optimal control satisfies the natural (transversality) condition $\dot q^{\star}(\zeta)=0$ (Theorem~\ref{th: C1+C2}), whereas with a fixed terminal value $\dot q^{\star}(\zeta)$ is in general different from zero. Second, uniqueness of the control determined by the optimality condition for a given costate holds in both cases (Proposition~\ref{prop:existence}); it does not require prescribing $q(\zeta)$.
+The set $\Qad$, with $q(\zeta)$ free, is the one for which existence and necessary conditions were established in \cite{SanchezBorgnaRial2024}; it is the natural choice when nothing prescribes the bias field at the output plane. The set $\Qadz$ is appropriate when the cell must be matched to a prescribed bias at $z=\zeta$, for instance a subsequent uniformly biased section; it also leads to the simplest formulas (homogeneous Dirichlet conditions for the variations and sine expansions, see Section~\ref{sec:penalty-flow}). All the results below are stated and proved for both sets, and both are implemented in the numerical method. Two differences are worth noting. First, with a free terminal value the optimal control satisfies the natural (transversality) condition $\dot q^{*}(\zeta)=0$ (Theorem~\ref{th: C1+C2}), whereas with a fixed terminal value $\dot q^{*}(\zeta)$ is in general different from zero. Second, uniqueness of the control determined by the optimality condition for a given costate holds in both cases (Proposition~\ref{prop:existence}); it does not require prescribing $q(\zeta)$.
 \end{remark}
 \end{nuevobloque}

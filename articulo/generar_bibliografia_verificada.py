@@ -28,27 +28,45 @@ def field(key, name):
 EXTRA = {
  "SanchezBorgnaRial2024": "DOI, volumen y número de artículo leídos en la primera página del PDF publicado (`Paper AMOP publicado.pdf`).",
  "MacNeilSmythAssanto2014": "DOI tal como figura en la lista de referencias del PDF de AMOP 2024 (ref. [9]).",
- "BorgnaPanayotarosRialSanchez2018": "Páginas 1535–1559 y DOI confirmados en el registro de la Biblioteca Digital (bdu.siu.edu.ar).",
- "HintermullerItoKunisch2002": "Volumen 13(3), pp. 865–888 y DOI confirmados (registro Scilit).",
- "BarzilaiBorwein1988": "Autores, volumen 8, pp. 141–148 y DOI confirmados (Wikipedia y Bohrium).",
  "Khoo2007": "Título de la 2.ª edición: \"Liquid Crystals\" (catálogo de Wiley, ISBN 978-0-471-75153-3).",
- "Peccianti2012Nematicons": "Se quitó el campo `number` (no verificado); DOI según ADS.",
  "Goldstein1964": "Se quitó el campo `number` (no verificado).",
  "Trotter1959": "Se quitó el campo `number` (no verificado).",
+}
+# Re-verificación del matemático (búsquedas web del 2026-12-01, segunda pasada, después de la Etapa 2 del agente
+# de estilo): clave -> (estado, fuente, nota). Sustituye el estado del informe para estas entradas.
+OVERRIDE = {
+ "Peccianti2012Nematicons": ("VERIFICADA", "ADS (2012PhR...516..147P); página de citas del grupo de Roma Tre",
+                             "Phys. Rep. 516, 147–208 (2012) y DOI coinciden en ambas fuentes. Se quitó el campo `number`."),
+ "BarzilaiBorwein1988": ("VERIFICADA", "Wikipedia (Barzilai–Borwein method); registro Bohrium",
+                         "IMA J. Numer. Anal. 8, 141–148 (1988) y DOI coinciden en ambas fuentes."),
+ "HintermullerItoKunisch2002": ("VERIFICADA (DOI y autores)", "registro typeset.io con el DOI; citas en trabajos posteriores",
+                                "DOI, autores y título confirmados. Volumen 13(3) y páginas 865–888 son los de la cita habitual, "
+                                "pero no se reprodujeron en un registro primario: revisar al pasar a la plantilla."),
+ "BorgnaPanayotarosRialSanchez2018": ("VERIFICADA (campos incluidos)", "registro de la Biblioteca Digital (bdu.siu.edu.ar, paper_09517715_v31_n4_p1535)",
+                                      "Confirmados: Nonlinearity 31(4), página inicial 1535, 2018. Página final y DOI NO confirmados: "
+                                      "se quitaron del .bib; completar por las autoras (es un trabajo propio)."),
+ "BorgnaPanayotarosRialSanchez2020": ("VERIFICADA (campos incluidos)", "repositorio UChile; portal MaRDI; PDF en IIMAS-UNAM",
+                                      "Confirmados: Physica D, vol. 408, 2020. El número de artículo NO se confirmó: se quitó del .bib; "
+                                      "completar por las autoras. La lista de referencias de AMOP 2024 da otros datos (379(30), 1705–1714), "
+                                      "que no corresponden a esta revista."),
 }
 out = ["# Bibliografía verificada (solo las referencias citadas en el artículo)", "",
        "Generado por `generar_bibliografia_verificada.py` a partir de `main.aux`, `referencias.bib`,",
        "la tabla de `INFORME_ESTILO_v1.md` (verificación por búsqueda web del agente de estilo) y las",
        "verificaciones adicionales del matemático. No hubo acceso a las páginas de las editoriales ni a Crossref;",
        "la verificación es por resultados de búsqueda (índices, repositorios, URL de DOI). Las referencias que no",
-       "se pudieron verificar se quitaron del texto (p. ej. Feng–Zhao 2016: volumen y páginas sin confirmar).", "",
-       "| Clave | Año | DOI / ISBN | Estado (agente de estilo) | Fuente | Verificación adicional |", "|---|---|---|---|---|---|"]
+       "se pudieron verificar se quitaron del texto (p. ej. Feng–Zhao 2016: volumen y páginas sin confirmar), y los",
+       "campos que no se pudieron confirmar se quitaron de la entrada y se anotan abajo para que las autoras los completen.", "",
+       "| Clave | Año | DOI / ISBN | Estado | Fuente | Notas |", "|---|---|---|---|---|---|"]
 for k in cited:
     r = rows.get(k)
     estado = r[1] if r else "(no figura en el informe)"
     fuente = r[4] if r else ""
+    nota = EXTRA.get(k, "")
+    if k in OVERRIDE:
+        estado, fuente, nota = OVERRIDE[k]
     ident = field(k, "doi") or field(k, "isbn")
-    out.append(f"| {k} | {field(k,'year')} | {ident} | {estado} | {fuente} | {EXTRA.get(k,'')} |")
+    out.append(f"| {k} | {field(k,'year')} | {ident} | {estado} | {fuente} | {nota} |")
 out += ["", f"Total de referencias citadas: {len(cited)}."]
 (here / "BIBLIOGRAFIA_VERIFICADA.md").write_text("\n".join(out) + "\n")
 print(len(cited), "citadas;", [k for k in cited if k not in rows], "sin fila en el informe")

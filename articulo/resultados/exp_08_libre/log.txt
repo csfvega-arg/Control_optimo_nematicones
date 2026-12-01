@@ -11,3 +11,6 @@ solve_e2a_1e-03 spg_H1: J=7.052108e-03 T=1.043e-03 reg=6.009e-03 rho=2.707e-09 (
 solve_e2a_1e-03 lbfgsb: J=7.052108e-03 T=1.043e-03 reg=6.009e-03 rho=2.529e-08 (rho/rho0=9.42e-07) solves(state/adj)=189/190 time=90s stop=`callback` raised `StopIteration`.
 solve_e2a_1e-03: best=spg_H1  ||q_spg-q_lbfgsb||_inf=1.714e-06  K-norm=6.818e-06
 === E8 quick=False cases=['refine'] ===
+refine_e1_1e-03_nc200: J=2.677110e-04 T=4.701e-05 rho=5.684e-09 (rho/rho0=4.49e-07) solves=313/200 increases=40 time=220s stop=tol
+refine_e2a_1e-02_nc200: J=4.943076e-02 T=9.907e-03 rho=8.328e-08 (rho/rho0=2.19e-07) solves=66/61 increases=15 time=54s stop=tol
+refine_e2a_1e-02_nc400: J=4.942956e-02 T=9.906e-03 rho=2.713e-07 (rho/rho0=7.42e-07) solves=93/77 increases=18 time=144s stop=tol

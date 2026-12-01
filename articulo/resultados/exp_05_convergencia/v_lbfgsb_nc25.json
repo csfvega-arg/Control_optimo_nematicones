@@ -1,0 +1,24 @@
+{
+  "method": "lbfgsb",
+  "J": 11.624382424605587,
+  "T": 11.208990410756076,
+  "reg": 0.41539201384951013,
+  "rho": 1.3635165960954005e-05,
+  "res_K": 0.0006817582980477002,
+  "rho0": 0.0632455532033676,
+  "n_state": 47,
+  "n_adjoint": 48,
+  "n_increase": 0,
+  "iterations": 41,
+  "time_s": 37.72944534000089,
+  "stop": "`callback` raised `StopIteration`.",
+  "params": {
+    "max_fun": 300,
+    "ftol": 1e-16,
+    "gtol": 1e-14,
+    "maxcor": 20,
+    "rtol": 0.001,
+    "nit": 41,
+    "nfev": 47
+  }
+}

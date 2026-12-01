@@ -1,10 +1,10 @@
 % ===================== 6. Metodo numerico =====================
-\section{Numerical solutions}
+\section{Numerical Solutions}
 \label{sec:method}
 
 \nuevo{In what follows we describe the discretization of each of the four steps of Algorithm~\ref{alg:psg}, represented by the four arrows of Figure~\ref{fig: 4flechas}: a Fourier pseudo-spectral method in the transverse variables combined with a fourth-order integrating factor Runge--Kutta scheme in $z$ for the state and costate systems (arrows 1 and 2), a quadrature rule for $g$ (arrow 3), and a finite element discretization of the obstacle problem \eqref{eq: variacional} solved by a primal--dual active set method (arrow 4).}
 
-To solve this problem numerically we use an indirect method of Forward Backward Sweep type based on equations \eqref{eq: cond_1er_orden_directo}-\eqref{eq: q*_optimo}. That is, starting from an admissible seed control, we look for a new control iteratively by solving each of the four arrows of the diagram \ref{fig: 4flechas}.
+To solve this problem numerically we use an indirect method of forward--backward sweep type based on equations \eqref{eq: cond_1er_orden_directo}-\eqref{eq: q*_optimo}. That is, starting from an admissible seed control, we look for a new control iteratively by solving each of the four arrows of the diagram \ref{fig: 4flechas}.
 In what follows we will describe the numerical method to solve each step of the iterative process.
 \bigskip
 
@@ -44,7 +44,7 @@ In what follows we will describe the numerical method to solve each step of the 
 \end{figure}
 
 
-\subsection{Spectral Runge-Kutta for the nonhomogeneous problem}
+\subsection{Spectral Runge--Kutta for the nonhomogeneous problem}
 \label{sec:spectral-rk}
 
 Next we give a numerical method to solve in general form equations \eqref{eq: u*} and \eqref{eq: p}. We consider the equation
@@ -95,7 +95,7 @@ from where we obtain
 
 \subsection{Coupled systems}
 
-We now want to solve numerically coupled Schr\"odinger--Poisson systems of the type \eqref{eq: cond_1er_orden_directo} and \eqref{eq: cond_1er_orden_adjunto}. We consider the general form
+We now want to solve numerically coupled \nuevo{Schr\"odinger--elliptic} systems of the type \eqref{eq: cond_1er_orden_directo} and \eqref{eq: cond_1er_orden_adjunto}. We consider the general form
 \begin{align} \label{eq: acoplado_general}
  i \, v_{z} + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} v & = \Gamma(z,v,\psi), \\
  \nu \, \nabla_{\boldsymbol{x}}^{2}\psi - q \, \psi & = \Omega(z,v), \nuevo{\label{eq: acoplado_general_b}}
@@ -183,7 +183,7 @@ is the stiffness matrix of the hat functions, which represents the inner product
 \[
    \hat u_{n+1}=E^{2}\hat u_{n}+\frac h6\big(E^{2}k_{1}+2E(k_{2}+k_{3})+k_{4}\big).
 \]
-The kinks of $q_{\Delta}$ are located at step boundaries, so the scheme retains its fourth order. A fixed step is used on purpose: the discrete cost
+The kinks of $q_{\Delta}$ are located at step boundaries, so the scheme retains its fourth-order accuracy. A fixed step is used on purpose: the discrete cost
 \begin{equation}\label{def:Jh}
    \J_{h}(\mathbf{q})=\Delta x^{2}\sum_{j,k}\big|u_{n_{z}}(x_{j},x_{k})-u_{1}(x_{j},x_{k})\big|^{2}+\kappa\,\mathbf{q}^{\top}K\mathbf{q}
 \end{equation}
@@ -213,14 +213,14 @@ We solve this system with the primal--dual active set method \cite{BergouniouxIt
 \end{nuevobloque}
 
 \begin{algorithm}[t]
-\caption{\nuevo{Primal--dual active set method for the discrete obstacle problem \eqref{eq:qp}}}\label{alg:pdas}
+\caption{\nuevo{Primal--dual active set method for the discrete obstacle problem \eqref{eq:qp}.}}\label{alg:pdas}
 \colornuevo
 \KwData{$K_{FF}$, $\mathbf{f}$, bounds $m<M$, $c>0$, initial guess $\mathbf{r}$, $\boldsymbol{\lambda}$}
-\Repeat{$\mathcal{A}^{+}$ and $\mathcal{A}^{-}$ do not change}{
-  $\mathcal{A}^{+}\leftarrow\{j:\lambda_{j}+c(r_{j}-M)>0\}$,\quad $\mathcal{A}^{-}\leftarrow\{j:\lambda_{j}+c(r_{j}-m)<0\}$,\quad $\mathcal{I}\leftarrow F\setminus(\mathcal{A}^{+}\cup\mathcal{A}^{-})$\;
-  $r_{j}\leftarrow M$ for $j\in\mathcal{A}^{+}$,\quad $r_{j}\leftarrow m$ for $j\in\mathcal{A}^{-}$\;
-  solve the tridiagonal system $K_{\mathcal{I}\mathcal{I}}\,\mathbf{r}_{\mathcal{I}}=\mathbf{f}_{\mathcal{I}}-K_{\mathcal{I}\mathcal{A}}\,\mathbf{r}_{\mathcal{A}}$, $\mathcal{A}=\mathcal{A}^{+}\cup\mathcal{A}^{-}$\;
-  $\boldsymbol{\lambda}\leftarrow\mathbf{f}-K_{FF}\mathbf{r}$ on $\mathcal{A}$,\quad $\boldsymbol{\lambda}\leftarrow0$ on $\mathcal{I}$\;
+\Repeat{$\mathcal{S}^{+}$ and $\mathcal{S}^{-}$ do not change}{
+  $\mathcal{S}^{+}\leftarrow\{j:\lambda_{j}+c(r_{j}-M)>0\}$,\quad $\mathcal{S}^{-}\leftarrow\{j:\lambda_{j}+c(r_{j}-m)<0\}$,\quad $\mathcal{I}\leftarrow F\setminus(\mathcal{S}^{+}\cup\mathcal{S}^{-})$\;
+  $r_{j}\leftarrow M$ for $j\in\mathcal{S}^{+}$,\quad $r_{j}\leftarrow m$ for $j\in\mathcal{S}^{-}$\;
+  solve the tridiagonal system $K_{\mathcal{I}\mathcal{I}}\,\mathbf{r}_{\mathcal{I}}=\mathbf{f}_{\mathcal{I}}-K_{\mathcal{I}\mathcal{S}}\,\mathbf{r}_{\mathcal{S}}$, $\mathcal{S}=\mathcal{S}^{+}\cup\mathcal{S}^{-}$\;
+  $\boldsymbol{\lambda}\leftarrow\mathbf{f}-K_{FF}\mathbf{r}$ on $\mathcal{S}$,\quad $\boldsymbol{\lambda}\leftarrow0$ on $\mathcal{I}$\;
 }
 \end{algorithm}
 
@@ -284,7 +284,7 @@ We decompose problem \eqref{eq: grad} into the following two subproblems:
 \end{minipage}
 \bigskip
 
-We will solve each subproblem separately, allowing us to apply time-splitting methods like Lie-Trotter \nuevo{\cite{Trotter1959,McLachlanQuispel2002}}.
+We will solve each subproblem separately, allowing us to apply time-splitting methods like Lie--Trotter \nuevo{\cite{Trotter1959,McLachlanQuispel2002}}.
 Let us define the linear function
 \begin{align*}
 	\nuevo{\ell}(z) = \left(1 - z/\zeta \right) \, q_{0} + z/\zeta \, q_{\zeta}
