@@ -345,6 +345,7 @@ def part_lie_trotter(log, out, quick):
 
 # ----------------------------------------------------------------------------------------
 def main(quick: bool = False, workers: int = 1):
+    io.set_quick(quick)
     out = io.outdir(NAME)
     t_start = time.perf_counter()
     cfg = Config(N=64 if quick else 128, nz=400, nc=100, kappa=0.0, bc="free", workers=workers)

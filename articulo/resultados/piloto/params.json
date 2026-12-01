@@ -1,6 +1,6 @@
 {
   "experiment": "piloto",
-  "quick": true,
+  "quick": false,
   "sections": [
     1,
     2,
@@ -8,7 +8,7 @@
     4,
     5
   ],
-  "total_time_s": 77.68260749199999,
+  "total_time_s": 461.7089763219999,
   "defaults": {
     "N": 128,
     "R": 20.0,
@@ -25,7 +25,7 @@
     "workers": 1
   },
   "vortex": "a1=2.5, beta1=3.5",
-  "gaussian": "a exp(-r^2/w0^2), w0=3, a in {1,2,3,4}",
+  "gaussian": "a exp(-r^2/w0^2), w0=3, a in {1..8}",
   "E1_short": "kappa=1e-3, N=64, free bc, budget ~60 gradients",
   "environment": {
     "python": "3.13.18",

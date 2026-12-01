@@ -17,6 +17,17 @@ FIGURES = REPO / "articulo" / "figuras"
 TABLES = RESULTS / "tablas"
 
 
+def set_quick(flag: bool) -> None:
+    """Redirect all outputs to ``resultados/_quick`` and ``figuras/_quick`` (so that low-resolution
+    review runs never overwrite the full-resolution results)."""
+    global RESULTS, FIGURES, TABLES
+    base_r = REPO / "articulo" / "resultados"
+    base_f = REPO / "articulo" / "figuras"
+    RESULTS = base_r / "_quick" if flag else base_r
+    FIGURES = base_f / "_quick" if flag else base_f
+    TABLES = RESULTS / "tablas"
+
+
 def _jsonable(o):
     if isinstance(o, (np.floating,)):
         return float(o)
@@ -39,6 +50,7 @@ def environment_info() -> dict:
 
 
 def outdir(name: str) -> Path:
+    TABLES.mkdir(parents=True, exist_ok=True)
     d = RESULTS / name
     d.mkdir(parents=True, exist_ok=True)
     return d

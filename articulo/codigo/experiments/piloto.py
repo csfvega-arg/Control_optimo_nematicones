@@ -246,6 +246,7 @@ def sec5_gaussian(log, out, quick):
 
 
 def main(quick=False, sections=(1, 2, 3, 4, 5)):
+    io.set_quick(quick)
     out = io.outdir(NAME)
     t0 = time.perf_counter()
     res = {}

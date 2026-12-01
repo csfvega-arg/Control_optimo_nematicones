@@ -20,7 +20,8 @@ python run_all.py                              # tests + todos los experimentos 
 python run_all.py --pilot                      # además el piloto (experiments/piloto.py)
 ```
 
-Todas las rutas se resuelven con `pathlib` relativas a la raíz del repositorio. Los experimentos aceptan
+Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
+completos; no deben commitearse). Todas las rutas se resuelven con `pathlib` relativas a la raíz del repositorio. Los experimentos aceptan
 `--quick`; `run_all.py` acepta `--skip-tests`, `--only <subcadena>` y `--pilot`.
 
 ## Estructura
