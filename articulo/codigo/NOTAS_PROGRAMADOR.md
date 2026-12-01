@@ -72,7 +72,7 @@ Desvíos respecto de `ESPECIFICACION.md`, dudas y hallazgos. Los números citado
 
 ## Desvíos de lo pedido (todos documentados también en los `params.json` / logs)
 1. **Presupuestos.** Para que el conjunto completo entre en el tiempo disponible: E2 usa presupuesto 400 gradientes
-   por método (no 1500) y E8 400; E4 400 (N=128); E3 800 (N=128). Todos los casos de E1 usan 1500 (N=64) y 800 (N=128) y, salvo
+   por método (no 1500) y E8 400; E4 400 (N=128); E3 800 (N=128); E6 600; E5(iii) 800, (iv) 400, (v) 300. Todos los casos de E1 usan 1500 (N=64) y 800 (N=128) y, salvo
    κ=1e-5, terminan por el criterio `ρ ≤ 1e-6 ρ0` mucho antes (ver tablas).
 2. **E3.** (a) con κ=1e-3 (y 1e-2, 1e-4) el contacto con M=8 abarca casi todo [0,ζ] y las capas de transición ocupan 1-2 celdas
    (|q̇| en el borde no es pequeña, no hay nada que verificar); elegí el primer κ del grupo {1e-3,1e-2,1e-4,3e-2,1e-1,...} con capas
@@ -89,3 +89,18 @@ Desvíos respecto de `ESPECIFICACION.md`, dudas y hallazgos. Los números citado
 5. **E5(iii).** El "más fino" es (N,nz,nc)=(64,800,200) (mayor nc); la corrida (128,400,100) no es más fina en nc. Resolvedor: SPG-H1 (el mismo para
    los siete).
 6. **E6/E5(v).** `pg_L2_armijo` no alcanza `ρ ≤ 1e-3 ρ0` en el presupuesto en la mayoría de los casos (se marca con `*`).
+
+## Hallazgos de la Fase 2 que conviene conocer (detalle y números en `articulo/resultados/RESUMEN_RESULTADOS.md`)
+- **SPG-H1 falla donde hay cotas activas o κ muy chico** (se estanca; el criterio `ρ ≤ rtol·ρ0` no se alcanza). L-BFGS-B sí converge. Con κ moderado y sin
+  cotas activas ambos dan el mismo control a ~1e-6. Hipótesis (no verificada): el paso de Barzilai-Borwein en la métrica K con proyección se vuelve
+  muy conservador cuando el hessiano reducido tiene un espectro que decae súper-exponencialmente. No lo investigué más.
+- **Mal condicionamiento del problema inverso** (E1): hessiano de T en q_ref con autovalores 153.4, 2.4e-2, 1.8e-4, 4.2e-5, 2.3e-7, ... (métrica K).
+- **El barrido FBSM puro** equivale a una iteración de Richardson con paso 1/(2κ) en la métrica K: converge sii κ > μ_max/2 (≈ 65 aquí); se midió el factor
+  de contracción y coincide con μ_max/(2κ) (E7s).
+- **Tamaño de la caja:** con R=20 el resultado difiere del de R=40 a nivel porcentual (u(ζ): 2.5 %, T(q≡5): 12 %, J* de E1: 4.3 %); con R=30 quedan décimas de %.
+  Todos los experimentos usan R=20 (valor de los cuadernos); si se quiere reportar valores absolutos habría que correr con R=40 (el costo por gradiente a N=128 es ~1.3 s).
+- **E3:** el contacto con M en el caso (a) es casi todo el intervalo y las capas de transición tienen ≤ 3 celdas a nc=100; el refinamiento no muestra |q̇| → 0 de
+  forma monótona (valores cuantizados por la posición del punto de contacto dentro de la celda; sí cumplen la cota O(Δ)). Para ver la anulación de q̇ haría falta
+  una malla de control adaptada (o un caso con capas más gruesas: κ mayor, p. ej. 1).
+- **E5(v):** salvo L-BFGS-B, ningún método llega al criterio en un número de gradientes independiente de nc dentro del presupuesto de 300.
+- Las corridas `--quick` guardan en `resultados/_quick/` y `figuras/_quick/` (se pueden borrar).

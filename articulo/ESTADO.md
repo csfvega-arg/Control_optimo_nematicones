@@ -1,5 +1,5 @@
 version: v1
-estado: EN_PROGRESO
-pdf: (todavía no existe)
+estado: LISTA_PARA_REVISION
+pdf: articulo/articulo_v1.pdf
 responde_a: ninguna
-actualizado: 2026-12-01T19:30Z
+actualizado: 2026-12-01T21:55Z

@@ -143,9 +143,11 @@ def is_clear(group, runs, n_up, n_lo, nc):
 
 def explore(out, quick, log, groups=("a", "b")):
     """Explore the candidates (N=64, SPG); each group is written to ``exploracion_<g>.json``; ``choose`` merges them."""
-    N, budget = (32, 60) if quick else (64, 250)
+    N, budget = (32, 150) if quick else (64, 250)
     for group in groups:
         cands = CANDIDATES_A if group == "a" else CANDIDATES_B
+        if quick:  # quick mode: only the candidates that win in the full exploration
+            cands = [c for c in cands if (c["kind"] == "const9" and c["kappa"] == 3e-2) or (c["kind"] == "narrow" and c["kappa"] == 1e-4 and c["m"] == 4.7)]
         pf = out / f"exploracion_{group}.json"
         res = json.loads(pf.read_text()) if pf.exists() else {}
         for c in cands:
