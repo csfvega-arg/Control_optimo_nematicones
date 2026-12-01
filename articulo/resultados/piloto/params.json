@@ -1,0 +1,37 @@
+{
+  "experiment": "piloto",
+  "quick": true,
+  "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "total_time_s": 77.68260749199999,
+  "defaults": {
+    "N": 128,
+    "R": 20.0,
+    "zeta": 5.0,
+    "nu": 200.0,
+    "nz": 400,
+    "nc": 100,
+    "q0": 5.0,
+    "qzeta": 5.0,
+    "m": 4.0,
+    "M": 8.0,
+    "kappa": 0.001,
+    "bc": "free",
+    "workers": 1
+  },
+  "vortex": "a1=2.5, beta1=3.5",
+  "gaussian": "a exp(-r^2/w0^2), w0=3, a in {1,2,3,4}",
+  "E1_short": "kappa=1e-3, N=64, free bc, budget ~60 gradients",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}
