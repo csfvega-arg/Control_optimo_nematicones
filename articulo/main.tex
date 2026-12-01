@@ -1,0 +1,113 @@
+% =====================================================================
+%  Manuscrito para JOTA (Journal of Optimization Theory and Applications)
+%  Continuacion de: Sanchez de la Vega, Borgna, Rial, AMOP 90:31 (2024)
+%
+%  Compilar version marcada (texto nuevo en azul):
+%      latexmk -pdf main.tex
+%  Compilar version limpia (todo en negro):
+%      pdflatex -jobname=main_limpio "\def\versionlimpia{1}\input{main.tex}"
+%
+%  Plantilla: la clase sn-jnl de Springer Nature no estaba disponible en el
+%  entorno de trabajo (sin acceso a la web de Springer ni a CTAN); se usa
+%  `article' con una disposicion equivalente (ver CAMBIOS.md). Pasar a
+%  sn-jnl es un cambio de preambulo: el cuerpo no usa nada especifico.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- interruptor de marcas (PROTOCOLO.md) ----------
+\newif\ifmarcas
+\marcastrue
+\ifdefined\versionlimpia \marcasfalse \fi
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.9cm,right=2.9cm,top=3cm,bottom=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumerate}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- texto nuevo en azul ----------
+\ifmarcas
+  \newcommand{\nuevo}[1]{{\color{blue}#1}}
+  \newenvironment{nuevobloque}{\color{blue}}{}
+  \newcommand{\colornuevo}{\color{blue}}
+\else
+  \newcommand{\nuevo}[1]{#1}
+  \newenvironment{nuevobloque}{}{}
+  \newcommand{\colornuevo}{}
+\fi
+% titulo de seccion nuevo (azul en el texto, limpio en los marcadores del PDF)
+\newcommand{\tnuevo}[1]{\texorpdfstring{\nuevo{#1}}{#1}}
+
+% ---------- entornos ----------
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+
+% ---------- macros ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Qad}{\mathcal{Q}_{\mathrm{ad}}}
+\newcommand{\Qadz}{\mathcal{Q}_{\mathrm{ad}}^{\zeta}}
+\newcommand{\Qg}{\mathcal{Q}}            % cualquiera de los dos conjuntos admisibles
+\newcommand{\Vz}{\mathcal{V}}            % espacio de variaciones
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\Vf}{\mathcal{V}_{g}}        % funcional del subproblema
+\newcommand{\Ac}{\mathcal{A}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Lap}{\nabla^{2}}
+\newcommand{\F}{\mathcal{F}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\qs}{q^{\star}}
+\newcommand{\us}{u^{\star}}
+\newcommand{\ths}{\theta^{\star}}
+\newcommand{\cita}[1]{\cite{#1}}
+
+\graphicspath{{figuras/}}
+
+\begin{document}
+
+% ===================== portada =====================
+\begin{center}
+{\LARGE\bfseries \nuevo{Optimal Control of Optical Solitons in Nematic Liquid Crystals: Regularity of the Optimal Control and a Projected Sobolev Gradient Method}\par}
+\vspace{1.2em}
+% TODO: confirmar autores y afiliaciones (bloque provisorio: autores de AMOP 2024)
+{\large Constanza S\'anchez de la Vega$^{1}$ \quad Juan Pablo Borgna$^{2}$ \quad Diego Rial$^{3}$\par}
+\vspace{0.8em}
+{\footnotesize
+$^{1}$Instituto de C\'alculo, IC (UBA--CONICET) and Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Buenos Aires, Argentina\\
+$^{2}$Instituto de Ciencias F\'isicas, ICIFI (UNSAM--CONICET) and CEDEMA, Universidad Nacional de San Mart\'in, San Mart\'in, Buenos Aires, Argentina\\
+$^{3}$Instituto de Matem\'atica Luis Santal\'o, IMAS (UBA--CONICET) and Departamento de Matem\'atica, Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, Buenos Aires, Argentina\par}
+\end{center}
+\vspace{0.5em}
+
+\input{secciones/00_resumen}
+\input{secciones/01_intro}
+\input{secciones/02_problema}
+\input{secciones/03_optimalidad}
+\input{secciones/04_subproblema}
+\input{secciones/05_gradiente}
+\input{secciones/06_metodo}
+\input{secciones/07_experimentos}
+\input{secciones/08_conclusiones}
+
+\bibliographystyle{abbrvnat}
+\bibliography{referencias}
+
+\end{document}

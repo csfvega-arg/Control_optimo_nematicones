@@ -62,7 +62,8 @@ El control discreto es **lineal a trozos (P1)** sobre la malla de control, con v
 a las cotas puntuales. Los quiebres de `q` caen siempre en bordes de paso, nunca dentro de un paso RK4.
 
 ### 2.3 Estado: RK4 con factor integrante (paso fijo h)
-Con `N(û, z) = F( 2i · u · θ[u, q(z)] )`, `u = F⁻¹û`, y `E = exp(−i σ h/2)` precalculado:
+Con `N(û, z) = F( 2i · u · θ[u, q(z)] )`, `u = F⁻¹û`, y el propagador libre de MEDIO paso `E = exp(−i σ h/4)` precalculado
+(el propagador libre es `û(z+s) = exp(−i σ s/2) û(z)`; `E²` es el de paso completo):
 
     k1 = N(û_n, z_n)
     k2 = N(E·(û_n + (h/2) k1), z_n + h/2)
@@ -146,6 +147,7 @@ los pasos aceptados.
 
 | Test | Criterio |
 |---|---|
+| propagación libre | con el término no lineal apagado, `u0 = exp(−r²/w0²)` reproduce la solución exacta `u = (1+2iz/w0²)⁻¹ exp(−r²/(w0²(1+2iz/w0²)))` con error relativo `< 1e-10` |
 | conservación de masa | `|‖u(ζ)‖²/‖u0‖² − 1| < 1e-9` con los parámetros por defecto |
 | residuo elíptico | `‖(−νΔ+q)θ − |u|²‖ / ‖|u|²‖ < 1e-12` |
 | orden del integrador | error de `u(ζ)` vs `nz` con pendiente ≈ 4 |
