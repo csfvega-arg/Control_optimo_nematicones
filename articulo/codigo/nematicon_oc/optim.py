@@ -29,6 +29,7 @@ class OptResult:
     tracking: float
     reg: float
     residual: float
+    rho: float
     stop_reason: str
     counters: dict
     time: float
@@ -37,7 +38,7 @@ class OptResult:
 
     def summary(self) -> dict:
         d = dict(method=self.method, J=self.J, tracking=self.tracking, reg=self.reg,
-                 residual=self.residual, stop_reason=self.stop_reason, time=self.time,
+                 residual=self.residual, rho=self.rho, stop_reason=self.stop_reason, time=self.time,
                  **{f"n_{k}": v for k, v in self.counters.items()}, params=self.params)
         d["n_iter"] = len(self.history.get("J", [])) - 1
         return d
@@ -46,12 +47,13 @@ class OptResult:
 class _Recorder:
     """Accumulates the per-iteration history."""
 
-    KEYS = ("J", "tracking", "reg", "residual", "eta", "increase", "n_state", "n_adjoint", "time")
+    KEYS = ("J", "tracking", "reg", "residual", "rho", "eta", "increase", "n_state", "n_adjoint", "time")
 
     def __init__(self, prob: ControlProblem):
         self.prob = prob
         self.base = prob.counters.snapshot()
         self.t0 = time.perf_counter()
+        self.rho0 = None
         self.h = {k: [] for k in self.KEYS}
 
     def counts(self):
@@ -59,16 +61,24 @@ class _Recorder:
         return c.state - self.base["state"], c.adjoint - self.base["adjoint"]
 
     def log(self, J, tr, rg, res, eta):
+        """Record one iterate. ``res = ||Phi(q)-q||_K``; ``rho = 2 kappa res`` is the common stationarity measure."""
         ns, na = self.counts()
         prev = self.h["J"][-1] if self.h["J"] else None
-        for k, v in zip(self.KEYS, (J, tr, rg, res, eta, bool(prev is not None and J > prev * (1 + 1e-14)), ns, na,
+        rho = 2.0 * self.prob.cfg.kappa * res
+        if self.rho0 is None:
+            self.rho0 = rho
+        for k, v in zip(self.KEYS, (J, tr, rg, res, rho, eta, bool(prev is not None and J > prev * (1 + 1e-14)), ns, na,
                                     time.perf_counter() - self.t0)):
             self.h[k].append(v)
+
+    def converged(self, rtol: float, tol: float = 0.0) -> bool:
+        """Common stopping rule: ``rho <= rtol * rho(q_ini)`` (or absolute ``||Phi(q)-q||_K <= tol``)."""
+        return self.h["residual"][-1] <= tol or self.h["rho"][-1] <= rtol * self.rho0
 
     def finish(self, method, q, stop, params) -> OptResult:
         ns, na = self.counts()
         return OptResult(method, q, self.h["J"][-1], self.h["tracking"][-1], self.h["reg"][-1],
-                         self.h["residual"][-1], stop, {"state": ns, "adjoint": na},
+                         self.h["residual"][-1], self.h["rho"][-1], stop, {"state": ns, "adjoint": na},
                          time.perf_counter() - self.t0, params,
                          {k: np.array(v) for k, v in self.h.items()})
 
@@ -97,7 +107,8 @@ def stationarity_residual(prob: ControlProblem, q: np.ndarray, grad: np.ndarray 
 
 
 # ---------------------------------------------------------------------------
-def fbsm_relajado(prob: ControlProblem, q_ini=None, eta: float = 1.0, n_iter: int = 50, tol: float = 0.0) -> OptResult:
+def fbsm_relajado(prob: ControlProblem, q_ini=None, eta: float = 1.0, n_iter: int = 50, tol: float = 0.0,
+                  rtol: float = 1e-6) -> OptResult:
     """Relaxed forward-backward sweep: ``q <- q + eta (Phi(q) - q)`` with fixed ``eta`` (no line search).
 
     ``eta = 1`` is the pure sweep, ``eta = 0.1`` the relaxation of the notebooks. ``J`` may increase
@@ -110,22 +121,24 @@ def fbsm_relajado(prob: ControlProblem, q_ini=None, eta: float = 1.0, n_iter: in
         J, grad, (tr, rg) = prob.value_and_grad(q)
         d, res, _ = _phi_direction(prob, q, grad)
         rec.log(J, tr, rg, res, eta if k > 0 else np.nan)
-        if res <= tol:
+        if rec.converged(rtol, tol):
             stop = "tol"
             break
         if k == n_iter:
             break
         q = q + eta * d
-    return rec.finish("fbsm_relajado", q, stop, dict(eta=eta, n_iter=n_iter, tol=tol))
+    return rec.finish("fbsm_relajado", q, stop, dict(eta=eta, n_iter=n_iter, tol=tol, rtol=rtol))
 
 
 def fbsm_armijo(prob: ControlProblem, q_ini=None, sigma: float = 1e-4, max_iter: int = 50, tol: float = 0.0,
-                eta_min: float = 1e-12, warm_start: bool = False) -> OptResult:
+                eta_min: float = 1e-12, warm_start: bool = True, rtol: float = 1e-6) -> OptResult:
     """Same direction ``d = Phi(q) - q`` with Armijo backtracking ``eta in {1, 1/2, 1/4, ...}``.
 
     Accepts ``eta`` when ``J(q + eta d) <= J(q) + sigma eta grad^T d``; monotone descent guaranteed.
-    With ``warm_start=True`` the first trial of each iteration is ``min(1, 2 eta_prev)`` instead of ``1``
-    (fewer rejected trials when ``kappa`` is small and the full step is almost never accepted).
+    With ``warm_start=True`` (default; the algorithm of the article) the first trial of each iteration is
+    ``min(1, 2 eta_prev)`` (``eta_prev = 1`` at the start) instead of ``1``: fewer rejected trials when ``kappa``
+    is small and the full step is almost never accepted. ``warm_start=False`` is the plain backtracking from 1.
+    Stops when ``rho <= rtol * rho(q_ini)`` with ``rho = 2 kappa ||Phi(q) - q||_K``.
     """
     q = _clip_start(prob, q_ini)
     rec = _Recorder(prob)
@@ -135,7 +148,7 @@ def fbsm_armijo(prob: ControlProblem, q_ini=None, sigma: float = 1e-4, max_iter:
         J, grad, (tr, rg) = prob.value_and_grad(q)
         d, res, _ = _phi_direction(prob, q, grad)
         rec.log(J, tr, rg, res, eta_used)
-        if res <= tol:
+        if rec.converged(rtol, tol):
             stop = "tol"
             break
         if k == max_iter:
@@ -157,10 +170,10 @@ def fbsm_armijo(prob: ControlProblem, q_ini=None, sigma: float = 1e-4, max_iter:
         if stop == "linesearch_failed":
             break
         q, eta_used = qt, eta
-    return rec.finish("fbsm_armijo", q, stop, dict(sigma=sigma, max_iter=max_iter, tol=tol, warm_start=warm_start))
+    return rec.finish("fbsm_armijo", q, stop, dict(sigma=sigma, max_iter=max_iter, tol=tol, rtol=rtol, warm_start=warm_start))
 
 
-def spg_H1(prob: ControlProblem, q_ini=None, max_iter: int = 50, tol: float = 0.0, memory: int = 10,
+def spg_H1(prob: ControlProblem, q_ini=None, max_iter: int = 50, tol: float = 0.0, rtol: float = 1e-6, memory: int = 10,
            gamma: float = 1e-4, tau_min: float = 1e-10, tau_max: float = 1e10) -> OptResult:
     """Spectral projected gradient (Birgin-Martinez-Raydan) in the metric ``K``.
 
@@ -181,7 +194,7 @@ def spg_H1(prob: ControlProblem, q_ini=None, max_iter: int = 50, tol: float = 0.
         _, res, s = _phi_direction(prob, q, grad)
         rec.log(J, tr, rg, res, lam_used)
         Jhist.append(J)
-        if res <= tol:
+        if rec.converged(rtol, tol):
             stop = "tol"
             break
         if k == max_iter:
@@ -215,11 +228,11 @@ def spg_H1(prob: ControlProblem, q_ini=None, max_iter: int = 50, tol: float = 0.
         sy = float(dq @ dg)
         tau = tau_max if sy <= 0.0 else float(np.clip(prob.mesh.seminorm2(dq) / sy, tau_min, tau_max))
         q, J, grad, tr, rg, lam_used = qt, Jn, gn, trn, rgn, lam
-    return rec.finish("spg_H1", q, stop, dict(max_iter=max_iter, tol=tol, memory=memory, gamma=gamma))
+    return rec.finish("spg_H1", q, stop, dict(max_iter=max_iter, tol=tol, rtol=rtol, memory=memory, gamma=gamma))
 
 
-def lbfgsb(prob: ControlProblem, q_ini=None, max_fun: int = 60, max_iter: int = 10**6, ftol: float = 1e-15,
-           gtol: float = 1e-12, maxcor: int = 20) -> OptResult:
+def lbfgsb(prob: ControlProblem, q_ini=None, max_fun: int = 60, max_iter: int = 10**6, ftol: float = 1e-16,
+           gtol: float = 1e-14, maxcor: int = 20, rtol: float = 1e-6, tol: float = 0.0) -> OptResult:
     """``scipy`` L-BFGS-B on the free nodal values with the Euclidean gradient and bounds ``[m, M]``.
 
     ``max_fun`` bounds the number of function+gradient evaluations (each = 1 state + 1 adjoint solve).
@@ -256,16 +269,18 @@ def lbfgsb(prob: ControlProblem, q_ini=None, max_fun: int = 60, max_iter: int = 
 
     def cb(xk):
         log_point(xk)
+        if rec.converged(rtol, tol):  # common stopping rule (rho <= rtol rho0)
+            raise StopIteration
 
     out = minimize(fg, x0, jac=True, method="L-BFGS-B", bounds=[(cfg.m, cfg.M)] * x0.size, callback=cb,
                    options=dict(maxfun=max_fun, maxiter=max_iter, ftol=ftol, gtol=gtol, maxcor=maxcor))
     qf = full(out.x)
     return rec.finish("lbfgsb", qf, out.message if isinstance(out.message, str) else str(out.message),
-                      dict(max_fun=max_fun, ftol=ftol, gtol=gtol, maxcor=maxcor, nit=int(out.nit), nfev=int(out.nfev)))
+                      dict(max_fun=max_fun, ftol=ftol, gtol=gtol, maxcor=maxcor, rtol=rtol, nit=int(out.nit), nfev=int(out.nfev)))
 
 
 def pg_L2_armijo(prob: ControlProblem, q_ini=None, sigma: float = 1e-4, max_iter: int = 50, tol: float = 0.0,
-                 alpha0: float | None = None) -> OptResult:
+                 alpha0: float | None = None, rtol: float = 1e-6) -> OptResult:
     """Euclidean projected gradient with Armijo along the projection arc (mesh-dependent metric).
 
     ``q(alpha) = clip(q - alpha grad)``; accept when ``J(q(alpha)) <= J + sigma grad^T (q(alpha) - q)``.
@@ -281,7 +296,7 @@ def pg_L2_armijo(prob: ControlProblem, q_ini=None, sigma: float = 1e-4, max_iter
         J, grad, (tr, rg) = prob.value_and_grad(q)
         _, res, _ = _phi_direction(prob, q, grad)
         rec.log(J, tr, rg, res, a_used)
-        if res <= tol:
+        if rec.converged(rtol, tol):
             stop = "tol"
             break
         if k == max_iter:
@@ -305,4 +320,4 @@ def pg_L2_armijo(prob: ControlProblem, q_ini=None, sigma: float = 1e-4, max_iter
         if stop in ("stationary", "linesearch_failed"):
             break
         q, alpha, a_used = qt, a, a
-    return rec.finish("pg_L2_armijo", q, stop, dict(sigma=sigma, max_iter=max_iter, tol=tol))
+    return rec.finish("pg_L2_armijo", q, stop, dict(sigma=sigma, max_iter=max_iter, tol=tol, rtol=rtol))
