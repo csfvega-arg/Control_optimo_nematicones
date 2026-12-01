@@ -1,8 +1,8 @@
 # Estado del proyecto (lo mantiene el Coordinador)
 
-ronda_de_revision: 1 de 3
-fase: RONDA_2_REDACCION (el Grupo 1 prepara v2 respondiendo a revision/revision_v1.md; el Grupo 2 espera v2)
-actualizado: 2026-12-01T23:05Z
+ronda_de_revision: 2 de 3
+fase: RONDA_2_REVISION (el Grupo 2 revisa v2 en forma focalizada; el Grupo 1 espera el informe)
+actualizado: 2026-12-01T23:55Z
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -102,6 +102,8 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 | D8 | 2026-12-01 | Se aceptan **todas** las observaciones O1–O25 de `revision/revision_v1.md`, con estas precisiones: (a) O1: las pruebas fuertes (cruce por cero de q̇ junto al contacto, ∫g frente a su cota al refinar, condición natural medida en un punto interior) se implementan en `articulo/codigo` con salida propia; no se citan scripts de `revision/`; (b) O11: si no se confirma en fuente primaria la terminación finita del conjunto activo con cotas bilaterales, se enuncia solo lo observado; (c) O13: la limitación del dominio R=20 se declara en 7.1 y en Conclusiones; no se repiten los experimentos con R=30 (las conclusiones son sobre el método y son cualitativamente independientes de R; ya hay una tabla R=20/30/40); (d) O21: se agrega la continuación en κ del gemelo; (e) corridas opcionales κ=50 y 80 del barrido puro: se hacen (minutos) | Cada observación está respaldada por un cálculo o por una lectura concreta del texto; ninguna cambia teoremas. (c) es la opción de menor costo que no deja nada sin declarar |
 | D9 | 2026-12-01 | **Extensión:** objetivo ≈32 páginas. A apéndice: §6.4 (flujo penalizado con Lie–Trotter del borrador) con su tabla y su párrafo de 7.2, las tablas de verificación secundarias y la de dependencia de malla; se condensan 7.9 y el Remark hamiltoniano. Las demostraciones del teorema de regularidad quedan en el cuerpo | Propuesta coincidente de ambos grupos. El flujo penalizado ya no es el método usado, pero es material del borrador de las autoras: se conserva en apéndice, no se elimina |
 
+| D10 | 2026-12-01 | **Extensión, ajuste de D9.** v2 tiene 34 páginas de cuerpo (43 con apéndices y referencias). El haz gaussiano (§7.7) queda en el cuerpo; la deducción de la inversión de z para el adjunto (§6.2) pasa a apéndice en la versión siguiente. No se recorta más | El haz gaussiano es el único experimento con motivación física. La inversión de z es un cambio de variables rutinario. El límite de páginas de JOTA no es verificable desde estos entornos (D6), así que no se quita contenido de las autoras a ciegas: queda para la autora |
+
 ## 4. Bitácora
 
 - 2026-12-01 18:26Z — El Grupo 2 entregó su preparación (`revision/preparacion/`): deducción independiente del adjunto, que **coincide** con HALLAZGOS §1 (chequeo 1D propio, error relativo 6·10⁻⁹; variantes de AMOP no convergen), verificación de 1.5.1 y 1.5.5, y notas sobre huecos del borrador. Con esto D1 tiene tres comprobaciones: la del Coordinador, la del Grupo 2 y la del Grupo 1 por modelo tangente (`articulo/codigo/verificacion_independiente`).
@@ -117,11 +119,13 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 
 - 2026-12-01 22:55Z — **Revisión de v1 terminada** (commit `1ec3351`, `revision/revision_v1.md` y `revision/revision_codigo_v1/informe_codigo_v1.md`). Resultado: matemática correcta; adjunto corregido confirmado por tres vías; J, gradiente y derivada direccional del Grupo 1 coinciden con la implementación independiente del Grupo 2 a 1e-14; E0, E1, E3, E7, E8 y las nueve tablas se reproducen bit a bit. Mayores: O1 (evidencia numérica débil o tautológica de C¹ en el contacto, ∫g=0 y condición natural, presentada como confirmación), O2 (cola del espectro de Gauss–Newton contaminada por el paso de diferencias finitas), O3 (cuatro frases que dicen más que los datos). Instrucciones enviadas al Grupo 1 (D7–D9).
 
+- 2026-12-01 23:55Z — **v2 LISTA_PARA_REVISION** (commit `abc9412`). Verificado por el Coordinador: pusheada; `./compilar.sh v2` compila desde cero los dos PDFs (43 pp. cada uno, sin referencias ni citas indefinidas). `articulo/RESPUESTA_REVISION_v1.md`: las 25 observaciones aceptadas. Novedades: experimento `exp_09_regularidad` (evidencia nueva del teorema de regularidad), espectro de Gauss–Newton con Richardson, corridas κ=50, 65, 80 del barrido puro (umbral observado entre 65 y 80), continuación en κ del gemelo, 54 tests. Declarado como no hecho: Remark opcional sobre teoría de SPG, test de regresión opcional, terminación finita bilateral del conjunto activo (se enuncia solo lo observado), prueba de humo `--quick` tras los cambios. Avisé al Grupo 2 (ronda 2 focalizada) y pedí al Grupo 1 que no toque los fuentes durante la revisión.
+
 ## 5. Pendientes
 
-- Grupo 1: v2 con `articulo/RESPUESTA_REVISION_v1.md` (punto por punto), en este orden: (1) O1–O3; (2) precisiones de texto O4–O12; (3) experimentos y código O13–O23; (4) recorte a ≈32 pp. (D9); (5) bibliografía O24–O25.
-- Grupo 2: en espera de v2; ronda 2 focalizada.
-- Coordinador: verificar push y compilación de v2; avisar al Grupo 2.
+- Grupo 2: informe `revision/revision_v2.md` (seguimiento O1–O25 y observaciones nuevas) con veredicto.
+- Grupo 1: en espera; prueba de humo `run_all.py --quick`.
+- Coordinador: leer el informe; si es APROBADO, pedir la versión final (menores residuales + D10) y verificarla antes de declararla definitiva.
 
 ## 6. Pendientes para la autora
 
@@ -134,4 +138,5 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 7. **PDF editorial de AMOP en un repositorio público.** `Paper AMOP publicado.pdf` es la versión de la editorial; revisar si el acuerdo de publicación con Springer permite redistribuirla en un repositorio público (si no, quitarla del repositorio y de su historial, o hacer privado el repositorio). Lo mismo conviene revisar para los cuadernos originales. Ningún grupo toca los archivos de la raíz.
 8. **Datos de dos trabajos propios en la bibliografía.** (a) Borgna–Panayotaros–Rial–Sánchez de la Vega, *Physica D* (2020), "arbitrary deviation angle model": los revisores no pudieron confirmar volumen, número de artículo ni DOI; además, la lista de referencias de AMOP 2024 lo cita como "Physica D 379(30), 1705–1714 (2020)", que no coincide con el volumen 408 que encontró el Grupo 1. (b) *Nonlinearity* 31(4) (2018): falta confirmar el DOI.
 9. **Título** (propuesta del Grupo 1): "Optimal Control of Optical Solitons in Nematic Liquid Crystals: Regularity of the Optimal Control and a Projected Sobolev Gradient Method".
-10. **Lista completa de pendientes del manuscrito:** `articulo/PENDIENTES.md`.
+10. **Extensión** (D9, D10): el cuerpo tendrá unas 33 páginas más apéndices. Si JOTA impone un límite menor, los candidatos a recortar o pasar a material suplementario son el experimento del haz gaussiano (§7.7) y las tablas del estudio de convergencia.
+11. **Lista completa de pendientes del manuscrito:** `articulo/PENDIENTES.md`.
