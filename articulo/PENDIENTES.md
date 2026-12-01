@@ -14,9 +14,10 @@ Cosas que no se pudieron o no correspondía resolver sin intervención humana.
    enunciado de `T*` en la Prop. 4 y a un factor κ en (44g)); el origen es la `i` de más en (39a).
 4. **Título.** Es una propuesta: "Optimal Control of Optical Solitons in Nematic Liquid Crystals: Regularity of
    the Optimal Control and a Projected Sobolev Gradient Method".
-5. **Longitud.** En v2 el cuerpo tiene 34 páginas y el total, con apéndices y referencias, 43 (clase `article`, 11 pt). Si la revista pide menos, los primeros
-   candidatos a recortar son la Sección 6.4 (flujo penalizado con Lie–Trotter del borrador, que ya no es el método
-   usado) con su tabla y su párrafo de la Sección 7.2, y alguna de las tablas de la Sección 7.9.
+5. **Longitud.** En v2 el cuerpo tiene 34 páginas y el total, con apéndices y referencias, 43 (clase `article`,
+   11 pt). El flujo penalizado del borrador, la demostración del lema de la función de corte y las tablas
+   secundarias ya están en apéndices. Si la revista pide menos, los candidatos que quedan son la deducción de la
+   inversión de `z` para el sistema adjunto (§6.2, texto del borrador) y el experimento del haz gaussiano (§7.7).
 
 ## Datos que faltan
 
