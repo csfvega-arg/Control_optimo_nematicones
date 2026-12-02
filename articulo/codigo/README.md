@@ -20,7 +20,7 @@ python run_all.py                              # tests + todos los experimentos 
 python run_all.py --pilot                      # además el piloto (experiments/piloto.py)
 ```
 
-**`--quick` es solo una prueba de humo**: usa N=32, presupuestos de 40–60 gradientes y mallas gruesas, los resultados NO están convergidos y no deben interpretarse (p. ej. el cociente |q̇(ζ)|/(Δ|g(ζ)|/2) de E8 sale ~0.23 en vez de ~0.99). Tiempo real medido de `python run_all.py --quick --skip-tests --jobs 4`: 432 s en 4 núcleos (secuencial: varias veces más); repetida después de los cambios de la ronda 2 (con `exp_09` y `exp_10`): los 11 scripts terminan OK en 406 s. Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
+**`--quick` es solo una prueba de humo**: usa N=32, presupuestos de 40–60 gradientes y mallas gruesas, los resultados NO están convergidos y no deben interpretarse (p. ej. el cociente |q̇(ζ)|/(Δ|g(ζ)|/2) de E8 sale ~0.23 en vez de ~0.99). Tiempo real medido de `python run_all.py --quick --skip-tests --jobs 4`: 432 s en 4 núcleos (secuencial: varias veces más; el Grupo 2 midió ≈1203 s en secuencial con la máquina cargada, yo no lo medí secuencial y sin carga); repetida después de los cambios de la ronda 2 (con `exp_09` y `exp_10`): los 11 scripts terminan OK en 406 s. Con `--quick` las salidas van a `articulo/resultados/_quick/` y `articulo/figuras/_quick/` (no pisan los resultados
 completos; no deben commitearse). Todas las rutas se resuelven con `pathlib` relativas a la raíz del repositorio. Los experimentos aceptan
 `--quick`; `run_all.py` acepta `--skip-tests`, `--only <subcadena>` y `--pilot`.
 
@@ -112,6 +112,9 @@ Leídos del código (`optim.py`) y volcados a `articulo/resultados/parametros_op
 | E8: extremo libre | `exp_08_libre.py` | `tablas/e8_{free_end,end_slope}.tex`, `figuras/e8_controls.pdf` |
 | E9: evidencia de regularidad (C¹ en el contacto, ∫g, condición natural con extremo libre) | `exp_09_regularidad.py` | `tablas/e9_*.tex`, `figuras/e9_qdot_contacto.pdf`, `exp_09_regularidad/part_{a,b,c}.json` |
 | E10: continuación en κ del gemelo | `exp_10_continuacion.py` | `tablas/e10_continuacion.tex`, `figuras/e10_controles.pdf` |
+| E7b: μ_max directo del hessiano de T (iteración de potencias, κ=80, 100) | `exp_07b_mumax.py` | `exp_07_barrido/mu_max.json` |
+| E9 (a): sensibilidad del cruce por cero a la ventana (3–6 celdas) y g·Δ/2 | `exp_09_regularidad.py` | `exp_09_regularidad/part_a_ventanas.json` |
+| Tiempos de una evaluación costo+gradiente sin carga (N=64, 128) | `tiempos.py` (con `run_all.py --pilot`, o solo) | `resultados/tiempos_sin_carga.json` |
 | Parámetros de los optimizadores | `parametros_optimizadores.py` | `resultados/parametros_optimizadores.json` |
 | Piloto (tiempos, escala del seguimiento, resolución, E1 corto, haz gaussiano) | `piloto.py` | `resultados/piloto/`, `figuras/piloto_*.pdf` |
 | Tablas que usa el artículo (versiones cortas, con marcas de convergencia) | `tablas_articulo.py` (sin resolver EDP: lee los JSON/NPZ de `resultados/`) | `resultados/tablas/art_*.tex` |

@@ -80,6 +80,8 @@ def main() -> int:
         status["tablas_articulo.py"] = run([sys.executable, str(Path("experiments") / "tablas_articulo.py")])
     if not a.only and not a.quick:
         status["parametros_optimizadores.py"] = run([sys.executable, str(Path("experiments") / "parametros_optimizadores.py")])
+    if a.pilot and not a.quick:  # timing on an idle machine: run it last and alone
+        status["tiempos.py"] = run([sys.executable, str(Path("experiments") / "tiempos.py")])
     print("\n==== summary ====")
     for k, v in status.items():
         print(f"{k:35s} {'OK' if v == 0 else f'FAILED (exit {v})'}")

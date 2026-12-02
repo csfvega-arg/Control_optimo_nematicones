@@ -214,3 +214,28 @@ Detalle punto por punto en `RESPUESTA_REVISION_v1.md`. Resumen de lo que cambia 
 - **Resumen:** "converges, up to subsequences, to stationary points".
 - **Bibliografía:** atribuciones de la Introducción corregidas; rango de páginas de *Nonlinearity* 31(4)
   restituido con la lista de referencias de AMOP 2024 como fuente.
+
+## 7. Cambios de v2 a v3 (versión final)
+
+Lista cerrada indicada por el Coordinador (D10, D11); detalle en `RESPUESTA_REVISION_v2.md`.
+
+- **Extensión (D10).** La deducción del borrador sobre la inversión de la variable `z` para el sistema adjunto
+  (§6.2, desde "Thus" hasta el sistema para `(V, Ψ)`) pasó al Apéndice C **sin cambios y en negro** (es
+  traducción fiel). En el cuerpo quedan el cambio de variables (negro) y una frase azul que enuncia el sistema
+  resultante y remite al apéndice. El apéndice empieza con una frase azul de enlace. Los apéndices quedan:
+  A (flujo penalizado), B (lema de la función de corte), C (inversión de `z`), D (tablas adicionales),
+  E (parámetros y software).
+- **Símbolos.** El multiplicador de las cotas (Remark 4.5, §6.3, Algoritmo 2 y figura de las cotas activas) se
+  llama ahora `ϑ` (antes `λ`, que chocaba con `λ_k` y `λ_±` del texto del borrador). **No se renombró ningún
+  símbolo del texto negro.**
+- **Texto azul precisado** (menores N1–N6, CN2, CN4–CN10 del Grupo 2 y una indicación del Coordinador):
+  alcance de la limitación del dominio (§7.1, Conclusiones); recuperación "parcial" del control en la
+  continuación en κ y su grado de convergencia (§7.4); casos frontera en el conteo de direcciones resueltas
+  (§7.4); elección del caso (b) ("the first candidate", §7.6); ventana de ajuste y sensibilidad de la prueba de
+  continuidad de `q̇` (§7.6); razón del ajuste cuadrático (§7.8); estimación directa de `μ_max` y distancia de
+  κ = 65 al umbral lineal (§7.10); "up to subsequences, to stationary points" en las Conclusiones; presupuestos y
+  tolerancias de los estudios de refinamiento y tiempos sin carga (Apéndice E).
+- **Duplicación eliminada:** el párrafo sobre la dependencia de las iteraciones respecto de la malla del control
+  queda solo en el Apéndice D.
+- **Bibliografía:** `referencias.bib` contiene solo las 41 entradas citadas (se quitaron 13 entradas no
+  citadas) y sus comentarios coinciden con `BIBLIOGRAFIA_VERIFICADA.md`.

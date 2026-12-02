@@ -1,17 +1,17 @@
 % =====================================================================
-% referencias.bib -- Etapa 1 (verificacion bibliografica)
+% referencias.bib -- version final: solo las 41 entradas citadas en el articulo
 % Convenciones:
 %  - Campo sin comentario: verificado en un resultado de busqueda.
-%  - "% NO VERIFICADO:" : dato que vino del encargo y no pude confirmar.
-%    Se mantiene tal cual se pidio; ver INFORME_ESTILO_v1.md, seccion 1.
+%  - Los datos que no se pudieron confirmar se omitieron de la entrada y se anotan en el comentario
+%    que la precede y en BIBLIOGRAFIA_VERIFICADA.md / PENDIENTES.md.
 %  - "% CORREGIDO:" : dato del encargo reemplazado por uno verificado.
 %  - "% PROPUESTA:" : referencia adicional propuesta (seccion 2 del informe).
 % =====================================================================
 
 % ---------- Paper anterior (AMOP 2024) y motivacion ----------
 
-% NO VERIFICADO: doi 10.1007/s00245-024-10173-y (el registro de biblioteca
-% coincide en titulo, autores, volumen 90 y articulo 31; el DOI no aparecio).
+% Verificado con la primera pagina del PDF publicado (raiz del repositorio): titulo, autores, volumen 90,
+% articulo 31 y DOI.
 @article{SanchezBorgnaRial2024,
   author  = {S{\'a}nchez de la Vega, Constanza and Borgna, Juan Pablo and Rial, Diego},
   title   = {Optimal control for optical solitons in nematic liquid crystals},
@@ -58,7 +58,7 @@
 % CORREGIDO: el encargo decia "Physica D 379(30), 1705--1714 (2020)".
 % Fuente: registro del repositorio (Physica D, vol. 408, art. 132448, jul. 2020).
 % Las paginas 1705--1714 y el volumen 379 no aparecen en ninguna fuente.
-% NO VERIFICADO: DOI (no se encontro en fuente primaria).
+% Sin DOI en la entrada (no se encontro en fuente primaria).
 % Verificado (repositorio UChile, portal MaRDI, PDF en IIMAS-UNAM): Physica D, volumen 408, 2020.
 % NO VERIFICADO y por eso omitido: numero de articulo (132448). Completar por las autoras.
 @article{BorgnaPanayotarosRialSanchez2020,
@@ -90,7 +90,7 @@
   doi     = {10.1016/0370-1573(86)90016-5},
 }
 
-% NO VERIFICADO: DOI 10.1016/j.physd.2014.06.005 (encargo; no aparecio).
+% DOI verificado con la lista de referencias del PDF publicado de AMOP 2024 (ref. [9]).
 @article{MacNeilSmythAssanto2014,
   author  = {MacNeil, J. Michael L. and Smyth, Noel F. and Assanto, Gaetano},
   title   = {Exact and approximate solutions for optical solitary waves in nematic liquid crystals},
@@ -110,10 +110,8 @@
   year    = {2014},
 }
 
-% NO VERIFICADO: numero 4--5 (no aparecio en los registros consultados).
-% CORREGIDO: el encargo decia doi 10.1016/j.physrep.2012.02.005.
-% Fuentes (ADS y Wikipedia) dan 10.1016/j.physrep.2012.02.004.
-% Verificar en ScienceDirect antes de usar.
+% Verificado (ADS 2012PhR...516..147P y pagina de citas del grupo de Roma Tre): volumen 516, paginas 147--208,
+% DOI 10.1016/j.physrep.2012.02.004. El campo `number` se omitio (no confirmado).
 @article{Peccianti2012Nematicons,
   author  = {Peccianti, M. and Assanto, G.},
   title   = {Nematicons},
@@ -258,7 +256,8 @@
   doi     = {10.24033/bsmf.1663},
 }
 
-% NO VERIFICADO: volumen 13, numero 3, paginas 865--888 y DOI (encargo).
+% Verificado: autores, titulo y DOI. Volumen 13(3) y paginas 865--888 son los de la cita habitual, pero no se
+% reprodujeron en un registro primario (anotado en PENDIENTES.md).
 @article{HintermullerItoKunisch2002,
   author  = {Hinterm{\"u}ller, M. and Ito, K. and Kunisch, K.},
   title   = {The primal-dual active set strategy as a semismooth {N}ewton method},
@@ -293,7 +292,7 @@
   isbn      = {978-3-642-04040-5},
 }
 
-% NO VERIFICADO: numero 5 (encargo). Confirmado: volumen 70, paginas 709--710.
+% Verificado: volumen 70, paginas 709--710. El campo `number` se omitio (no confirmado).
 @article{Goldstein1964,
   author  = {Goldstein, A. A.},
   title   = {Convex programming in {H}ilbert space},
@@ -337,8 +336,7 @@
   doi     = {10.1137/S1052623497330963},
 }
 
-% NO VERIFICADO: nombres de autores (J. Barzilai, J.M. Borwein); el
-% resultado confirmo titulo, revista, volumen 8, paginas 141--148 y DOI.
+% Verificado (Wikipedia, registro Bohrium): autores, titulo, revista, volumen 8, paginas 141--148 y DOI.
 @article{BarzilaiBorwein1988,
   author  = {Barzilai, J. and Borwein, J. M.},
   title   = {Two-point step size gradient methods},
@@ -423,7 +421,7 @@
   isbn      = {978-0-89871-465-4},
 }
 
-% NO VERIFICADO: numero 4 (encargo). Confirmado: volumen 10, paginas 545--551.
+% Verificado: volumen 10, paginas 545--551. El campo `number` se omitio (no confirmado).
 @article{Trotter1959,
   author  = {Trotter, H. F.},
   title   = {On the product of semi-groups of operators},
@@ -444,7 +442,7 @@
   doi     = {10.1017/S0962492902000053},
 }
 
-% NO VERIFICADO: lista completa de autores (se confirmaron los primeros).
+% Verificado (PubMed, DOI). La lista de autores se abrevia con "and others" despues de los primeros.
 @article{Virtanen2020,
   author  = {Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E. and others},
   title   = {{SciPy} 1.0: fundamental algorithms for scientific computing in {P}ython},
@@ -456,7 +454,7 @@
   doi     = {10.1038/s41592-019-0686-2},
 }
 
-% NO VERIFICADO: lista completa de autores (se confirmaron los primeros).
+% Verificado (PubMed, DOI). La lista de autores se abrevia con "and others" despues de los primeros.
 @article{Harris2020,
   author  = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, St{\'e}fan J. and Gommers, Ralf and others},
   title   = {Array programming with {N}um{P}y},

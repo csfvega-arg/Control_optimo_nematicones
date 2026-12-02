@@ -1,0 +1,51 @@
+{
+  "description": "cost + gradient (1 state solve + 1 adjoint solve), nz=400, nc=100, workers=1, vortex beam, bc fixed; median of 5 after 1 warm-up",
+  "results": {
+    "N64": {
+      "median_cost_plus_gradient_s": 0.38980766599999583,
+      "all_cost_plus_gradient_s": [
+        0.38980766599999583,
+        0.3993842499999971,
+        0.39715471899998533,
+        0.3446800320000136,
+        0.3686293720000151
+      ],
+      "median_state_only_s": 0.23587399300001266,
+      "all_state_only_s": [
+        0.22524229900000137,
+        0.2438575129999947,
+        0.22453511799997727,
+        0.27730796200000896,
+        0.23587399300001266
+      ]
+    },
+    "N128": {
+      "median_cost_plus_gradient_s": 1.5237189869999952,
+      "all_cost_plus_gradient_s": [
+        1.5237189869999952,
+        1.5230037210000091,
+        1.6646474590000082,
+        1.4273353869999994,
+        1.7373036589999913
+      ],
+      "median_state_only_s": 0.9064424359999919,
+      "all_state_only_s": [
+        0.8964127469999994,
+        0.862465162999996,
+        0.9429447230000108,
+        0.9064424359999919,
+        1.047344871000007
+      ]
+    }
+  },
+  "loadavg_1min_before": 0.63916015625,
+  "machine": {
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cores": 4,
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "cpu_count": 4
+  }
+}
