@@ -1,8 +1,19 @@
 # Estado del proyecto (lo mantiene el Coordinador)
 
-ronda_de_revision: 2 de 3
-fase: VERIFICACION_FINAL (v3 entregada por el Grupo 1; verificación del Coordinador hecha; falta la comprobación de cierre del Grupo 2 y una errata en una referencia)
-actualizado: 2026-12-02T01:15Z
+ronda_de_revision: 2 de 3 (cerrada; no hizo falta la tercera)
+fase: TERMINADO
+actualizado: 2026-12-02T01:25Z
+
+VERSION DEFINITIVA: v3
+
+- Commit de la versión definitiva: `1310fc6` (rama `main`).
+- PDF marcado en azul (todo lo nuevo respecto del borrador y de AMOP 2024): `articulo/articulo_v3.pdf` (copia: `articulo/articulo_final_marcado.pdf`).
+- PDF limpio: `articulo/articulo_v3_limpio.pdf` (copia: `articulo/articulo_final_limpio.pdf`).
+- Fuentes: `articulo/main.tex`, `articulo/secciones/`, `articulo/referencias.bib`; se compila con `cd articulo && ./compilar.sh v3`.
+- Código y salidas: `articulo/codigo/` (paquete `nematicon_oc`, 54 tests, experimentos E0–E10) y `articulo/resultados/`; guía en `articulo/codigo/README.md`.
+- Historial de revisión: `revision/revision_v1.md`, `revision/revision_v2.md`, `revision/cierre_v3.md`; respuestas en `articulo/RESPUESTA_REVISION_v1.md` y `articulo/RESPUESTA_REVISION_v2.md`.
+- Qué es traducción fiel y qué es nuevo: `articulo/CAMBIOS.md`. Pendientes para la autora: sección 6 de este archivo y `articulo/PENDIENTES.md`.
+- No quedó ninguna observación de revisión abierta; lo que queda depende de la autora.
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -106,6 +117,8 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 
 | D11 | 2026-12-02 | **Cierre de la ronda 2: v2 APROBADA** (0 bloqueantes, 0 mayores, 15 menores residuales). No hay ronda 3 de revisión completa: el Grupo 1 prepara la versión final v3 = v2 + menores N1–N6 y CN1–CN10 + D10 + una precisión del Coordinador en Conclusiones ("up to subsequences"). El Coordinador la verifica y pide al Grupo 2 solo una comprobación de cierre de esos puntos | Protocolo, paso 3 (veredicto APROBADO). Las 25 observaciones de la ronda 1 quedaron resueltas; los residuales son de redacción, de una cifra o de documentación |
 
+| D12 | 2026-12-02 | **Se declara v3 como versión definitiva** (commit `1310fc6`) | Cumple los criterios de la sección 2: matemática verificada línea por línea por el Grupo 2 y, en los puntos críticos (adjunto, Lema 5.2, Teo. 5.3), también por el Coordinador; corrección de AMOP explícita y sobria (Remark 3.5); dos PDFs que compilan desde cero; bibliografía con 41 entradas citadas y verificadas; resultados reproducidos por el Grupo 2 y, para E0 y las tablas, por el Coordinador; sin observaciones abiertas. Excepciones declaradas: normas y plantilla de JOTA no verificables (D6) y extensión (cuerpo hasta la página 35), ambas en manos de la autora |
+
 ## 4. Bitácora
 
 - 2026-12-01 18:26Z — El Grupo 2 entregó su preparación (`revision/preparacion/`): deducción independiente del adjunto, que **coincide** con HALLAZGOS §1 (chequeo 1D propio, error relativo 6·10⁻⁹; variantes de AMOP no convergen), verificación de 1.5.1 y 1.5.5, y notas sobre huecos del borrador. Con esto D1 tiene tres comprobaciones: la del Coordinador, la del Grupo 2 y la del Grupo 1 por modelo tangente (`articulo/codigo/verificacion_independiente`).
@@ -134,11 +147,13 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
   - Diff de texto v2→v3 leído: solo los cambios de la lista cerrada.
   - Sin TODO ni notas en rojo, salvo el de autoría y los marcadores de financiamiento y repositorio.
 
+- 2026-12-02 01:00Z — Comprobación de cierre del Grupo 2 (`revision/cierre_v3.md`, commit `fd3e3c4`): los 15 menores cerrados; diff v2→v3 sin cambios fuera de la lista; 54 tests; tablas idénticas; bibliografía sin campos cambiados. Nada impide declararla. Una nota menor (ventanas de ajuste de 4 a 6 celdas no aplicables en n_c=100 del caso (a)).
+- 2026-12-02 01:05Z — Parche de cierre del Grupo 1 sobre v3 (commit `1310fc6`): errata del título de Weinstein 1983 corregida y la frase sobre las ventanas agregada en §7.6. Sin cambios de código.
+- 2026-12-02 01:25Z — **Verificación final del Coordinador sobre `1310fc6`**: el parche toca solo esas dos líneas; `./compilar.sh v3` compila desde cero los dos PDFs (44 pp., sin referencias indefinidas ni "??") y su texto coincide con el de los PDFs versionados; versión marcada con 838 operadores de color azul, versión limpia con ninguno; las copias `articulo_final_*` son idénticas byte a byte a las `articulo_v3*`; la referencia [40] se imprime correctamente. **Se declara VERSION DEFINITIVA: v3.**
+
 ## 5. Pendientes
 
-- Grupo 2: comprobación de cierre (`revision/cierre_v3.md`).
-- Grupo 1: corregir la errata de Weinstein 1983 y lo que surja del cierre; recompilar los PDFs.
-- Coordinador: declarar la versión definitiva y avisar al Director.
+Ninguno para los grupos ni para el Coordinador. Lo que sigue depende de la autora (sección 6).
 
 ## 6. Pendientes para la autora
 
@@ -151,5 +166,7 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 7. **PDF editorial de AMOP en un repositorio público.** `Paper AMOP publicado.pdf` es la versión de la editorial; revisar si el acuerdo de publicación con Springer permite redistribuirla en un repositorio público (si no, quitarla del repositorio y de su historial, o hacer privado el repositorio). Lo mismo conviene revisar para los cuadernos originales. Ningún grupo toca los archivos de la raíz.
 8. **Datos de dos trabajos propios en la bibliografía.** (a) Borgna–Panayotaros–Rial–Sánchez de la Vega, *Physica D* (2020), "arbitrary deviation angle model": los revisores no pudieron confirmar volumen, número de artículo ni DOI; además, la lista de referencias de AMOP 2024 lo cita como "Physica D 379(30), 1705–1714 (2020)", que no coincide con el volumen 408 que encontró el Grupo 1. (b) *Nonlinearity* 31(4) (2018): falta confirmar el DOI.
 9. **Título** (propuesta del Grupo 1): "Optimal Control of Optical Solitons in Nematic Liquid Crystals: Regularity of the Optimal Control and a Projected Sobolev Gradient Method".
-10. **Extensión** (D9, D10): el cuerpo tendrá unas 33 páginas más apéndices. Si JOTA impone un límite menor, los candidatos a recortar o pasar a material suplementario son el experimento del haz gaussiano (§7.7) y las tablas del estudio de convergencia.
+10. **Extensión** (D9, D10): en la versión definitiva el cuerpo termina en la página 35 y el total, con los apéndices A–E y las referencias, es de 44 páginas (clase `article`, 11 pt). Ya están en apéndices el flujo penalizado del borrador, la demostración del lema de la función de corte, la inversión de z para el adjunto y las tablas secundarias. Si JOTA impone un límite menor, los candidatos a recortar o pasar a material suplementario son el experimento del haz gaussiano (§7.7), las tablas del estudio de convergencia y los apéndices.
 11. **Lista completa de pendientes del manuscrito:** `articulo/PENDIENTES.md`.
+12. **Limitaciones numéricas declaradas en el artículo** (para que la autora decida si quiere más cómputo antes de enviar): el dominio periódico R=20 no está convergido para el haz con vórtice (el valor óptimo cambia 4.3 % con R=40); para κ ≤ 1e-4 varios problemas no alcanzan la tolerancia con métodos de primer orden; el control conocido del experimento gemelo se recupera solo parcialmente; el haz gaussiano logra entre 18 y 36 % del cambio de ancho pedido; la evidencia numérica del teorema de regularidad es de consistencia en tres mallas, no un estudio de convergencia.
+13. **Códigos MSC 2020** propuestos (49K20, 49M05, 35Q55, 35J86, 65K10, 78A60): sin contrastar con el catálogo.
