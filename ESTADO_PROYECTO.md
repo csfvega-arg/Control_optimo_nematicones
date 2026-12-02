@@ -1,8 +1,8 @@
 # Estado del proyecto (lo mantiene el Coordinador)
 
 ronda_de_revision: 2 de 3
-fase: RONDA_2_REVISION (el Grupo 2 revisa v2 en forma focalizada; el Grupo 1 espera el informe)
-actualizado: 2026-12-01T23:55Z
+fase: VERSION_FINAL_EN_PREPARACION (v2 aprobada; el Grupo 1 prepara v3 = v2 + menores residuales)
+actualizado: 2026-12-02T00:50Z
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -104,6 +104,8 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 
 | D10 | 2026-12-01 | **Extensión, ajuste de D9.** v2 tiene 34 páginas de cuerpo (43 con apéndices y referencias). El haz gaussiano (§7.7) queda en el cuerpo; la deducción de la inversión de z para el adjunto (§6.2) pasa a apéndice en la versión siguiente. No se recorta más | El haz gaussiano es el único experimento con motivación física. La inversión de z es un cambio de variables rutinario. El límite de páginas de JOTA no es verificable desde estos entornos (D6), así que no se quita contenido de las autoras a ciegas: queda para la autora |
 
+| D11 | 2026-12-02 | **Cierre de la ronda 2: v2 APROBADA** (0 bloqueantes, 0 mayores, 15 menores residuales). No hay ronda 3 de revisión completa: el Grupo 1 prepara la versión final v3 = v2 + menores N1–N6 y CN1–CN10 + D10 + una precisión del Coordinador en Conclusiones ("up to subsequences"). El Coordinador la verifica y pide al Grupo 2 solo una comprobación de cierre de esos puntos | Protocolo, paso 3 (veredicto APROBADO). Las 25 observaciones de la ronda 1 quedaron resueltas; los residuales son de redacción, de una cifra o de documentación |
+
 ## 4. Bitácora
 
 - 2026-12-01 18:26Z — El Grupo 2 entregó su preparación (`revision/preparacion/`): deducción independiente del adjunto, que **coincide** con HALLAZGOS §1 (chequeo 1D propio, error relativo 6·10⁻⁹; variantes de AMOP no convergen), verificación de 1.5.1 y 1.5.5, y notas sobre huecos del borrador. Con esto D1 tiene tres comprobaciones: la del Coordinador, la del Grupo 2 y la del Grupo 1 por modelo tangente (`articulo/codigo/verificacion_independiente`).
@@ -121,11 +123,13 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 
 - 2026-12-01 23:55Z — **v2 LISTA_PARA_REVISION** (commit `abc9412`). Verificado por el Coordinador: pusheada; `./compilar.sh v2` compila desde cero los dos PDFs (43 pp. cada uno, sin referencias ni citas indefinidas). `articulo/RESPUESTA_REVISION_v1.md`: las 25 observaciones aceptadas. Novedades: experimento `exp_09_regularidad` (evidencia nueva del teorema de regularidad), espectro de Gauss–Newton con Richardson, corridas κ=50, 65, 80 del barrido puro (umbral observado entre 65 y 80), continuación en κ del gemelo, 54 tests. Declarado como no hecho: Remark opcional sobre teoría de SPG, test de regresión opcional, terminación finita bilateral del conjunto activo (se enuncia solo lo observado), prueba de humo `--quick` tras los cambios. Avisé al Grupo 2 (ronda 2 focalizada) y pedí al Grupo 1 que no toque los fuentes durante la revisión.
 
+- 2026-12-02 00:45Z — **Revisión de v2 terminada: APROBADO** (commit `3a1c273`, `revision/revision_v2.md` y `revision/revision_codigo_v2/informe_codigo_v2.md`). Seguimiento O1–O25: todas resueltas (O22 y O25 en la parte que depende de la autora). Código: 54 tests; el paquete numérico no cambió entre v1 y v2; 17 de 17 mutaciones detectadas; recontraste con la implementación independiente del Grupo 2 a 3e-14; 92 comparaciones idénticas a lo guardado en los experimentos tocados; las diez tablas se regeneran byte a byte; prueba de humo completa correcta. Instrucciones para la versión final enviadas al Grupo 1.
+
 ## 5. Pendientes
 
-- Grupo 2: informe `revision/revision_v2.md` (seguimiento O1–O25 y observaciones nuevas) con veredicto.
-- Grupo 1: en espera; prueba de humo `run_all.py --quick`.
-- Coordinador: leer el informe; si es APROBADO, pedir la versión final (menores residuales + D10) y verificarla antes de declararla definitiva.
+- Grupo 1: versión final v3 (lista cerrada de cambios: N1–N6, CN1–CN10, D10, Conclusiones) con `articulo/RESPUESTA_REVISION_v2.md`, y `estado: DEFINITIVA`.
+- Grupo 2: comprobación de cierre de los menores cuando v3 esté pusheada.
+- Coordinador: verificación final (dos PDFs que compilan, bibliografía verificada, reproducibilidad, sin pendientes fuera de los de la autora) y declaración.
 
 ## 6. Pendientes para la autora
 
