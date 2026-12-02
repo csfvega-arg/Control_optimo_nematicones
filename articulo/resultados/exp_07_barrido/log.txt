@@ -59,3 +59,6 @@ E7s kappa=0.01: rho 1.033e-01 -> 5.060e-01 (min 1.033e-01); iterations to rho<=1
 [cache] armijo_plain_1e-03
 [cache] armijo_warm_1e-03
 E7s kappa=0.001: rho 1.265e-02 -> 5.060e-02 (min 1.265e-02); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 0.00); J increases = 30/59 updates; J 1.486e+01 -> 1.918e+02; Armijo median eta: plain 0.0625 (min 0.00195), warm start 0.01562 (min 0.00781); converged to 1e-6: False
+=== E7b mu_max (quick=False) ===
+E7b kappa=80: mu_max = 131.8097 after 4 iterations (final relative change 4.44e-10); mu_max/2 = 65.905; observed 2*kappa*c = 131.81988954993864; predicted contraction mu_max/(2 kappa) = 0.8238 (observed 0.8238743096871164)
+E7b kappa=100: mu_max = 131.3430 after 4 iterations (final relative change 6.27e-10); mu_max/2 = 65.672; observed 2*kappa*c = 131.342318182039; predicted contraction mu_max/(2 kappa) = 0.6567 (observed 0.656711590910195)

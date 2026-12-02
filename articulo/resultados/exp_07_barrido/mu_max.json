@@ -1,0 +1,46 @@
+{
+  "results": {
+    "80": {
+      "kappa": 80.0,
+      "mu_max": 131.80973655492795,
+      "iterations": 4,
+      "final_rel_change": 4.4374611881569034e-10,
+      "eps": 0.001,
+      "control": "final iterate of the pure sweep (sweep_k80.npz)",
+      "N": 64,
+      "K_norm_normalisation": true,
+      "threshold_mu_max_over_2": 65.90486827746398,
+      "contraction_observed": 0.8238743096871164,
+      "product_2kappa_c_observed": 131.81988954993864,
+      "predicted_contraction_mu_over_2kappa": 0.8238108534682997,
+      "rayleigh_history": [
+        9.877504750088945e-05,
+        131.79275682778393,
+        131.8097364964379,
+        131.80973655492795
+      ]
+    },
+    "100": {
+      "kappa": 100.0,
+      "mu_max": 131.3430373838837,
+      "iterations": 4,
+      "final_rel_change": 6.265692955048386e-10,
+      "eps": 0.001,
+      "control": "final iterate of the pure sweep (sweep_1e02.npz)",
+      "N": 64,
+      "K_norm_normalisation": true,
+      "threshold_mu_max_over_2": 65.67151869194186,
+      "contraction_observed": 0.656711590910195,
+      "product_2kappa_c_observed": 131.342318182039,
+      "predicted_contraction_mu_over_2kappa": 0.6567151869194185,
+      "rayleigh_history": [
+        3.81514476173199e-05,
+        131.32306768297866,
+        131.3430373015882,
+        131.3430373838837
+      ]
+    }
+  },
+  "method": "power iteration on K_FF^{-1}[gradT(q+eps v)-gradT(q-eps v)]/(2 eps), v normalised in the K norm; problem A = E2(b)",
+  "wall_s": 6.815090476000009
+}

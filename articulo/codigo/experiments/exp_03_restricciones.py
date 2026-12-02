@@ -239,7 +239,7 @@ def case_figure(a, cfg, fname, Zc):
     axs[0, 0].plot(Zc, a["q"], **pl.style(0)); axs[0, 0].axhline(cfg.M, color="0.4", ls=":", lw=0.7); axs[0, 0].axhline(cfg.m, color="0.4", ls=":", lw=0.7)
     axs[0, 0].set_ylabel(r"$q(z)$")
     axs[0, 1].plot(zm, a["slopes"], **pl.style(1)); axs[0, 1].set_ylabel(r"$\dot q(z)$")
-    axs[1, 0].plot(Zc[1:-1], a["lam_dens"][1:-1], **pl.style(2)); axs[1, 0].set_ylabel(r"$\lambda/\Delta$")
+    axs[1, 0].plot(Zc[1:-1], a["lam_dens"][1:-1], **pl.style(2)); axs[1, 0].set_ylabel(r"$\vartheta/\Delta$")
     axs[1, 1].plot(Zc, a["g"], **pl.style(3)); axs[1, 1].set_ylabel(r"$g=G/\kappa$")
     for ax in axs[1]:
         ax.set_xlabel(r"$z$")

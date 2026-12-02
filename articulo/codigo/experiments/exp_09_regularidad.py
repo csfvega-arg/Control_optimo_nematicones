@@ -222,6 +222,49 @@ def part_a(out, quick, log):
     return rows
 
 
+def part_a_windows(out, quick, log):
+    """Sensitivity of the zero crossing to the fit window (3, 4, 5, 6 inactive cells) and the resolution of the test (g*Delta/2, case (a))."""
+    nest = (25, 50) if quick else NCS
+    N = 32 if quick else 64
+    res = {"windows": {}, "g_delta_half": []}
+    for ncell in (3, 4, 5, 6):
+        for kind, case in (("a", CASE_A), ("b", CASE_B)):
+            for nc in nest:
+                q = load_q(out, kind, nc, quick)
+                if q is None:
+                    continue
+                runs_ = contact_runs(q, case["M"], case["m"])
+                contact_nodes = set()
+                for _, i0, i1 in runs_:
+                    contact_nodes.update(range(i0, i1 + 1))
+                xs, ends = [], []
+                for bound, i0, i1 in runs_:
+                    for side, c in (("left", i0), ("right", i1)):
+                        nodes = range(c - ncell, c) if side == "left" else range(c + 1, c + ncell + 1)
+                        if min(nodes) < 0 or max(nodes) > nc or any(n in contact_nodes for n in nodes):
+                            continue
+                        fit = end_fit(q, nc, c, side, ncell=ncell)
+                        if fit is None:
+                            continue
+                        xs.append(fit["x0"])
+                        ends.append(dict(bound=bound, side=side, node=int(c), x0=fit["x0"], abs_a=abs(fit["a"])))
+                res["windows"][f"{ncell}|{kind}|{nc}"] = dict(window_cells=ncell, case=kind, nc=nc, n_ends=len(xs), max_abs_crossing=float(np.max(np.abs(xs))) if xs else None, ends=ends)
+                log(f"E9(a) windows: {ncell} cells, case {kind}, nc={nc}: {len(xs)} ends enter, max |zero crossing| = {np.max(np.abs(xs)) if xs else float('nan'):.3f} cells")
+    for nc in nest:
+        q = load_q(out, "a", nc, quick)
+        if q is None:
+            continue
+        prob = E3.make_case(CASE_A, N, nc=nc, nz=4 * nc)
+        D = prob.mesh.Delta
+        g = prob.adjoint_G(q)[:: 2 * prob.mesh.r] / prob.cfg.kappa
+        for bound, i0, i1 in contact_runs(q, CASE_A["M"], CASE_A["m"]):
+            for side, c, nb in (("left", i0, i0 - 1), ("right", i1, i1 + 1)):
+                res["g_delta_half"].append(dict(case="a", nc=nc, side=side, contact_node=int(c), neighbour_node=int(nb), g=float(g[nb]), Delta=D, g_delta_over_2=float(abs(g[nb]) * D / 2)))
+                log(f"E9(a) test sensitivity, case a nc={nc} {side} end: g at the neighbouring inactive node {nb} = {g[nb]:.2f}; g*Delta/2 = {abs(g[nb]) * D / 2:.3f} (units of qdot)")
+    io.save_json(out / "part_a_ventanas.json", res)
+    return res
+
+
 def part_b(out, quick, log):
     rows = []
     nest = (25, 50) if quick else NCS
@@ -317,6 +360,7 @@ def main(quick=False, stage="all", force=False):
     if stage in ("assemble", "all"):
         solver_report(out, quick, log)
         part_a(out, quick, log)
+        part_a_windows(out, quick, log)
         part_b(out, quick, log)
         part_c(out, quick, log)
         io.save_params(out, dict(experiment=NAME, quick=quick, N=64, nz="4 nc", ncs=NCS, case_a=CASE_A, case_b=CASE_B, solver_b="lbfgsb warm-started from the previous mesh (rtol 1e-9, budget 800)",

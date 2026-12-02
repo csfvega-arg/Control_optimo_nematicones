@@ -22,7 +22,7 @@
   },
   "solver_b": "lbfgsb warm-started from the previous mesh (rtol 1e-9, budget 800)",
   "solver_c": "lbfgsb warm-started (rtol 1e-8, budget 400) unless an E8/E1/E2 solution is reused",
-  "wall_s": 17.22407767000027,
+  "wall_s": 21.623018992,
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",

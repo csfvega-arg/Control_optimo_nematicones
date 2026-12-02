@@ -93,7 +93,7 @@ from where we obtain
 	\hat{\psi}(\xi, z)= - \frac{\hat{\nuevo{\varrho}}(\xi, z)}{\nu \sigma(\xi) +q(z)}.
 \end{align}
 
-\subsection{Coupled systems}
+\subsection{Coupled systems}\label{sec:coupled}
 
 We now want to solve numerically coupled \nuevo{Schr\"odinger--elliptic} systems of the type \eqref{eq: cond_1er_orden_directo} and \eqref{eq: cond_1er_orden_adjunto}. We consider the general form
 \begin{align} \label{eq: acoplado_general}
@@ -133,23 +133,7 @@ For the backward costate system \eqref{eq: cond_1er_orden_adjunto}, \nuevo{which
 	V(\boldsymbol{x},z) = \bar{v}(\boldsymbol{x},\zeta - z) \, , \Psi(\boldsymbol{x},z) = \psi(\boldsymbol{x},\zeta - z),
 \end{align*}
 where $\bar{v}$ is the conjugate.
-Thus
-\begin{align*}
- i \, V_{z}(z) + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} V(z)
- & = -i \, \bar{v}_{z}(\zeta - z) + \frac{1}{2} \nabla_{\boldsymbol{x}}^{2} \bar{v}(\zeta - z) \\
- & = \bar{\Gamma}(\zeta - z, v(\zeta - z), \psi(\zeta - z)) = \bar{\Gamma}(\zeta - z, \bar{V}(z), \Psi(z)) \\
- & = \tilde{\Gamma}(z, V(z), \Psi(z)),
-\end{align*}
-where $\tilde{\Gamma}(z, V, \Psi) = \bar{\Gamma}(\zeta - z, \bar{V}, \Psi)$. Moreover,
-\begin{align*}
-\nu \nabla_{\boldsymbol{x}}^{2}\Psi(z) - q(\zeta - z) \, \Psi(z)
- & = \nu \nabla_{\boldsymbol{x}}^{2}\psi(\zeta - z) - q(\zeta - z) \, \psi(\zeta - z) \\
- & = \Omega(\zeta - z, v(\zeta - z)) = \Omega(\zeta - z, \bar{V}(z)).
-\end{align*}
-Defining $\tilde{q}(z) = q(\zeta - z)$ and $\tilde{\Omega}(z, V) = \Omega(\zeta - z, \bar{V})$, we obtain
-\begin{align*}
-\nu  \nabla_{\boldsymbol{x}}^{2}\Psi(z) - \tilde{q}(z) \, \Psi(z) & = \tilde{\Omega}(z, V(z)).
-\end{align*}
+\nuevo{A direct computation, given in Appendix~\ref{app:reversal}, shows that $(V,\Psi)$ solves a system of the form \eqref{eq: acoplado_general}--\eqref{eq: acoplado_general_b} with $q$ replaced by $\tilde q(z)=q(\zeta-z)$ and with the nonlinearities $\tilde\Gamma(z,V,\Psi)=\bar\Gamma(\zeta-z,\bar V,\Psi)$ and $\tilde\Omega(z,V)=\Omega(\zeta-z,\bar V)$.}
 Using the same technique as for the forward system, we solve the system for the variables $V$ and $\Psi$, with initial condition $V(0)=\bar{v}(\zeta)$. This yields the solution of the backward costate system \eqref{eq: cond_1er_orden_adjunto}, corresponding to arrow (2) in Figure \ref{fig: 4flechas}.
 \nuevo{For the costate system \eqref{eq:gamma-omega-adjoint} the transformed nonlinearities are
 \[
@@ -207,7 +191,7 @@ with the composite Simpson rule on each control cell (on which $G\varphi_{j}$ is
 \end{equation}
 with $\mathbf{w}=\mathbf{q}-\frac{1}{2\kappa}\mathbf{s}$, that is, the Galerkin discretization of the obstacle problem \eqref{eq: variacional} with $\int g\varphi_{j}$ replaced by $b_{j}/\kappa$. Its optimality conditions are the discrete version of \eqref{eq:kkt}--\eqref{eq:ncp}: with $\mathbf{f}=K_{FF}\mathbf{w}_{F}-K_{FD}(\mathbf{q}_{D}-\mathbf{w}_{D})$ ($D$ the prescribed nodes),
 \[
-   K_{FF}\mathbf{r}_{F}+\boldsymbol{\lambda}=\mathbf{f},\qquad \boldsymbol{\lambda}=\max\{0,\boldsymbol{\lambda}+c(\mathbf{r}_{F}-M)\}+\min\{0,\boldsymbol{\lambda}+c(\mathbf{r}_{F}-m)\} .
+   K_{FF}\mathbf{r}_{F}+\boldsymbol{\vartheta}=\mathbf{f},\qquad \boldsymbol{\vartheta}=\max\{0,\boldsymbol{\vartheta}+c(\mathbf{r}_{F}-M)\}+\min\{0,\boldsymbol{\vartheta}+c(\mathbf{r}_{F}-m)\} .
 \]
 We solve this system with the primal--dual active set method \cite{BergouniouxItoKunisch1999,HintermullerItoKunisch2002}, Algorithm~\ref{alg:pdas}, which can be interpreted as a semismooth Newton method \cite{HintermullerItoKunisch2002}. In all our computations it terminated after finitely many iterations with the complementarity system satisfied up to round-off (Section~\ref{sec:exp-verification}); each iteration requires the solution of one tridiagonal system, so that the cost of the control update is negligible compared with that of one solution of the state system. When no bound is active the first iteration returns the solution $\mathbf{r}_{F}=K_{FF}^{-1}\mathbf{f}$ of the linear two-point boundary value problem.
 \end{nuevobloque}
@@ -215,12 +199,12 @@ We solve this system with the primal--dual active set method \cite{BergouniouxIt
 \begin{algorithm}[t]
 \caption{\nuevo{Primal--dual active set method for the discrete obstacle problem \eqref{eq:qp}.}}\label{alg:pdas}
 \colornuevo
-\KwData{$K_{FF}$, $\mathbf{f}$, bounds $m<M$, $c>0$, initial guess $\mathbf{r}$, $\boldsymbol{\lambda}$}
+\KwData{$K_{FF}$, $\mathbf{f}$, bounds $m<M$, $c>0$, initial guess $\mathbf{r}$, $\boldsymbol{\vartheta}$}
 \Repeat{$\mathcal{S}^{+}$ and $\mathcal{S}^{-}$ do not change}{
-  $\mathcal{S}^{+}\leftarrow\{j:\lambda_{j}+c(r_{j}-M)>0\}$,\quad $\mathcal{S}^{-}\leftarrow\{j:\lambda_{j}+c(r_{j}-m)<0\}$,\quad $\mathcal{I}\leftarrow F\setminus(\mathcal{S}^{+}\cup\mathcal{S}^{-})$\;
+  $\mathcal{S}^{+}\leftarrow\{j:\vartheta_{j}+c(r_{j}-M)>0\}$,\quad $\mathcal{S}^{-}\leftarrow\{j:\vartheta_{j}+c(r_{j}-m)<0\}$,\quad $\mathcal{I}\leftarrow F\setminus(\mathcal{S}^{+}\cup\mathcal{S}^{-})$\;
   $r_{j}\leftarrow M$ for $j\in\mathcal{S}^{+}$,\quad $r_{j}\leftarrow m$ for $j\in\mathcal{S}^{-}$\;
   solve the tridiagonal system $K_{\mathcal{I}\mathcal{I}}\,\mathbf{r}_{\mathcal{I}}=\mathbf{f}_{\mathcal{I}}-K_{\mathcal{I}\mathcal{S}}\,\mathbf{r}_{\mathcal{S}}$, $\mathcal{S}=\mathcal{S}^{+}\cup\mathcal{S}^{-}$\;
-  $\boldsymbol{\lambda}\leftarrow\mathbf{f}-K_{FF}\mathbf{r}$ on $\mathcal{S}$,\quad $\boldsymbol{\lambda}\leftarrow0$ on $\mathcal{I}$\;
+  $\boldsymbol{\vartheta}\leftarrow\mathbf{f}-K_{FF}\mathbf{r}$ on $\mathcal{S}$,\quad $\boldsymbol{\vartheta}\leftarrow0$ on $\mathcal{I}$\;
 }
 \end{algorithm}
 

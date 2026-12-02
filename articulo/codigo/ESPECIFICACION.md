@@ -1,5 +1,12 @@
 # Especificación del código (la escribe el matemático del Grupo 1)
 
+> **Nota (versión final).** Este documento es la especificación de diseño *inicial* que se entregó al programador
+> antes de escribir el código. Algunos parámetros que menciona (por ejemplo cajas, resoluciones `N = 256` o
+> listas de experimentos) cambiaron después. Lo vigente es lo que hace el código y lo que documentan
+> `README.md`, `NOTAS_PROGRAMADOR.md`, `../resultados/RESUMEN_RESULTADOS.md` y los `params.json` de cada
+> experimento.
+
+
 Este documento fija **qué** tiene que calcular el paquete de `articulo/codigo/` y **cómo** se discretiza.
 Es la referencia para el programador y para quien revise el código. Si algo de aquí resulta
 impracticable, se anota en `articulo/codigo/NOTAS_PROGRAMADOR.md` y se avisa; no se cambia en silencio.

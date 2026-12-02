@@ -133,13 +133,13 @@ so that $0\in\mathcal{A}(q)$ (and $\zeta\in\mathcal{A}(q)$ if $\Qg=\Qadz$) for e
 
 \begin{nuevobloque}
 \begin{remark}[Complementarity system]\label{rem:kkt}
-By Theorem~\ref{th: C1+C2}, the function $\lambda:=\ddot q^{*}+g=g\,\chi_{[0,\zeta]\setminus\mathcal{A}(q^{*})}\in L^{\infty}(0,\zeta)$ is a Lagrange multiplier for the bound constraints: $q^{*}$ is characterized by
+By Theorem~\ref{th: C1+C2}, the function $\vartheta:=\ddot q^{*}+g=g\,\chi_{[0,\zeta]\setminus\mathcal{A}(q^{*})}\in L^{\infty}(0,\zeta)$ is a Lagrange multiplier for the bound constraints: $q^{*}$ is characterized by
 \begin{equation}\label{eq:kkt}
-  -\ddot q^{*}+\lambda=g\ \text{ a.e. in }(0,\zeta),\qquad \lambda\ge0\ \text{on }\{q^{*}=M\},\quad \lambda\le0\ \text{on }\{q^{*}=m\},\quad \lambda=0\ \text{on }\mathcal{A}(q^{*}),
+  -\ddot q^{*}+\vartheta=g\ \text{ a.e. in }(0,\zeta),\qquad \vartheta\ge0\ \text{on }\{q^{*}=M\},\quad \vartheta\le0\ \text{on }\{q^{*}=m\},\quad \vartheta=0\ \text{on }\mathcal{A}(q^{*}),
 \end{equation}
 together with $q^{*}(0)=q_{0}$ and $\dot q^{*}(\zeta)=0$ (if $\Qg=\Qad$) or $q^{*}(\zeta)=q_{\zeta}$ (if $\Qg=\Qadz$). Equivalently, for any $c>0$,
 \begin{equation}\label{eq:ncp}
-   \lambda=\max\{0,\lambda+c\,(q^{*}-M)\}+\min\{0,\lambda+c\,(q^{*}-m)\}\quad\text{a.e. in }(0,\zeta),
+   \vartheta=\max\{0,\vartheta+c\,(q^{*}-M)\}+\min\{0,\vartheta+c\,(q^{*}-m)\}\quad\text{a.e. in }(0,\zeta),
 \end{equation}
 which is the reformulation used by the primal--dual active set method of Section~\ref{sec:method} \cite{HintermullerItoKunisch2002}. The regularity $W^{2,\infty}$ is the optimal one for obstacle problems \cite{BrezisStampacchia1968,KinderlehrerStampacchia2000}: in general $\ddot q^{*}$ jumps across the free boundary $\partial\mathcal{A}(q^{*})$. Statement (iv) says that the optimal control cannot leave a bound and return to a bound unless $g$ changes sign in between, and that it can rest on the upper (lower) bound only where $g\ge0$ ($g\le0$).
 \end{remark}

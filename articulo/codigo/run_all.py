@@ -28,7 +28,8 @@ def run(cmd: list[str]) -> int:
 # experiments that read the cached results of others (E5 reads the E4 selection; E6/E8 reuse E1/E2 solves)
 DEPS = {"exp_05_convergencia.py": ["exp_04_fisico.py"], "exp_06_metodos.py": ["exp_01_gemelo.py", "exp_02_kappa.py"],
         "exp_08_libre.py": ["exp_01_gemelo.py", "exp_02_kappa.py"],
-        "exp_09_regularidad.py": ["exp_03_restricciones.py", "exp_08_libre.py"], "exp_10_continuacion.py": ["exp_01_gemelo.py"]}
+        "exp_09_regularidad.py": ["exp_03_restricciones.py", "exp_08_libre.py"], "exp_10_continuacion.py": ["exp_01_gemelo.py"],
+        "exp_07b_mumax.py": ["exp_07_barrido.py"]}
 
 
 def run_parallel(scripts, jobs, quick):
