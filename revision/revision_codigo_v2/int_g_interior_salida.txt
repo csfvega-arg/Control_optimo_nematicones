@@ -1,0 +1,6 @@
+nc=100: intervalo inactivo [0.900,1.550] (entre M y m)  int g = +0.0831  int|g| = 2.636  max|g| en el = 7.74  Delta*max|g| = 0.387
+        g en los extremos del intervalo: g(0.900)=+7.084, g(1.550)=-7.740; pendientes q' en las celdas vecinas: -0.1925 (sale de M), -0.2903 (entra a m)
+nc=200: intervalo inactivo [0.900,1.575] (entre M y m)  int g = -0.1002  int|g| = 2.817  max|g| en el = 8.06  Delta*max|g| = 0.202
+        g en los extremos del intervalo: g(0.900)=+7.054, g(1.575)=-8.064; pendientes q' en las celdas vecinas: -0.1051 (sale de M), -0.0174 (entra a m)
+nc=400: intervalo inactivo [0.900,1.562] (entre M y m)  int g = -0.0038  int|g| = 2.715  max|g| en el = 7.87  Delta*max|g| = 0.098
+        g en los extremos del intervalo: g(0.900)=+7.045, g(1.562)=-7.873; pendientes q' en las celdas vecinas: -0.0635 (sale de M), -0.0647 (entra a m)

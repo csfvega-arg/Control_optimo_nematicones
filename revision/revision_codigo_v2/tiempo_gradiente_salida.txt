@@ -1,0 +1,2 @@
+N=64, nz=400, nc=100: value_and_grad = 0.16 s (mediana de 3; maquina sin otras cargas)
+N=128, nz=400, nc=100: value_and_grad = 0.61 s (mediana de 3; maquina sin otras cargas)

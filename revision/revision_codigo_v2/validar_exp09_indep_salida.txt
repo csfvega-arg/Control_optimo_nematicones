@@ -1,0 +1,26 @@
+=== (a) extremos de contacto: cruce por cero (celdas) y |q'| extrapolado en el nodo de contacto: MIO vs G1 ===
+  caso a nc=100 M-left  nodo   3: x0 mio=-0.443 G1=-0.443 | |q'|(nodo) mio=8.3876e+00 G1=8.3875e+00 | max|q'| mio=39.48
+  caso a nc=100 M-right nodo  97: x0 mio=+0.381 G1=+0.381 | |q'|(nodo) mio=6.8057e+00 G1=6.8056e+00 | max|q'| mio=39.48
+  caso a nc=200 M-left  nodo   5: x0 mio=+0.106 G1=+0.106 | |q'|(nodo) mio=9.3382e-01 G1=9.3382e-01 | max|q'| mio=44.73
+  caso a nc=200 M-right nodo 195: x0 mio=-0.276 G1=-0.276 | |q'|(nodo) mio=2.2754e+00 G1=2.2754e+00 | max|q'| mio=44.73
+  caso a nc=400 M-left  nodo  10: x0 mio=+0.299 G1=+0.299 | |q'|(nodo) mio=1.2596e+00 G1=1.2596e+00 | max|q'| mio=47.90
+  caso a nc=400 M-right nodo 389: x0 mio=+0.342 G1=+0.342 | |q'|(nodo) mio=1.3318e+00 G1=1.3318e+00 | max|q'| mio=47.90
+  caso b nc=100 M-left  nodo   4: x0 mio=-0.018 G1=-0.018 | |q'|(nodo) mio=1.3267e-02 G1=1.3264e-02 | max|q'| mio=4.86
+  caso b nc=100 M-right nodo  18: x0 mio=-0.167 G1=-0.167 | |q'|(nodo) mio=5.0004e-02 G1=5.0001e-02 | max|q'| mio=4.86
+  caso b nc=100 m-left  nodo  31: x0 mio=+0.466 G1=+0.466 | |q'|(nodo) mio=1.4459e-01 G1=1.4459e-01 | max|q'| mio=4.86
+  caso b nc=100 m-right nodo 98: <3 celdas (n/a); G1 available=False
+  caso b nc=200 M-left  nodo   8: x0 mio=-0.006 G1=-0.006 | |q'|(nodo) mio=2.1544e-03 G1=2.1572e-03 | max|q'| mio=5.77
+  caso b nc=200 M-right nodo  36: x0 mio=-0.151 G1=-0.151 | |q'|(nodo) mio=2.4696e-02 G1=2.4689e-02 | max|q'| mio=5.77
+  caso b nc=200 m-left  nodo  63: x0 mio=-0.397 G1=-0.397 | |q'|(nodo) mio=7.3825e-02 G1=7.3829e-02 | max|q'| mio=5.77
+  caso b nc=200 m-right nodo 196: x0 mio=+0.386 G1=+0.386 | |q'|(nodo) mio=7.1971e-01 G1=7.1971e-01 | max|q'| mio=5.77
+  caso b nc=400 M-left  nodo  16: x0 mio=+0.007 G1=+0.007 | |q'|(nodo) mio=1.3564e-03 G1=1.3407e-03 | max|q'| mio=6.18
+  caso b nc=400 M-right nodo  72: x0 mio=-0.251 G1=-0.251 | |q'|(nodo) mio=2.1321e-02 G1=2.1314e-02 | max|q'| mio=6.18
+  caso b nc=400 m-left  nodo 125: x0 mio=+0.189 G1=+0.189 | |q'|(nodo) mio=1.7875e-02 G1=1.7879e-02 | max|q'| mio=6.18
+  caso b nc=400 m-right nodo 393: x0 mio=-0.188 G1=-0.188 | |q'|(nodo) mio=1.7534e-01 G1=1.7533e-01 | max|q'| mio=6.18
+--> 17 extremos; max |x0| (mio) = 0.466 celdas; max diferencia de x0 con el G1 = 0.000 celdas
+
+=== (c) q'(zeta) extrapolada, gemelo kappa=1e-3, extremo libre vs fijo: MIO vs G1 ===
+  libre nc=100: lin mio=-1.2727e-03 G1=-1.2741e-03 | quad mio=+3.3550e-05 G1=+3.4697e-05 | max|q'| mio=0.322 G1=0.322 | q(zeta) mio=4.38738 | nfev=192 (106s) CONVERGENCE: RELATIVE REDUCTION OF F <= 
+  libre nc=200: lin mio=-3.1277e-04 G1=-3.1257e-04 | quad mio=+5.9836e-06 G1=+5.9684e-06 | max|q'| mio=0.326 G1=0.326 | q(zeta) mio=4.38732 | nfev=110 (113s) CONVERGENCE: RELATIVE REDUCTION OF F <= 
+  fijo  nc=100: lin mio=+1.0826e+00 G1=+1.0826e+00 | quad mio=+1.0841e+00 G1=+1.0841e+00 | max|q'| mio=1.058 G1=1.058 | q(zeta) mio=5.00000 | nfev=190 (151s) CONVERGENCE: RELATIVE REDUCTION OF F <= 
+  fijo  nc=200: lin mio=+1.0835e+00 G1=+1.0835e+00 | quad mio=+1.0838e+00 G1=+1.0838e+00 | max|q'| mio=1.071 G1=1.071 | q(zeta) mio=5.00000 | nfev=159 (220s) CONVERGENCE: RELATIVE REDUCTION OF F <= 

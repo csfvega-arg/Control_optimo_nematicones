@@ -1,0 +1,11 @@
+......................................................                   [100%]
+============================= slowest 8 durations ==============================
+3.46s call     tests/test_optim.py::test_armijo_warm_start_is_default_and_cheaper
+2.92s call     tests/test_optim.py::test_rho_and_relative_stopping_rule
+2.38s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.01-free]
+2.37s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-fixed]
+2.36s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.01-fixed]
+2.34s call     tests/test_gradient.py::test_gradient_vs_finite_differences[0.0-free]
+2.33s call     tests/test_gradient.py::test_gradient_rough_control[fixed]
+2.31s call     tests/test_obstacle.py::test_lie_trotter_stopping_criterion
+54 passed in 40.10s

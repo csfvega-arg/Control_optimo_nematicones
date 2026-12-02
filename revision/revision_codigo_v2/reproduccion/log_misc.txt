@@ -1,0 +1,114 @@
+=== E1 (quick=False, cases=None, assemble_only=True) ===
+GN spectrum: N=64; gradient of T at q_ref: ||g||_inf = 0.00e+00 (T(q_ref)=0); eps = (0.001, 0.0005, 0.00025)
+  eps=0.001: symmetry defect 1.27e-08
+  eps=0.0005: symmetry defect 6.43e-09
+  eps=0.00025: symmetry defect 4.84e-09
+GN spectrum (R2 = Richardson of 5e-4, 2.5e-4): 1.534e+02, 2.412e-02, 1.796e-04, 4.135e-05, 1.978e-07, 1.077e-07, 2.182e-09, 4.548e-10, 1.389e-10, 5.395e-12
+GN spectrum: R1 vs R2 relative difference (first 10): 3.1e-11, 2.4e-11, 2.4e-09, 4.0e-09, 3.4e-09, 3.1e-08, 2.5e-07, 2.7e-06, 5.0e-06, 1.2e-04
+GN spectrum: reliable eigenvalues (R1, R2 agree within 10 %): k = 1..15; noise level estimate (tail |R1-R2|) = 3.11e-16
+[cache] solve_N64_k1e-02: loaded
+E1 N=64 kappa=0.01: best=spg_H1 J=5.5647e-03 (J(q_ref)=2.8060e-02, J(5)=4.2198e+00) T=2.375e-03 kappa|qdot|^2=3.190e-03 rho=9.68e-09 relL2err=0.678 inf err=0.627 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-03: loaded
+E1 N=64 kappa=0.001: best=lbfgsb J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.10e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-04: loaded
+E1 N=64 kappa=0.0001: best=spg_H1 J=1.3172e-04 (J(q_ref)=2.8060e-04, J(5)=4.2198e+00) T=2.802e-05 kappa|qdot|^2=1.037e-04 rho=1.24e-09 relL2err=0.514 inf err=0.470 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N64_k1e-05: loaded
+E1 N=64 kappa=1e-05: best=lbfgsb J=2.3163e-05 (J(q_ref)=2.8060e-05, J(5)=4.2198e+00) T=3.592e-06 kappa|qdot|^2=1.957e-05 rho=4.54e-07 relL2err=0.246 inf err=0.237 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+[cache] solve_N128_k1e-03: loaded
+E1 N=128 kappa=0.001: best=spg_H1 J=9.5142e-04 (J(q_ref)=2.8060e-03, J(5)=4.2198e+00) T=1.086e-04 kappa|qdot|^2=8.428e-04 rho=1.13e-08 relL2err=0.537 inf err=0.471 T<=kappa|qdot_ref|^2: True  |qdot|<=|qdot_ref|: True
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+E1 GN: kappa=0.01: reliable modes with mu_k > 2 kappa: 2 (of 15 reliable); mu_k/(2 kappa), k<=4: 7669.378, 1.206, 0.009, 0.002
+E1 GN: kappa=0.001: reliable modes with mu_k > 2 kappa: 2 (of 15 reliable); mu_k/(2 kappa), k<=4: 76693.781, 12.062, 0.090, 0.021
+E1 GN: kappa=0.0001: reliable modes with mu_k > 2 kappa: 2 (of 15 reliable); mu_k/(2 kappa), k<=4: 766937.813, 120.620, 0.898, 0.207
+E1 GN: kappa=1e-05: reliable modes with mu_k > 2 kappa: 4 (of 15 reliable); mu_k/(2 kappa), k<=4: 7669378.129, 1206.195, 8.980, 2.068
+=== E2 (quick=False, cases=None) ===
+[cache] solve_a_1e-01: loaded
+E2 target a: T0 = T(q==5) = 397.379993 (T0/|u1|^2 = 5.3947e-01); |u1|^2 = 736.6176
+E2 target a kappa=0.1: best=spg_H1 J=1.0477e+00 T=8.7529e-03 T/|u1|^2=1.188e-05 |qdot|^2=1.0389e+01 rho/rho0=5.9e-08 q in [5.000,8.000] solver diff inf=4.02e-06
+[cache] solve_a_3e-02: loaded
+E2 target a kappa=0.03: best=spg_H1 J=3.1811e-01 T=4.3839e-03 T/|u1|^2=5.951e-06 |qdot|^2=1.0458e+01 rho/rho0=1.2e-07 q in [5.000,8.000] solver diff inf=3.75e-06
+[cache] solve_a_1e-02: loaded
+E2 target a kappa=0.01: best=spg_H1 J=1.0868e-01 T=3.7451e-03 T/|u1|^2=5.084e-06 |qdot|^2=1.0493e+01 rho/rho0=9.9e-07 q in [5.000,8.000] solver diff inf=1.01e-05
+[cache] solve_a_3e-03: loaded
+E2 target a kappa=0.003: best=spg_H1 J=3.5007e-02 T=3.1770e-03 T/|u1|^2=4.313e-06 |qdot|^2=1.0610e+01 rho/rho0=3.0e-07 q in [5.000,7.947] solver diff inf=4.53e-06
+[cache] solve_a_1e-03: loaded
+E2 target a kappa=0.001: best=lbfgsb J=1.3486e-02 T=2.3771e-03 T/|u1|^2=3.227e-06 |qdot|^2=1.1109e+01 rho/rho0=8.3e-07 q in [5.000,7.788] solver diff inf=4.36e-06
+[cache] solve_a_3e-04: loaded
+E2 target a kappa=0.0003: best=spg_H1 J=5.2812e-03 T=1.3635e-03 T/|u1|^2=1.851e-06 |qdot|^2=1.3059e+01 rho/rho0=6.4e-08 q in [5.000,7.519] solver diff inf=8.70e-07
+[cache] solve_a_1e-04: loaded
+E2 target a kappa=0.0001: best=lbfgsb J=2.3754e-03 T=6.6115e-04 T/|u1|^2=8.975e-07 |qdot|^2=1.7142e+01 rho/rho0=1.9e-05 q in [5.000,7.394] solver diff inf=9.48e-06
+[cache] solve_a_1e-05: loaded
+E2 target a kappa=1e-05: best=lbfgsb J=4.2607e-04 T=9.3228e-05 T/|u1|^2=1.266e-07 |qdot|^2=3.3284e+01 rho/rho0=4.0e-04 q in [5.000,7.494] solver diff inf=1.20e+00
+[cache] solve_b_1e-01: loaded
+E2 target b: T0 = T(q==5) = 14.856262 (T0/|u1|^2 = 2.0168e-02); |u1|^2 = 736.6176
+E2 target b kappa=0.1: best=spg_H1 J=1.3011e+01 T=1.2315e+01 T/|u1|^2=1.672e-02 |qdot|^2=6.9534e+00 rho/rho0=2.2e-07 q in [4.000,6.308] solver diff inf=1.10e-06
+[cache] solve_b_3e-02: loaded
+E2 target b kappa=0.03: best=spg_H1 J=1.2215e+01 T=1.1583e+01 T/|u1|^2=1.572e-02 |qdot|^2=2.1082e+01 rho/rho0=3.6e-07 q in [4.000,7.406] solver diff inf=9.81e-07
+[cache] solve_b_1e-02: loaded
+E2 target b kappa=0.01: best=spg_H1 J=1.1589e+01 T=1.1141e+01 T/|u1|^2=1.512e-02 |qdot|^2=4.4822e+01 rho/rho0=3.4e-08 q in [4.000,8.000] solver diff inf=1.42e-06
+[cache] solve_b_3e-03: loaded
+E2 target b kappa=0.003: best=lbfgsb J=1.1190e+01 T=1.0953e+01 T/|u1|^2=1.487e-02 |qdot|^2=7.8944e+01 rho/rho0=1.1e-06 q in [4.000,8.000] solver diff inf=9.77e-07
+[cache] solve_b_1e-03: loaded
+E2 target b kappa=0.001: best=lbfgsb J=1.0989e+01 T=1.0857e+01 T/|u1|^2=1.474e-02 |qdot|^2=1.3210e+02 rho/rho0=3.2e-07 q in [4.000,8.000] solver diff inf=2.98e-07
+[cache] solve_b_3e-04: loaded
+E2 target b kappa=0.0003: best=lbfgsb J=1.0875e+01 T=1.0809e+01 T/|u1|^2=1.467e-02 |qdot|^2=2.2003e+02 rho/rho0=1.1e-03 q in [4.000,8.000] solver diff inf=9.39e-04
+[cache] solve_b_1e-04: loaded
+E2 target b kappa=0.0001: best=lbfgsb J=1.0821e+01 T=1.0787e+01 T/|u1|^2=1.464e-02 |qdot|^2=3.3408e+02 rho/rho0=2.6e-03 q in [4.000,8.000] solver diff inf=2.37e-01
+[cache] solve_b_1e-05: loaded
+E2 target b kappa=1e-05: best=lbfgsb J=1.0782e+01 T=1.0777e+01 T/|u1|^2=1.463e-02 |qdot|^2=5.0247e+02 rho/rho0=1.1e-01 q in [4.000,8.000] solver diff inf=4.36e-03
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+=== E5 part=vi item=None quick=False ===
+E5(vi) Gaussian nu=20 a=1.9916: R=20 (N=64) q=4.2: w_rms(zeta)=2.05086292, peak=5.56313212
+E5(vi) Gaussian nu=20 a=1.9916: R=20 (N=64) q=5.0: w_rms(zeta)=2.12132209, peak=5.17577496
+E5(vi) Gaussian nu=20 a=1.9916: R=20 (N=64) q=7.0: w_rms(zeta)=2.26093186, peak=4.48584673
+E5(vi) Gaussian nu=20 a=1.9916: R=30 (N=96) q=4.2: w_rms(zeta)=2.05086288, peak=5.56313230
+E5(vi) Gaussian nu=20 a=1.9916: R=30 (N=96) q=5.0: w_rms(zeta)=2.12132208, peak=5.17577501
+E5(vi) Gaussian nu=20 a=1.9916: R=30 (N=96) q=7.0: w_rms(zeta)=2.26093186, peak=4.48584673
+E5(vi) Gaussian nu=20 a=1.9916: R=40 (N=128) q=4.2: w_rms(zeta)=2.05086288, peak=5.56313230
+E5(vi) Gaussian nu=20 a=1.9916: R=40 (N=128) q=5.0: w_rms(zeta)=2.12132208, peak=5.17577501
+E5(vi) Gaussian nu=20 a=1.9916: R=40 (N=128) q=7.0: w_rms(zeta)=2.26093186, peak=4.48584673
+E5(vi) q=4.2: max relative difference of w_rms among R = 2.222e-08
+E5(vi) q=5.0: max relative difference of w_rms among R = 5.219e-09
+E5(vi) q=7.0: max relative difference of w_rms among R = 2.177e-10

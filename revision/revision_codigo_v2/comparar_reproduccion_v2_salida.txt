@@ -1,0 +1,155 @@
+exp_09_regularidad
+  exp_09_regularidad/b_nc100.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/b_nc200.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/b_nc400.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/c1_fixed_nc200.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/c1_fixed_nc400.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/c1_free_nc400.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/c2_fixed_nc200.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/c2_fixed_nc400.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/part_a.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/part_b.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/part_c.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/solver_report.json: IDENTICO (sin tiempos de pared)
+  exp_09_regularidad/b_nc100.npz: max|diff| = 0
+  exp_09_regularidad/b_nc200.npz: max|diff| = 0
+  exp_09_regularidad/b_nc400.npz: max|diff| = 0
+  exp_09_regularidad/c1_fixed_nc200.npz: max|diff| = 0
+  exp_09_regularidad/c1_fixed_nc400.npz: max|diff| = 0
+  exp_09_regularidad/c1_free_nc400.npz: max|diff| = 0
+  exp_09_regularidad/c2_fixed_nc200.npz: max|diff| = 0
+  exp_09_regularidad/c2_fixed_nc400.npz: max|diff| = 0
+exp_10_continuacion
+  exp_10_continuacion/kappa_1e-05.json: IDENTICO (sin tiempos de pared)
+  exp_10_continuacion/kappa_1e-06.json: IDENTICO (sin tiempos de pared)
+  exp_10_continuacion/kappa_1e-07.json: IDENTICO (sin tiempos de pared)
+  exp_10_continuacion/summary.json: IDENTICO (sin tiempos de pared)
+  exp_10_continuacion/controls.npz: max|diff| = 0
+  exp_10_continuacion/kappa_1e-05.npz: max|diff| = 0
+  exp_10_continuacion/kappa_1e-06.npz: max|diff| = 0
+  exp_10_continuacion/kappa_1e-07.npz: max|diff| = 0
+exp_07_barrido
+  exp_07_barrido/armijo_plain_1e-01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_1e-02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_1e-03.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_1e00.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_1e01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_1e02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_1e03.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_3e-01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_3e-02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_3e00.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_3e01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_3e02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_k50.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_k65.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_k80.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_1e-01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_1e-02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_1e-03.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_1e00.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_1e01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_1e02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_1e03.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_3e-01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_3e-02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_3e00.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_3e01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_3e02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_k50.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_k65.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_warm_k80.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/summary.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_1e-01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_1e-02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_1e-03.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_1e00.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_1e01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_1e02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_1e03.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_3e-01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_3e-02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_3e00.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_3e01.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_3e02.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_k50.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_k65.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/sweep_k80.json: IDENTICO (sin tiempos de pared)
+  exp_07_barrido/armijo_plain_1e-01.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_1e-02.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_1e-03.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_1e00.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_1e01.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_1e02.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_1e03.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_3e-01.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_3e-02.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_3e00.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_3e01.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_3e02.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_k50.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_k65.npz: max|diff| = 0
+  exp_07_barrido/armijo_plain_k80.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_1e-01.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_1e-02.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_1e-03.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_1e00.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_1e01.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_1e02.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_1e03.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_3e-01.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_3e-02.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_3e00.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_3e01.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_3e02.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_k50.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_k65.npz: max|diff| = 0
+  exp_07_barrido/armijo_warm_k80.npz: max|diff| = 0
+  exp_07_barrido/sweep_1e-01.npz: max|diff| = 0
+  exp_07_barrido/sweep_1e-02.npz: max|diff| = 0
+  exp_07_barrido/sweep_1e-03.npz: max|diff| = 0
+  exp_07_barrido/sweep_1e00.npz: max|diff| = 0
+  exp_07_barrido/sweep_1e01.npz: max|diff| = 0
+  exp_07_barrido/sweep_1e02.npz: max|diff| = 0
+  exp_07_barrido/sweep_1e03.npz: max|diff| = 0
+  exp_07_barrido/sweep_3e-01.npz: max|diff| = 0
+  exp_07_barrido/sweep_3e-02.npz: max|diff| = 0
+  exp_07_barrido/sweep_3e00.npz: max|diff| = 0
+  exp_07_barrido/sweep_3e01.npz: max|diff| = 0
+  exp_07_barrido/sweep_3e02.npz: max|diff| = 0
+  exp_07_barrido/sweep_k50.npz: max|diff| = 0
+  exp_07_barrido/sweep_k65.npz: max|diff| = 0
+  exp_07_barrido/sweep_k80.npz: max|diff| = 0
+  exp_01_gemelo/gn_spectrum.json: DIFIERE
+  exp_02_kappa/T0.json: IDENTICO (sin tiempos de pared)
+  exp_05_convergencia/part_vi.json: IDENTICO (sin tiempos de pared)
+  exp_00_verificacion/J_vs_nz.json: IDENTICO (sin tiempos de pared)
+tablas e*.tex
+  e0_arrow4_closed_form.tex: IDENTICA
+  e0_directional_derivative.tex: IDENTICA
+  e0_lie_trotter_error.tex: IDENTICA
+  e0_lie_trotter_stop.tex: IDENTICA
+  e0_mass_residual.tex: IDENTICA
+  e10_continuacion.tex: IDENTICA
+  e1_gn_modes.tex: IDENTICA
+  e1_recovery.tex: IDENTICA
+  e1_solvers.tex: IDENTICA
+  e2_a.tex: IDENTICA
+  e2_b.tex: IDENTICA
+  e3_contact.tex: IDENTICA
+  e3_interior_integral.tex: IDENTICA
+  e3_refinement.tex: IDENTICA
+  e4_targets.tex: IDENTICA
+  e5_box.tex: IDENTICA
+  e5_configs.tex: IDENTICA
+  e5_gradient_nz.tex: IDENTICA
+  e5_mesh_independence.tex: IDENTICA
+  e5_state_N.tex: IDENTICA
+  e6_methods.tex: IDENTICA
+  e7_sweep.tex: IDENTICA
+  e8_end_slope.tex: IDENTICA
+  e8_free_end.tex: IDENTICA
+  e9_contacto_C1.tex: IDENTICA
+  e9_extremo_libre.tex: IDENTICA
+  e9_int_g.tex: IDENTICA
+NOTA: gn_spectrum.json 'DIFIERE' solo por la clave heredada mu_old_eps2e-3 (borre el archivo para forzar el recalculo; todas las demas claves son identicas).

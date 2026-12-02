@@ -1,0 +1,70 @@
+[OK] J(q_ref)/J(q): factor entre 1.2 y 5: [5.04, 2.95, 2.13, 1.21, 2.95]
+[OK] J(q_ref)/kappa = 2.81: 2.8060481347641972
+[OK] T entre 2.4e-3 y 3.6e-6: [0.002374601829622704, 0.00010858893056327773, 2.8017126541676185e-05, 3.5923651866278346e-06, 0.00010858849635243806]
+[OK] T/|u1|^2 entre 3e-6 y 5e-9 (|u1|^2=736.6): [3.223733138233375e-06, 1.4741912919261164e-07, 3.8035740621336115e-08, 4.876955181411668e-09, 1.4741853971278585e-07]
+[OK] kappa>=1e-4: diff SPG-LB < 3e-6: [1.7277023456330198e-06, 1.1384426121807678e-06, 2.758241993028321e-06, 1.2835511480346895e-06]
+[OK] kappa>=1e-4: e_rel entre 0.5 y 0.7: [0.6784650405295115, 0.5369761722077975, 0.5142656637709135, 0.5369766694511996]
+[OK] continuacion e_rel = 0.25, 0.11, 0.074: [0.246, 0.112, 0.074]
+[OK] gradientes 1035, 1461, 1502: [1035, 1461, 1502]
+[OK] T/|u1|^2 final 2e-12: 2.246e-12
+[OK] |qdot| 1.02 -> 1.64; ref 1.68: (1.018325022403155, 1.6440550210005298, 1.6751263041228257)
+[OK] proj grad < 2e-8 (kappa=1e-7): 1.40e-08
+     (rho/rho0 de la continuacion, relativo al arranque de cada kappa: ['9.83e-07', '2.15e-03', '4.85e-03', '2.41e-01'] )
+[OK] T(q=5) blanco (a) = 397.4 ; (b) = 14.86: (397.37999264533875, 14.856262367963907)
+[OK] (a) T/|u1|^2 <= 1.2e-5 para todo kappa: 1.188e-05
+[OK] (b) T/|u1|^2 ~ 1.46e-2 y > 70 % de T0/|u1|^2: (0.014630314370998137, 0.725414402326378)
+[OK] (b) T de 12.3 (k=1e-1) a 10.9 (1e-3); |qdot|^2 de 7 a 132: (12.31536359594069, 10.856980414107495, 6.953424241423027, 132.10103663587367)
+     (b) kappa=1e-5: {'spg_H1': ('J=1.078197e+01', 'rho/rho0=3.56e-09'), 'lbfgsb': ('J=1.078197e+01', 'rho/rho0=1.13e-01')} diff_inf 0.004359785760652102
+--- Regla de marcas (O3b): rho/rho0 del control mostrado, re-derivado de los JSON, vs celda de la tabla
+   exp_01_gemelo/solve_N128_k1e-03.json     control mostrado=lbfgsb  rho/rho0=4.6e-07 marca='' diff=1.3e-06
+   exp_01_gemelo/solve_N64_k1e-02.json      control mostrado=spg_H1  rho/rho0=7.7e-08 marca='' diff=1.7e-06
+   exp_01_gemelo/solve_N64_k1e-03.json      control mostrado=spg_H1  rho/rho0=7.8e-07 marca='' diff=1.1e-06
+   exp_01_gemelo/solve_N64_k1e-04.json      control mostrado=spg_H1  rho/rho0=9.8e-07 marca='' diff=2.8e-06
+   exp_01_gemelo/solve_N64_k1e-05.json      control mostrado=lbfgsb  rho/rho0=3.6e-03 marca='**' diff=1.2e-02
+   exp_02_kappa/solve_a_1e-01.json          control mostrado=spg_H1  rho/rho0=5.9e-08 marca='' diff=4.0e-06
+   exp_02_kappa/solve_a_1e-02.json          control mostrado=lbfgsb  rho/rho0=9.7e-07 marca='' diff=1.0e-05
+   exp_02_kappa/solve_a_1e-03.json          control mostrado=lbfgsb  rho/rho0=8.3e-07 marca='' diff=4.4e-06
+   exp_02_kappa/solve_a_1e-04.json          control mostrado=spg_H1  rho/rho0=5.7e-06 marca='' diff=9.5e-06
+   exp_02_kappa/solve_a_1e-05.json          control mostrado=lbfgsb  rho/rho0=4.0e-04 marca='**' diff=1.2e+00
+   exp_02_kappa/solve_a_3e-02.json          control mostrado=spg_H1  rho/rho0=1.2e-07 marca='' diff=3.8e-06
+   exp_02_kappa/solve_a_3e-03.json          control mostrado=spg_H1  rho/rho0=3.0e-07 marca='' diff=4.5e-06
+   exp_02_kappa/solve_a_3e-04.json          control mostrado=spg_H1  rho/rho0=6.4e-08 marca='' diff=8.7e-07
+   exp_02_kappa/solve_b_1e-01.json          control mostrado=spg_H1  rho/rho0=2.2e-07 marca='' diff=1.1e-06
+   exp_02_kappa/solve_b_1e-02.json          control mostrado=spg_H1  rho/rho0=3.4e-08 marca='' diff=1.4e-06
+   exp_02_kappa/solve_b_1e-03.json          control mostrado=lbfgsb  rho/rho0=3.2e-07 marca='' diff=3.0e-07
+   exp_02_kappa/solve_b_1e-04.json          control mostrado=lbfgsb  rho/rho0=2.6e-03 marca='**' diff=2.4e-01
+   exp_02_kappa/solve_b_1e-05.json          control mostrado=spg_H1  rho/rho0=3.6e-09 marca='' diff=4.4e-03
+   exp_02_kappa/solve_b_3e-02.json          control mostrado=spg_H1  rho/rho0=3.6e-07 marca='' diff=9.8e-07
+   exp_02_kappa/solve_b_3e-03.json          control mostrado=spg_H1  rho/rho0=6.8e-07 marca='' diff=9.8e-07
+   exp_02_kappa/solve_b_3e-04.json          control mostrado=spg_H1  rho/rho0=6.2e-07 marca='' diff=9.4e-04
+   exp_04_fisico/solve_n3_1e-03.json        control mostrado=spg_H1  rho/rho0=8.2e-07 marca='' diff=3.7e-07
+   exp_04_fisico/solve_n3_1e-04.json        control mostrado=spg_H1  rho/rho0=2.7e-07 marca='' diff=1.1e-06
+   exp_04_fisico/solve_w10_1e-03.json       control mostrado=spg_H1  rho/rho0=7.8e-08 marca='' diff=2.3e-06
+   exp_04_fisico/solve_w10_1e-04.json       control mostrado=spg_H1  rho/rho0=4.2e-07 marca='' diff=4.7e-06
+   exp_04_fisico/solve_w3_1e-03.json        control mostrado=lbfgsb  rho/rho0=9.8e-07 marca='' diff=2.5e-06
+   exp_04_fisico/solve_w3_1e-04.json        control mostrado=lbfgsb  rho/rho0=9.8e-07 marca='*' diff=4.7e-01
+--- 7.8 extremo libre
+[OK] razon lineal ~4 (cada vez que Delta se divide por 2): [4.08, 4.03, 4.03, 4.02]
+[REVISAR] razon cuadratica entre 4.6 y 5.8 (texto): [5.813, 5.098, 4.838, 4.536]
+[OK] extremo libre <= 0.4 % de max|qdot| en la malla gruesa: ['0.396%', '0.127%']
+[OK] extremo fijo: |qdot extrapolada| ~ max|qdot| (no decrece): [1.024, 1.012, 1.006, 1.013, 1.008, 1.004]
+[OK] 17 extremos con ajuste; max |x0| <= 0.47 celdas: (17, 0.46626179398593975)
+[OK] caso (a): valor ajustado en el nodo 8.4 -> 1.3 (max sobre los 2 extremos): [8.39, 2.28, 1.33]
+[OK] caso (b): 0.14 -> 0.02 (3 extremos comunes): [0.1446, 0.0738, 0.0213]
+[OK] caso (b) extremo extra: 0.72 y 0.18: [0.72, 0.18]
+     monotonia por extremo (|q'_fit| en el nodo, mallas 100,200,400): {('a', 'M', 'left'): ['8.39', '0.934', '1.26'], ('a', 'M', 'right'): ['6.81', '2.28', '1.33'], ('b', 'M', 'left'): ['0.0133', '0.00216', '0.00134'], ('b', 'M', 'right'): ['0.05', '0.0247', '0.0213'], ('b', 'm', 'left'): ['0.145', '0.0738', '0.0179'], ('b', 'm'
+[OK] int g = +0.084, -0.100, -0.004; int|g|~2.7: [(0.0837, 2.63), (-0.1, 2.82), (-0.0038, 2.71)]
+[OK] |int g| < resolucion Delta(|g_l|+|g_r|): [True, True, True]
+     solver_report (calidad de las soluciones de E9):
+       {'case': 'a', 'nc': 100, 'rho_abs': '7.57e-07', 'pg_inf': '3.32e-06', 'rho_over_rho0_warm': '6.65e-07', 'stop': 'SPG-H1 (E3 refinement)', 'grads': 8}
+       {'case': 'a', 'nc': 200, 'rho_abs': '8.50e-08', 'pg_inf': '4.50e-07', 'rho_over_rho0_warm': '6.77e-08', 'stop': 'SPG-H1 (E3 refinement)', 'grads': 8}
+       {'case': 'a', 'nc': 400, 'rho_abs': '2.84e-07', 'pg_inf': '1.36e-06', 'rho_over_rho0_warm': '2.22e-07', 'stop': 'SPG-H1 (E3 refinement)', 'grads': 8}
+       {'case': 'b', 'nc': 100, 'rho_abs': '3.33e-09', 'pg_inf': '2.31e-09', 'rho_over_rho0_warm': '1.00e+00', 'stop': 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH', 'grads': 13}
+       {'case': 'b', 'nc': 200, 'rho_abs': '1.57e-10', 'pg_inf': '3.54e-10', 'rho_over_rho0_warm': '7.57e-07', 'stop': 'CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH', 'grads': 60}
+       {'case': 'b', 'nc': 400, 'rho_abs': '4.24e-09', 'pg_inf': '2.58e-09', 'rho_over_rho0_warm': '6.16e-05', 'stop': 'ABNORMAL: ', 'grads': 93}
+[OK] 2*kappa*c entre 128 y 132 (kappa=1000,300,100,80): [128.47, 129.48, 131.34, 131.82]
+[OK] converge para kappa>=80; no converge <=65: {100.0: True, 80.0: True, 65.0: False, 50.0: False}
+[OK] eta_k (Alg. 1) = 1 si converge; entre 0.75 y 0.016 si no: (0.015625, 0.75, [1.0, 1.0, 1.0, 1.0])
+     n_iter de la tabla: {1000.0: 13, 300.0: 59, 100.0: 59, 80.0: 399, 65.0: 399, 50.0: 399, 30.0: 59, 10.0: 59, 3.0: 59, 1.0: 59, 0.3: 59, 0.1: 59, 0.03: 59, 0.01: 59, 0.001: 59}
+[OK] error relativo de J con nz=400 vs 3200 = 5e-7: 5.031e-07
+[OK] ancho del haz gaussiano igual en R=20,30,40 hasta 2e-8: [2.2224716326487874e-08, 5.2190737070245805e-09, 2.1771830158015304e-10]

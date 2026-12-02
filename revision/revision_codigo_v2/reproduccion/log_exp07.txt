@@ -1,0 +1,69 @@
+=== E7s quick=False: N=64, 60 iterations ===
+[cache] sweep_1e03
+[cache] armijo_plain_1e03
+[cache] armijo_warm_1e03
+E7s kappa=1000: rho 1.405e+01 -> 0.000e+00 (min 0.000e+00); iterations to rho<=1e-6 rho0: 6; contraction(last <=10 above round-off) = 0.0642 (x 2 kappa = 128.47); J increases = 0/13 updates; J 1.486e+01 -> 1.481e+01; Armijo median eta: plain 1 (min 1), warm start 1 (min 1); converged to 1e-6: True
+[cache] sweep_3e02
+[cache] armijo_plain_3e02
+[cache] armijo_warm_3e02
+E7s kappa=300: rho 1.405e+01 -> 1.011e-11 (min 6.741e-12); iterations to rho<=1e-6 rho0: 10; contraction(last <=10 above round-off) = 0.2158 (x 2 kappa = 129.48); J increases = 0/59 updates; J 1.486e+01 -> 1.472e+01; Armijo median eta: plain 1 (min 1), warm start 1 (min 1); converged to 1e-6: True
+[cache] sweep_1e02
+[cache] armijo_plain_1e02
+[cache] armijo_warm_1e02
+E7s kappa=100: rho 1.405e+01 -> 2.355e-10 (min 2.355e-10); iterations to rho<=1e-6 rho0: 33; contraction(last <=10 above round-off) = 0.6567 (x 2 kappa = 131.34); J increases = 1/59 updates; J 1.486e+01 -> 1.456e+01; Armijo median eta: plain 1 (min 1), warm start 1 (min 1); converged to 1e-6: True
+sweep_k80: J=1.451453e+01 T=1.433e+01 rho=9.253e-12 (rho/rho0=6.59e-13) solves=400/400 increases=1 time=227s stop=max_iter
+armijo_plain_k80: J=1.451453e+01 T=1.433e+01 rho=1.515e-04 (rho/rho0=1.08e-05) solves=60/60 increases=0 time=38s stop=max_iter
+armijo_warm_k80: J=1.451453e+01 T=1.433e+01 rho=1.515e-04 (rho/rho0=1.08e-05) solves=60/60 increases=0 time=40s stop=max_iter
+E7s kappa=80: rho 1.405e+01 -> 9.253e-12 (min 8.335e-12); iterations to rho<=1e-6 rho0: 72; contraction(last <=10 above round-off) = 0.8239 (x 2 kappa = 131.82); J increases = 1/399 updates; J 1.486e+01 -> 1.451e+01; Armijo median eta: plain 1 (min 1), warm start 1 (min 1); converged to 1e-6: True
+sweep_k65: J=7.038839e+01 T=3.988e+01 rho=1.836e+02 (rho/rho0=1.31e+01) solves=400/400 increases=213 time=205s stop=max_iter
+armijo_plain_k65: J=1.447506e+01 T=1.428e+01 rho=2.305e-07 (rho/rho0=1.64e-08) solves=1166/60 increases=0 time=343s stop=max_iter
+armijo_warm_k65: J=1.447506e+01 T=1.428e+01 rho=2.305e-07 (rho/rho0=1.64e-08) solves=136/60 increases=0 time=46s stop=max_iter
+E7s kappa=65: rho 1.405e+01 -> 1.836e+02 (min 1.405e+01); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 130.00); J increases = 213/399 updates; J 1.486e+01 -> 7.039e+01; Armijo median eta: plain 0.75 (min 0.5), warm start 0.75 (min 0.5); converged to 1e-6: False
+sweep_k50: J=1.742919e+02 T=1.056e+02 rho=3.110e+02 (rho/rho0=2.21e+01) solves=400/400 increases=205 time=187s stop=max_iter
+armijo_plain_k50: J=1.442531e+01 T=1.424e+01 rho=2.579e-08 (rho/rho0=1.84e-09) solves=883/60 increases=0 time=267s stop=max_iter
+armijo_warm_k50: J=1.442531e+01 T=1.424e+01 rho=3.088e-08 (rho/rho0=2.20e-09) solves=135/60 increases=0 time=49s stop=max_iter
+E7s kappa=50: rho 1.405e+01 -> 3.110e+02 (min 1.405e+01); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 100.00); J increases = 205/399 updates; J 1.486e+01 -> 1.743e+02; Armijo median eta: plain 0.5 (min 0.5), warm start 0.5 (min 0.5); converged to 1e-6: False
+[cache] sweep_3e01
+[cache] armijo_plain_3e01
+[cache] armijo_warm_3e01
+E7s kappa=30: rho 1.405e+01 -> 2.748e+02 (min 1.405e+01); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 60.00); J increases = 31/59 updates; J 1.486e+01 -> 1.930e+02; Armijo median eta: plain 0.5 (min 0.5), warm start 0.5 (min 0.5); converged to 1e-6: False
+[cache] sweep_1e01
+[cache] armijo_plain_1e01
+[cache] armijo_warm_1e01
+E7s kappa=10: rho 1.405e+01 -> 1.238e+02 (min 1.405e+01); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 20.00); J increases = 30/59 updates; J 1.486e+01 -> 1.966e+02; Armijo median eta: plain 0.25 (min 0.25), warm start 0.25 (min 0.25); converged to 1e-6: False
+[cache] sweep_3e00
+[cache] armijo_plain_3e00
+[cache] armijo_warm_3e00
+E7s kappa=3: rho 7.637e+00 -> 5.086e+01 (min 7.637e+00); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 6.00); J increases = 30/59 updates; J 1.486e+01 -> 1.966e+02; Armijo median eta: plain 0.0625 (min 0.0625), warm start 0.0625 (min 0.0625); converged to 1e-6: False
+[cache] sweep_1e00
+[cache] armijo_plain_1e00
+[cache] armijo_warm_1e00
+E7s kappa=1: rho 3.359e+00 -> 2.247e+01 (min 3.359e+00); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 2.00); J increases = 30/59 updates; J 1.486e+01 -> 1.964e+02; Armijo median eta: plain 0.03125 (min 0.0156), warm start 0.03125 (min 0.0156); converged to 1e-6: False
+[cache] sweep_3e-01
+[cache] armijo_plain_3e-01
+[cache] armijo_warm_3e-01
+E7s kappa=0.3: rho 1.364e+00 -> 9.100e+00 (min 1.364e+00); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 0.60); J increases = 30/59 updates; J 1.486e+01 -> 1.960e+02; Armijo median eta: plain 0.01562 (min 0.00781), warm start 0.01562 (min 0.00781); converged to 1e-6: False
+[cache] sweep_1e-01
+[cache] armijo_plain_1e-01
+[cache] armijo_warm_1e-01
+E7s kappa=0.1: rho 5.991e-01 -> 4.016e+00 (min 5.991e-01); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 0.20); J increases = 30/59 updates; J 1.486e+01 -> 1.957e+02; Armijo median eta: plain 0.01562 (min 0.00391), warm start 0.01562 (min 0.00391); converged to 1e-6: False
+[cache] sweep_3e-02
+[cache] armijo_plain_3e-02
+[cache] armijo_warm_3e-02
+E7s kappa=0.03: rho 2.420e-01 -> 1.518e+00 (min 2.420e-01); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 0.06); J increases = 30/59 updates; J 1.486e+01 -> 1.929e+02; Armijo median eta: plain 0.01562 (min 0.00391), warm start 0.01562 (min 0.00781); converged to 1e-6: False
+[cache] sweep_1e-02
+[cache] armijo_plain_1e-02
+[cache] armijo_warm_1e-02
+E7s kappa=0.01: rho 1.033e-01 -> 5.060e-01 (min 1.033e-01); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 0.02); J increases = 30/59 updates; J 1.486e+01 -> 1.921e+02; Armijo median eta: plain 0.03125 (min 0.00391), warm start 0.01562 (min 0.00781); converged to 1e-6: False
+[cache] sweep_1e-03
+[cache] armijo_plain_1e-03
+[cache] armijo_warm_1e-03
+E7s kappa=0.001: rho 1.265e-02 -> 5.060e-02 (min 1.265e-02); iterations to rho<=1e-6 rho0: -1; contraction(last <=10 above round-off) = 1.0000 (x 2 kappa = 0.00); J increases = 30/59 updates; J 1.486e+01 -> 1.918e+02; Armijo median eta: plain 0.0625 (min 0.00195), warm start 0.01562 (min 0.00781); converged to 1e-6: False
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp

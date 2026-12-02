@@ -1,0 +1,133 @@
+E0 verification (quick=False); config: {'N': 128, 'R': 20.0, 'zeta': 5.0, 'nu': 200.0, 'nz': 400, 'nc': 100, 'q0': 5.0, 'qzeta': 5.0, 'm': 4.0, 'M': 8.0, 'kappa': 0.0, 'bc': 'free', 'workers': 1}
+[pair1] direction $\sin(\pi z/\zeta)$: FD(1e-4)=+26.4376659585  FD(1e-3)=+26.4376519568  corrected=+26.4376663661 (rel.err 1.54e-08)  AMOP44=+64.91024004 (rel.err 1.46e+00)  AMOP38=+1.13536579 (rel.err 9.57e-01)
+[pair1] direction $(z/\zeta)^2$: FD(1e-4)=+15.0635929463  FD(1e-3)=+15.0635892261  corrected=+15.0635932431 (rel.err 1.97e-08)  AMOP44=+19.99912932 (rel.err 3.28e-01)  AMOP38=+1.54254592 (rel.err 8.98e-01)
+[pair1] direction random smooth: FD(1e-4)=+5.5182902214  FD(1e-3)=+5.5182898387  corrected=+5.5182903217 (rel.err 1.82e-08)  AMOP44=+9.05029236 (rel.err 6.40e-01)  AMOP38=+0.38991944 (rel.err 9.29e-01)
+[pair2] direction $\sin(\pi z/\zeta)$: FD(1e-4)=+7.1386666515  FD(1e-3)=+7.1386522734  corrected=+7.1386666971 (rel.err 6.40e-09)  AMOP44=+39.76257342 (rel.err 4.57e+00)  AMOP38=+0.45115548 (rel.err 9.37e-01)
+[pair2] direction $z(1-z/\zeta)\cos(2\pi z/\zeta)$: FD(1e-4)=-0.5562413562  FD(1e-3)=-0.5562413204  corrected=-0.5562413459 (rel.err 1.85e-08)  AMOP44=-3.08124457 (rel.err 4.54e+00)  AMOP38=-0.12560696 (rel.err 7.74e-01)
+Taylor slope: corrected 2.000 (eps in [1.0e-06, 1.0e-02]), AMOP(44d,f) 0.999
+   eps=1.00e-01  R_corrected=1.460e+00  R_amop44=3.846e+00
+   eps=3.16e-02  R_corrected=1.495e-01  R_amop44=1.529e+00
+   eps=1.00e-02  R_corrected=1.506e-02  R_amop44=5.156e-01
+   eps=3.16e-03  R_corrected=1.509e-03  R_amop44=1.663e-01
+   eps=1.00e-03  R_corrected=1.510e-04  R_amop44=5.292e-02
+   eps=3.16e-04  R_corrected=1.511e-05  R_amop44=1.677e-02
+   eps=1.00e-04  R_corrected=1.511e-06  R_amop44=5.305e-03
+   eps=3.16e-05  R_corrected=1.511e-07  R_amop44=1.678e-03
+   eps=1.00e-05  R_corrected=1.511e-08  R_amop44=5.307e-04
+   eps=3.16e-06  R_corrected=1.510e-09  R_amop44=1.678e-04
+   eps=1.00e-06  R_corrected=1.509e-10  R_amop44=5.307e-05
+   eps=3.16e-07  R_corrected=1.500e-11  R_amop44=1.678e-05
+   eps=1.00e-07  R_corrected=1.449e-12  R_amop44=5.307e-06
+   eps=3.16e-08  R_corrected=9.290e-14  R_amop44=1.678e-06
+   eps=1.00e-08  R_corrected=9.883e-14  R_amop44=5.307e-07
+   eps=3.16e-09  R_corrected=2.683e-13  R_amop44=1.678e-07
+   eps=1.00e-09  R_corrected=8.707e-14  R_amop44=5.307e-08
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+Taylor_pair2 slope: corrected 2.000 (eps in [1.0e-06, 1.0e-02]), AMOP(44d,f) 0.999
+   eps=1.00e-01  R_corrected=1.405e+00  R_amop44=3.116e+00
+   eps=3.16e-02  R_corrected=1.435e-01  R_amop44=1.286e+00
+   eps=1.00e-02  R_corrected=1.445e-02  R_amop44=4.376e-01
+   eps=3.16e-03  R_corrected=1.448e-03  R_amop44=1.415e-01
+   eps=1.00e-03  R_corrected=1.449e-04  R_amop44=4.506e-02
+   eps=3.16e-04  R_corrected=1.449e-05  R_amop44=1.428e-02
+   eps=1.00e-04  R_corrected=1.449e-06  R_amop44=4.520e-03
+   eps=3.16e-05  R_corrected=1.449e-07  R_amop44=1.430e-03
+   eps=1.00e-05  R_corrected=1.449e-08  R_amop44=4.521e-04
+   eps=3.16e-06  R_corrected=1.450e-09  R_amop44=1.430e-04
+   eps=1.00e-06  R_corrected=1.451e-10  R_amop44=4.521e-05
+   eps=3.16e-07  R_corrected=1.451e-11  R_amop44=1.430e-05
+   eps=1.00e-07  R_corrected=1.436e-12  R_amop44=4.521e-06
+   eps=3.16e-08  R_corrected=7.542e-14  R_amop44=1.430e-06
+   eps=1.00e-08  R_corrected=6.525e-14  R_amop44=4.521e-07
+   eps=3.16e-09  R_corrected=1.429e-14  R_amop44=1.430e-07
+   eps=1.00e-09  R_corrected=2.136e-14  R_amop44=4.521e-08
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+cross G2 kappa=0.0: nc= 100 nz=  400: adjoint dJ=-1.7761142973  FD(Richardson) of J_h=-1.7761142975 (own consistency 1.3e-10);  Group-2 value -1.776337930: relative difference 1.26e-04
+cross G2 kappa=0.0: nc= 200 nz=  800: adjoint dJ=-1.7762820243  FD(Richardson) of J_h=-1.7762820243 (own consistency 6.8e-12);  Group-2 value -1.776337930: relative difference 3.15e-05
+cross G2 kappa=0.0: nc= 400 nz= 1600: adjoint dJ=-1.7763239545  FD(Richardson) of J_h=-1.7763239545 (own consistency 3.0e-13);  Group-2 value -1.776337930: relative difference 7.87e-06
+cross G2 kappa=0.0: nc= 800 nz= 3200: adjoint dJ=-1.7763344370  FD(Richardson) of J_h=-1.7763344370 (own consistency 5.4e-12);  Group-2 value -1.776337930: relative difference 1.97e-06
+cross G2 kappa=0.0: Delta^2-Richardson (nc=400,800) = -1.7763379311, relative difference to Group 2: 6.37e-10
+cross G2 kappa=0.05: nc= 100 nz=  400: adjoint dJ=-1.7538418021  FD(Richardson) of J_h=-1.7538418024 (own consistency 1.4e-10);  Group-2 value -1.754059631: relative difference 1.24e-04
+cross G2 kappa=0.05: nc= 200 nz=  800: adjoint dJ=-1.7540051759  FD(Richardson) of J_h=-1.7540051759 (own consistency 7.0e-12);  Group-2 value -1.754059631: relative difference 3.10e-05
+cross G2 kappa=0.05: nc= 400 nz= 1600: adjoint dJ=-1.7540460178  FD(Richardson) of J_h=-1.7540460178 (own consistency 5.3e-13);  Group-2 value -1.754059631: relative difference 7.76e-06
+cross G2 kappa=0.05: nc= 800 nz= 3200: adjoint dJ=-1.7540562281  FD(Richardson) of J_h=-1.7540562281 (own consistency 5.4e-12);  Group-2 value -1.754059631: relative difference 1.94e-06
+cross G2 kappa=0.05: Delta^2-Richardson (nc=400,800) = -1.7540596316, relative difference to Group 2: 3.46e-10
+reference solution nz=3200: mass drift 3.464e-14
+   J_h(nz=100) = 4.1927562767 vs J_h(nz=3200) = 4.1932933572: relative error 1.281e-04
+nz=  100 h=0.05000: mass drift(zeta)=6.866e-08 max_n=9.697e-08 elliptic residual=2.653e-13  rel L2 err u(zeta) vs nz=3200: 4.896e-06
+   J_h(nz=200) = 4.1932596527 vs J_h(nz=3200) = 4.1932933572: relative error 8.038e-06
+nz=  200 h=0.02500: mass drift(zeta)=4.045e-09 max_n=5.936e-09 elliptic residual=2.543e-13  rel L2 err u(zeta) vs nz=3200: 3.072e-07
+   J_h(nz=400) = 4.1932912475 vs J_h(nz=3200) = 4.1932933572: relative error 5.031e-07
+nz=  400 h=0.01250: mass drift(zeta)=2.442e-10 max_n=3.665e-10 elliptic residual=2.476e-13  rel L2 err u(zeta) vs nz=3200: 1.923e-08
+   J_h(nz=800) = 4.1932932257 vs J_h(nz=3200) = 4.1932933572: relative error 3.135e-08
+nz=  800 h=0.00625: mass drift(zeta)=1.495e-11 max_n=2.273e-11 elliptic residual=2.555e-13  rel L2 err u(zeta) vs nz=3200: 1.198e-09
+   J_h(nz=1600) = 4.1932933494 vs J_h(nz=3200) = 4.1932933572: relative error 1.847e-09
+nz= 1600 h=0.00313: mass drift(zeta)=8.982e-13 max_n=1.397e-12 elliptic residual=2.485e-13  rel L2 err u(zeta) vs nz=3200: 7.059e-11
+J_h relative error vs nz_ref: nz=100: 1.28e-04, nz=200: 8.04e-06, nz=400: 5.03e-07, nz=800: 3.14e-08, nz=1600: 1.85e-09
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+arrow4 bc=fixed no contact      c=+0.20: L2 errors ['1.13e-14', '6.07e-14', '1.10e-13', '1.63e-13', '2.04e-13', '1.91e-12']  fitted order nan  PDAS its [1, 1, 1, 1, 1, 1]  max KKT 8.9e-16
+arrow4 bc=fixed contact at $M$  c=+2.00: L2 errors ['4.63e-03', '1.14e-03', '3.41e-04', '5.39e-05', '3.18e-05', '6.91e-07']  fitted order 2.33  PDAS its [7, 12, 23, 43, 85, 167]  max KKT 1.8e-15
+arrow4 bc=fixed contact at $m$  c=-1.50: L2 errors ['1.20e-03', '1.29e-03', '1.50e-05', '1.47e-05', '1.46e-05', '1.57e-06']  fitted order 1.92  PDAS its [6, 11, 19, 36, 71, 141]  max KKT 8.9e-16
+arrow4 bc=free  no contact      c=+0.20: L2 errors ['6.21e-14', '2.61e-13', '2.51e-13', '1.82e-13', '8.27e-13', '1.35e-11']  fitted order nan  PDAS its [1, 1, 1, 1, 1, 1]  max KKT 1.8e-15
+arrow4 bc=free  contact at $M$  c=+2.00: L2 errors ['3.28e-03', '8.07e-04', '2.41e-04', '3.81e-05', '2.25e-05', '4.88e-07']  fitted order 2.33  PDAS its [9, 15, 30, 58, 116, 229]  max KKT 1.8e-15
+arrow4 bc=free  contact at $m$  c=-1.50: L2 errors ['8.51e-04', '9.12e-04', '1.06e-05', '1.04e-05', '1.03e-05', '1.11e-06']  fitted order 1.92  PDAS its [7, 12, 22, 42, 83, 165]  max KKT 8.9e-16
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+DST nc=25: |tridiagonal - DST(discrete)|_inf=1.15e-14   |DST(continuous eigs) - closed form|_inf=7.16e-04
+DST nc=50: |tridiagonal - DST(discrete)|_inf=3.46e-14   |DST(continuous eigs) - closed form|_inf=1.79e-04
+DST nc=100: |tridiagonal - DST(discrete)|_inf=8.79e-14   |DST(continuous eigs) - closed form|_inf=4.47e-05
+DST nc=200: |tridiagonal - DST(discrete)|_inf=1.09e-13   |DST(continuous eigs) - closed form|_inf=1.12e-05
+DST nc=400: |tridiagonal - DST(discrete)|_inf=1.30e-13   |DST(continuous eigs) - closed form|_inf=2.80e-06
+DST nc=800: |tridiagonal - DST(discrete)|_inf=1.45e-12   |DST(continuous eigs) - closed form|_inf=6.99e-07
+DST with continuous eigenvalues (draft formula), fitted order vs closed form: 2.00
+LT stop=diff          dt=0.002: iterations=   2576  residual max|-q''-g|=4.997e-02 (tol/dt=5.00e-02)  max|q-q_spectral|=1.266e-01  max|q-q_exact|=1.266e-01
+LT stop=diff_over_dt  dt=0.002: iterations=  10447  residual max|-q''-g|=9.993e-05 (tol/dt=5.00e-02)  max|q-q_spectral|=2.531e-04  max|q-q_exact|=2.627e-04
+LT stop=diff          dt=0.001: iterations=   3396  residual max|-q''-g|=9.995e-02 (tol/dt=1.00e-01)  max|q-q_spectral|=2.532e-01  max|q-q_exact|=2.532e-01
+LT stop=diff_over_dt  dt=0.001: iterations=  20893  residual max|-q''-g|=9.997e-05 (tol/dt=1.00e-01)  max|q-q_spectral|=2.532e-04  max|q-q_exact|=2.628e-04
+LT stop=diff          dt=0.0005: iterations=   3269  residual max|-q''-g|=2.000e-01 (tol/dt=2.00e-01)  max|q-q_spectral|=5.074e-01  max|q-q_exact|=5.074e-01
+LT stop=diff_over_dt  dt=0.0005: iterations=  41785  residual max|-q''-g|=9.999e-05 (tol/dt=2.00e-01)  max|q-q_spectral|=2.533e-04  max|q-q_exact|=2.628e-04
+contact problem (c=2.0, a=1.7321), nc=256: PDAS error vs closed form = 3.838e-05 (55 iterations)
+LT contact beta=200 dt=0.004: its=1525 conv=True err vs closed form=6.528e-03 err vs PDAS=6.528e-03 bound violation=6.528e-03
+LT contact beta=200 dt=0.002: its=3074 conv=True err vs closed form=8.133e-03 err vs PDAS=8.133e-03 bound violation=8.133e-03
+LT contact beta=200 dt=0.001: its=6143 conv=True err vs closed form=9.033e-03 err vs PDAS=9.033e-03 bound violation=9.033e-03
+LT contact beta=200 dt=0.0005: its=12282 conv=True err vs closed form=9.508e-03 err vs PDAS=9.508e-03 bound violation=9.508e-03
+LT contact beta=1000 dt=0.004: its=1526 conv=True err vs closed form=2.742e-03 err vs PDAS=2.705e-03 bound violation=1.493e-04
+LT contact beta=1000 dt=0.002: its=3051 conv=True err vs closed form=1.440e-03 err vs PDAS=1.402e-03 bound violation=6.261e-04
+LT contact beta=1000 dt=0.001: its=6088 conv=True err vs closed form=1.164e-03 err vs PDAS=1.164e-03 bound violation=1.164e-03
+LT contact beta=1000 dt=0.0005: its=12184 conv=True err vs closed form=1.541e-03 err vs PDAS=1.541e-03 bound violation=1.541e-03
+LT contact beta=5000 dt=0.004: its=1536 conv=True err vs closed form=2.672e-03 err vs PDAS=2.634e-03 bound violation=1.649e-11
+LT contact beta=5000 dt=0.002: its=3046 conv=True err vs closed form=1.135e-03 err vs PDAS=1.097e-03 bound violation=1.816e-07
+LT contact beta=5000 dt=0.001: its=6117 conv=True err vs closed form=5.943e-04 err vs PDAS=5.563e-04 bound violation=1.357e-05
+LT contact beta=5000 dt=0.0005: its=12192 conv=True err vs closed form=2.888e-04 err vs PDAS=2.509e-04 bound violation=8.943e-05
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+timings (s): {'directional': 37.0, 'taylor': 66.4, 'state': 28.6, 'arrow4': 0.6, 'lie_trotter': 6.3, 'total': 138.9}

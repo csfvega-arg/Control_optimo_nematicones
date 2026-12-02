@@ -1,0 +1,4 @@
+ventana de 3 celdas: 17 extremos, max |x0| = 0.466 celdas, mediana 0.251
+ventana de 4 celdas: 15 extremos, max |x0| = 0.643 celdas, mediana 0.212
+ventana de 5 celdas: 13 extremos, max |x0| = 0.918 celdas, mediana 0.244
+ventana de 6 celdas: 11 extremos, max |x0| = 1.340 celdas, mediana 0.271
