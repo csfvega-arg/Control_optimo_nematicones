@@ -60,6 +60,10 @@ Protocolo de optimización de los experimentos: se resuelve siempre con **dos m�
 1e-3) o presupuesto de gradientes (se declara en cada `params.json`); el "óptimo calculado" es el de menor `J` y se
 reporta la discrepancia entre ambos controles.
 
+## Verificación final (Fase 4)
+Tras el último cambio de código: `python -m pytest tests -q` → **54 passed en 34.7 s**; `python run_all.py --quick --skip-tests --jobs 4` → **12 de 12 experimentos OK, 394 s (6 min 34 s)** en 4 núcleos.
+Tiempos de una evaluación costo+gradiente sin carga (1 hilo, nz=400, nc=100): ver `resultados/tiempos_sin_carga.json` (N=64: 0.39 s; N=128: 1.52 s).
+
 ## Tiempos de referencia (1 hilo; N=64 / 128 / 256)
 Un gradiente completo (estado + adjunto, nz=400): 0.41 s / 1.3 s / 7.4 s; un estado solo: 0.24 / 0.97 / 3.9 s.
 La memoria del estado almacenado a N=256 es ~0.7 GB por proceso. Los tiempos reales de cada experimento están en

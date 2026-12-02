@@ -113,3 +113,8 @@ Desvíos respecto de `ESPECIFICACION.md`, dudas y hallazgos. Los números citado
 - El `ρ/ρ0` de las corridas con arranque en caliente (E9(b), E10) es relativo al arranque, no a q≡5; por eso se guarda también el ρ absoluto y la norma del gradiente nodal proyectado.
 - L-BFGS-B en E9(b) nc=400 terminó con `ABNORMAL` (búsqueda lineal) con ρ absoluto 4e-9; en E10 κ=1e-5 y 1e-6 por `ftol`.
 - Los valores de μ_k son Ritz de los primeros 30 modos seno (ver RESUMEN, F3.2).
+
+# Fase 4 (cierre)
+- Nuevos: `exp_07b_mumax.py` (se descubre solo por `run_all.py`, depende de `exp_07_barrido.py`; en `--quick` hace una sola iteración corta con κ=300), `tiempos.py` (solo con `run_all.py --pilot`, al final y sin otros procesos).
+- `exp_09_regularidad.py`: `part_a_windows` (ventanas 3–6 celdas, gΔ/2) → `part_a_ventanas.json`. `exp_03_restricciones.py`: rótulo ϑ/Δ.
+- El tiempo de `--quick` con `--jobs 4` fue 394 s; la medición de tiempos sin carga de `tiempos.py` varía hasta ±10 % entre repeticiones a N=128.

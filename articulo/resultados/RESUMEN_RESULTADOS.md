@@ -323,3 +323,27 @@ El error relativo baja 0.51 → 0.25 → 0.11 → 0.074 con T → 1.7e-9 y ‖q�
 * E10: κ=1e-7 no terminó por criterio de convergencia (presupuesto); κ=1e-5, 1e-6 pararon por `ftol` de L-BFGS-B, con ρ/ρ0 relativo al arranque de 2e-3 y 5e-3.
 * P2: los autovalores son valores de Ritz en 30 modos seno; la regla de fiabilidad pedida (acuerdo R1–R2) controla la truncación de las diferencias finitas y el redondeo, no la truncación de la base.
 * No se repitieron E1–E8 con R=40 (no pedido).
+
+---
+
+# Fase 4 (cierre)
+
+* **μ_max directo** (`exp_07_barrido/mu_max.json`, `exp_07b_mumax.py`): iteración de potencias sobre `K_FF⁻¹[∇T(q+εv)−∇T(q−εv)]/(2ε)` (ε=1e-3, v normalizado en K) en el control al que converge el barrido (problema A, N=64):
+  κ=80: **μ_max = 131.81** (4 iteraciones, cambio relativo final 4.4e-10), umbral μ_max/2 = 65.90, producto observado 2κc = 131.82, contracción predicha μ_max/(2κ) = 0.8238 (observada 0.8239);
+  κ=100: **μ_max = 131.34** (4 it., 6.3e-10), μ_max/2 = 65.67, 2κc observado = 131.34, predicha 0.6567 (observada 0.6567). Es decir, el hessiano de T da el mismo valor que la contracción observada y el umbral lineal 65.7–65.9 queda entre los κ=65 (no converge) y 80 (converge) de F3.3.
+* **Ventanas de ajuste** (`exp_09_regularidad/part_a_ventanas.json`; máx |cruce por cero| en celdas sobre los extremos que entran; n = extremos disponibles; “—” = ninguno disponible):
+
+  | ventana | caso (a) nc=100 / 200 / 400 | caso (b) nc=100 / 200 / 400 |
+  |---|---|---|
+  | 3 celdas | 0.44 (2) / 0.28 (2) / 0.34 (2) | 0.47 (3) / 0.40 (4) / 0.25 (4) |
+  | 4 celdas | — / 0.21 (2) / 0.35 (2) | 0.64 (3) / 0.38 (4) / 0.27 (4) |
+  | 5 celdas | — / 0.11 (2) / 0.36 (2) | 0.92 (2) / 0.33 (3) / 0.29 (4) |
+  | 6 celdas | — / — / 0.38 (2) | 1.34 (2) / 0.32 (3) / 0.32 (4) |
+
+  (se excluyen las ventanas que llegan al borde de Dirichlet o a otro conjunto de contacto). En nc=200 y 400 el cruce queda ≤ 0.40 celdas en todas las ventanas y casos; en (b) nc=100 se supera 0.5 con ventanas de 4–6 celdas (0.64, 0.92, 1.34: la capa tiene pocas celdas y la ventana incluye el tramo curvo).
+  Sensibilidad de la prueba en el caso (a), gΔ/2 en el nodo inactivo vecino al contacto (izq./der.): nc=100: 8.43/7.94; nc=200: 4.24/3.98; nc=400: 2.09/1.94. Comparado con el |q̇| extrapolado de F3.1 (8.39/6.81; 0.93/2.28; 1.26/1.33):
+  a nc=100 el valor extrapolado es ≈ gΔ/2 (la prueba no distingue una q̇ continua de un salto de ese tamaño) y a nc=200 y 400 queda por debajo de gΔ/2 (0.2–0.6 veces).
+* **Tiempos sin carga** (`resultados/tiempos_sin_carga.json`; Xeon 2.10 GHz, 4 núcleos lógicos, python 3.13.18, numpy 2.5.3, scipy 1.18.1; 1 hilo; mediana de 5 tras 1 de calentamiento; carga al empezar 0.64): costo+gradiente N=64: **0.390 s**
+  (estado solo 0.236 s); N=128: **1.524 s** (estado solo 0.906 s; las 5 repeticiones van de 1.43 a 1.74 s).
+* **Símbolo del multiplicador**: el eje de las figuras `e3_case_{a,b}.pdf` ahora dice ϑ/Δ; `tablas/e3_*.tex` y `exp_03_restricciones/summary.json` no cambiaron (verificado con md5).
+* **Verificación final**: pytest 54 passed (34.7 s); `run_all.py --quick --skip-tests --jobs 4`: 12/12 OK, 394 s.

@@ -1,4 +1,4 @@
-# Pendientes para las autoras (versión v1; se actualiza en cada ronda)
+# Pendientes para las autoras (versión final, v3)
 
 Cosas que no se pudieron o no correspondía resolver sin intervención humana.
 
@@ -10,14 +10,16 @@ Cosas que no se pudieron o no correspondía resolver sin intervención humana.
    valor final prescrito, como en el borrador). Los experimentos principales usan el valor prescrito y la
    Sección 7.8 trata el extremo libre. Cambiar cuál se presenta como principal es solo una cuestión de redacción.
 3. **Corrección de AMOP 2024.** En el artículo va como Remark 3.5, sin fe de erratas formal. Decidir si además se
-   envía una corrección a la revista. Afecta a las ecuaciones (38a), (38c), (43a), (43c), (44d), (44f) (y al
-   enunciado de `T*` en la Prop. 4 y a un factor κ en (44g)); el origen es la `i` de más en (39a).
+   envía una corrección a la revista. Las fórmulas de AMOP afectadas son (38a), (38c), (39a), (40)–(42), (43a), (43c), (44d), (44f) y (44g), más el
+   enunciado de `T*` en la Prop. 4 (dice `−2⟨y,θ⟩`; la demostración da `−⟨y,θ⟩`); el origen es la `i` de más en (39a).
 4. **Título.** Es una propuesta: "Optimal Control of Optical Solitons in Nematic Liquid Crystals: Regularity of
    the Optimal Control and a Projected Sobolev Gradient Method".
-5. **Longitud.** En v2 el cuerpo tiene 34 páginas y el total, con apéndices y referencias, 43 (clase `article`,
-   11 pt). El flujo penalizado del borrador, la demostración del lema de la función de corte y las tablas
-   secundarias ya están en apéndices. Si la revista pide menos, los candidatos que quedan son la deducción de la
-   inversión de `z` para el sistema adjunto (§6.2, texto del borrador) y el experimento del haz gaussiano (§7.7).
+5. **Longitud.** En la versión final el cuerpo termina en la página 35 (unas 34.7 páginas con las Declaraciones) y
+   el total, con los apéndices A–E y las referencias, es de 44 páginas (clase `article`, 11 pt). Ya están en
+   apéndices el flujo penalizado del borrador, la demostración del lema de la función de corte, la deducción de
+   la inversión de `z` para el adjunto y las tablas secundarias. El límite de JOTA no se pudo verificar. Si
+   hiciera falta recortar, los candidatos son el experimento del haz gaussiano (§7.7) y las tablas del estudio
+   de convergencia (§7.9 y Apéndice D), o pasar los apéndices a material suplementario.
 
 ## Datos que faltan
 
@@ -40,7 +42,7 @@ Cosas que no se pudieron o no correspondía resolver sin intervención humana.
 9. **Plantilla y normas de JOTA.** No hubo acceso a los sitios de Springer ni a CTAN: el artículo está en clase
    `article` con una disposición equivalente (resumen, palabras clave, MSC 2020, declaraciones, referencias
    numéricas). Antes de enviar: pasar el preámbulo a la plantilla oficial `sn-jnl` y confirmar en las
-   "Submission guidelines" el límite de páginas, la longitud del resumen (hoy unas 245 palabras), la cantidad de
+   "Submission guidelines" el límite de páginas, la longitud del resumen (hoy unas 250 palabras), la cantidad de
    palabras clave (hoy 6), el estilo de citas y las declaraciones obligatorias. Detalle en `NORMAS_JOTA.md`.
 10. **Códigos MSC 2020** (49K20, 49M05, 35Q55, 35J86, 65K10, 78A60): propuestos, sin verificar contra el catálogo.
 
@@ -49,7 +51,11 @@ Cosas que no se pudieron o no correspondía resolver sin intervención humana.
 11. La caja periódica `R = 20` (la de los cuadernos originales) no está convergida respecto del tamaño del
     dominio: el valor óptimo cambia 4.3 % al pasar a `R = 40`. Para resultados cuantitativos del problema en
     todo el plano habría que repetir los experimentos con `R ≥ 30` (cuesta entre 2 y 4 veces más).
-12. Para `κ ≤ 10⁻⁴` varios problemas no alcanzan la tolerancia con métodos de primer orden (marcados con
-    asteriscos). Un método de segundo orden (Newton semisuave) queda como trabajo futuro.
+12. Para `κ ≤ 10⁻⁴` varios problemas no alcanzan la tolerancia con los métodos usados (marcados con asteriscos),
+    y la recuperación de un control conocido es solo parcial aun con continuación en κ (error relativo 0.07 con
+    κ = 10⁻⁷, sin convergencia por criterio). Un método de segundo orden (Newton semisuave) queda como trabajo
+    futuro.
+14. La evidencia numérica del teorema de regularidad (§7.6 y §7.8) es de consistencia en tres mallas, no un
+    estudio de convergencia; su sensibilidad y sus límites están dichos en el texto.
 13. El experimento del haz gaussiano logra solo 18–36 % del cambio de ancho pedido; un funcional adaptado al
     ancho, o celdas más largas, serían variantes naturales.
