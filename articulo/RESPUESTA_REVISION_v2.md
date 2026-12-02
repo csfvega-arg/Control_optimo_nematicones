@@ -107,7 +107,13 @@ version with an Armijo rule".
   de salida citados arriba.
 - Sin TODO ni notas en rojo, salvo el `% TODO` de autoría de `main.tex` y los marcadores "[To be completed by
   the authors]" de financiamiento y dirección del repositorio.
-- Pasada final de estilo: `INFORME_ESTILO_v3.md`. @@ESTILO@@
+- Pasada final de estilo: `INFORME_ESTILO_v3.md`. Compilación de las dos versiones sin errores ni
+  referencias rotas; 7 hallazgos, de los que se aplicaron tres de redacción (orden de palabras en la frase de las
+  Conclusiones; frase de tolerancias y presupuestos del Apéndice E; condiciones de la medición de tiempos). No se
+  aplicó el que objetaba la base de comparación de ρ en la continuación en κ: en `exp_10_continuacion.py` el
+  `rho0` de cada corrida es el valor de ρ en su arranque (7.7·10⁻⁵, 9.6·10⁻⁶ y 1.2·10⁻⁶ para κ = 10⁻⁵, 10⁻⁶,
+  10⁻⁷), como dice el texto. El valor ρ(q≡5) = 3.8·10⁻⁴ del Apéndice E sale de
+  `resultados/exp_03_restricciones/solve_b_N128.json`.
 
 ## Lo que no se pudo cerrar
 
