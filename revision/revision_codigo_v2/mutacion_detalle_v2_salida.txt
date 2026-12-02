@@ -1,0 +1,20 @@
+== M7  Phi: q - s/(2k) -> q - s/k: 2 tests fallan (0 de la suite previa, 2 nuevos)
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_phi_equals_linear_solution_when_bounds_inactive[free]
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_phi_equals_linear_solution_when_bounds_inactive[fixed]
+   ultima linea: 2 failed, 52 passed in 75.09s (0:01:15)
+== M8  grid.py stiffness_banded: esquinas 1/D -> 2/D: 4 tests fallan (0 de la suite previa, 4 nuevos)
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_phi_equals_linear_solution_when_bounds_inactive[free]
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_sobolev_gradient_matches_dense_solve[free]
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_the_two_stiffness_implementations_agree[free]
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_the_two_stiffness_implementations_agree[fixed]
+   ultima linea: 4 failed, 50 passed in 70.28s (0:01:10)
+== M8b obstacle.py _banded_K: esquinas 1/D -> 2/D: 8 tests fallan (5 de la suite previa, 3 nuevos)
+   previo: FAILED tests/test_obstacle.py::test_no_contact_closed_form[free]
+   previo: FAILED tests/test_obstacle.py::test_contact_closed_form_order_two_and_kkt[2.0-4.0-8.0-free]
+   previo: FAILED tests/test_obstacle.py::test_contact_closed_form_order_two_and_kkt[0.5-4.0-5.9-free]
+   previo: FAILED tests/test_obstacle.py::test_pdas_vs_independent_comparators[free]
+   previo: FAILED tests/test_optim.py::test_stationarity_residual_vanishes_when_g_zero
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_phi_equals_linear_solution_when_bounds_inactive[free]
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_the_two_stiffness_implementations_agree[free]
+   NUEVO : FAILED tests/test_stiffness_phi.py::test_the_two_stiffness_implementations_agree[fixed]
+   ultima linea: 8 failed, 46 passed in 67.59s (0:01:07)
