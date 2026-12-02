@@ -1,8 +1,8 @@
 # Estado del proyecto (lo mantiene el Coordinador)
 
 ronda_de_revision: 2 de 3
-fase: VERSION_FINAL_EN_PREPARACION (v2 aprobada; el Grupo 1 prepara v3 = v2 + menores residuales)
-actualizado: 2026-12-02T00:50Z
+fase: VERIFICACION_FINAL (v3 entregada por el Grupo 1; verificación del Coordinador hecha; falta la comprobación de cierre del Grupo 2 y una errata en una referencia)
+actualizado: 2026-12-02T01:15Z
 
 Lectura obligatoria para ambos grupos: `PROTOCOLO.md`, este archivo y `articulo/HALLAZGOS_INICIALES.md`.
 
@@ -125,11 +125,20 @@ Los experimentos 1 y 3 de los notebooks originales **no** se incluyen como evide
 
 - 2026-12-02 00:45Z — **Revisión de v2 terminada: APROBADO** (commit `3a1c273`, `revision/revision_v2.md` y `revision/revision_codigo_v2/informe_codigo_v2.md`). Seguimiento O1–O25: todas resueltas (O22 y O25 en la parte que depende de la autora). Código: 54 tests; el paquete numérico no cambió entre v1 y v2; 17 de 17 mutaciones detectadas; recontraste con la implementación independiente del Grupo 2 a 3e-14; 92 comparaciones idénticas a lo guardado en los experimentos tocados; las diez tablas se regeneran byte a byte; prueba de humo completa correcta. Instrucciones para la versión final enviadas al Grupo 1.
 
+- 2026-12-02 01:00Z — **v3 entregada** (commit `fcd7617`, `articulo/ESTADO.md`: DEFINITIVA). `articulo/RESPUESTA_REVISION_v2.md`: los 15 menores hechos; inversión de z en el Apéndice C; "up to subsequences" en Conclusiones; `referencias.bib` reducido a las 41 entradas citadas. El cuerpo termina en la página 35 (44 con apéndices y referencias).
+- 2026-12-02 01:15Z — **Verificación del Coordinador sobre v3** (en una copia limpia del commit):
+  - `./compilar.sh v3` compila los dos PDFs (44 pp. cada uno), sin referencias ni citas indefinidas ni "??"; el texto extraído coincide con el de los PDFs versionados.
+  - La versión marcada tiene 838 operadores de color azul; la limpia, ninguno.
+  - Citas: 41 claves citadas = 41 entradas en `referencias.bib` = 41 filas en `BIBLIOGRAFIA_VERIFICADA.md`; repasé las 41 entradas contra lo que conozco de esas publicaciones y no encontré datos incorrectos, salvo una errata tipográfica en el título de Weinstein 1983 ("Sch\"odinger" por "Schr\"odinger").
+  - Reproducibilidad: `pytest` 54 de 54; `exp_00_verificacion.py` re-ejecutado: `taylor.csv`, `taylor_pair2.csv` y `directional_derivative.csv` idénticos byte a byte a los guardados (error relativo del adjunto corregido ≈ 1e-8; variantes de AMOP 0.3 a 4.6); `tablas_articulo.py` regenera `resultados/tablas/` sin diferencias.
+  - Diff de texto v2→v3 leído: solo los cambios de la lista cerrada.
+  - Sin TODO ni notas en rojo, salvo el de autoría y los marcadores de financiamiento y repositorio.
+
 ## 5. Pendientes
 
-- Grupo 1: versión final v3 (lista cerrada de cambios: N1–N6, CN1–CN10, D10, Conclusiones) con `articulo/RESPUESTA_REVISION_v2.md`, y `estado: DEFINITIVA`.
-- Grupo 2: comprobación de cierre de los menores cuando v3 esté pusheada.
-- Coordinador: verificación final (dos PDFs que compilan, bibliografía verificada, reproducibilidad, sin pendientes fuera de los de la autora) y declaración.
+- Grupo 2: comprobación de cierre (`revision/cierre_v3.md`).
+- Grupo 1: corregir la errata de Weinstein 1983 y lo que surja del cierre; recompilar los PDFs.
+- Coordinador: declarar la versión definitiva y avisar al Director.
 
 ## 6. Pendientes para la autora
 
