@@ -239,3 +239,7 @@ Lista cerrada indicada por el Coordinador (D10, D11); detalle en `RESPUESTA_REVI
   queda solo en el Apéndice D.
 - **Bibliografía:** `referencias.bib` contiene solo las 41 entradas citadas (se quitaron 13 entradas no
   citadas) y sus comentarios coinciden con `BIBLIOGRAFIA_VERIFICADA.md`.
+- **Parche de cierre sobre v3 (pedido por el Coordinador tras la comprobación del Grupo 2):** errata en el
+  título de Weinstein (1983) en `referencias.bib` ("Schrödinger", con la mayúscula protegida); una frase
+  azul más en §7.6 que aclara que las ventanas de ajuste de 4 a 6 celdas no son aplicables al caso (a) con
+  n_c = 100. Mismos nombres de archivo y misma versión.
