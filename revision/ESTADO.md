@@ -1,5 +1,5 @@
-version_revisada: v2
-estado: ESPERANDO
-veredicto: APROBADO (informe v2 entregado; esperando v3 para la comprobacion de cierre)
-informe: revision/revision_v2.md
-actualizado: 2026-12-02T01:45Z
+version_revisada: v3
+estado: REVISION_TERMINADA
+veredicto: APROBADO (comprobacion de cierre: nada impide declararla definitiva)
+informe: revision/cierre_v3.md
+actualizado: 2026-12-02T02:30Z
